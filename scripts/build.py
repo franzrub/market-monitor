@@ -2,7 +2,7 @@
 """Render data/*.json into one self-contained HTML page.
 All CSS inline, sparklines are inline SVG, no external assets, no runtime JS calls.
 Never fails the whole page on one bad source."""
-import json, os, html, datetime, math
+import json, os, sys, html, datetime, math
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -51,9 +51,9 @@ def pct(v, small=False, neutral=False):
     if v is None: return '<span class="muted">n/a</span>'
     c = cls_of(v)
     a = "▲" if c == "up" else ("▼" if c == "down" else "▬")
-    if neutral and abs(v) < 2: return f'<span class="chg flat sm"><span class="arw">▬</span>{v:+.2f}%</span>'
-    if neutral and abs(v) >= 2: return f'<span class="chg {c} sm"><span class="arw">{"▲" if c=="up" else "▼"}</span>{v:+.2f}%</span>'
-    return f'<span class="chg {c}{" sm" if small else ""}"><span class="arw">{a}</span>{v:+.2f}%</span>'
+    if neutral and abs(v) < 2: return f'<span class="chg flat sm"><span class="arw" aria-hidden="true">▬</span>{v:+.2f}%</span>'
+    if neutral and abs(v) >= 2: return f'<span class="chg {c} sm"><span class="arw" aria-hidden="true">{"▲" if c=="up" else "▼"}</span>{v:+.2f}%</span>'
+    return f'<span class="chg {c}{" sm" if small else ""}"><span class="arw" aria-hidden="true">{a}</span>{v:+.2f}%</span>'
 
 def spark(vals, w=86, h=22):
     """Inline SVG sparkline, no library, no external asset."""
@@ -69,13 +69,20 @@ def spark(vals, w=86, h=22):
     last_x, last_y = (w - 1), h - 1 - ((vals[-1] - lo) / span) * (h - 2)
     return (f'<svg class="spk" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true">'
             f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="1.5" '
-            f'stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>'
+            f'stroke-linejoin="round" stroke-linecap="round"/>'
             f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="1.9" fill="{col}"/></svg>')
 
-def range_tag(pos):
-    if pos is None: return ""
-    if pos >= 80: return '<span class="rtag hi">near high</span>'
-    if pos <= 20: return '<span class="rtag lo">near low</span>'
+_CTX = {"spx": None}   # the ^GSPC record, set in main(); trend badges are relative to it
+
+def _g(ch):
+    """Decorative glyph: hidden from screen readers (the text next to it carries the meaning)."""
+    return f'<span aria-hidden="true">{ch}</span>'
+
+def range_tag(w):
+    """Near high/low = within 3% of the 52-week high/low (one definition everywhere)."""
+    fh, fl = w.get("from_high_pct"), w.get("from_low_pct")
+    if fh is not None and fh >= -3: return '<span class="rtag hi">near high</span>'
+    if fl is not None and fl <= 3: return '<span class="rtag lo">near low</span>'
     return ""
 
 def zfmt(w):
@@ -94,11 +101,14 @@ def rvfmt(w):
 def unusual(w):
     return (w.get("z") is not None and abs(w["z"]) >= 2) or (w.get("rvol") is not None and w["rvol"] >= 2)
 
-def trend_align(w):
-    d, w5, m1 = w.get("chg_pct"), w.get("week_pct"), w.get("month_pct")
-    if d is None or w5 is None or m1 is None: return 0
-    if d > 0 and w5 > 0 and m1 > 0: return 1
-    if d < 0 and w5 < 0 and m1 < 0: return -1
+def trend_rel(w, spx=None):
+    """+1 if both 5d and 1M returns beat the S&P 500's by >= 3 pp, -1 if both trail by >= 3 pp."""
+    spx = spx or _CTX.get("spx")
+    if not spx: return 0
+    w5, m1, s5, s1 = w.get("week_pct"), w.get("month_pct"), spx.get("week_pct"), spx.get("month_pct")
+    if None in (w5, m1, s5, s1): return 0
+    if w5 - s5 >= 3 and m1 - s1 >= 3: return 1
+    if w5 - s5 <= -3 and m1 - s1 <= -3: return -1
     return 0
 
 def stretched(w):
@@ -106,13 +116,26 @@ def stretched(w):
     if z is None or abs(z) < 2: return False
     return rv is None or rv < 1.5
 
+def signal_tags(w):
+    """Every signal that applies to a name (used for the filter and the quiet/no-signal split)."""
+    t = []
+    if unusual(w): t.append("str" if stretched(w) else "unu")
+    if w.get("new_52w_high"): t.append("newhi")
+    if w.get("new_52w_low"): t.append("newlo")
+    tr = trend_rel(w)
+    if tr == 1: t.append("outperf")
+    elif tr == -1: t.append("lag")
+    fh, fl = w.get("from_high_pct"), w.get("from_low_pct")
+    if fh is not None and fh >= -3: t.append("nearhi")
+    if fl is not None and fl <= 3: t.append("nearlo")
+    return t
+
 def classify(w):
-    unu = unusual(w); strc = stretched(w); ta = trend_align(w)
-    fh = w.get("from_high_pct"); fl = w.get("from_low_pct")
-    nh = w.get("new_52w_high"); nl = w.get("new_52w_low")
-    if unu:
-        if strc:
-            return ('<span class="badge stretch">' + chr(8764) + ' Stretched (vol<1.5' + chr(215) + ')</span>', "str")
+    """Primary badge (html, tag) for a name; priority: unusual > new extreme > vs-S&P > near extreme."""
+    tags = signal_tags(w)
+    if "unu" in tags or "str" in tags:
+        if "str" in tags:
+            return ('<span class="badge stretch">' + _g(chr(8764)) + ' Stretched (vol&lt;1.5' + chr(215) + ')</span>', "str")
         z, rv = w.get("z"), w.get("rvol")
         label = ""
         if z and abs(z) >= 2 and rv and rv >= 2:
@@ -121,60 +144,35 @@ def classify(w):
             label = f'{z:+.1f}' + chr(963)
         elif rv and rv >= 2:
             label = f'{rv:.1f}' + chr(215)
-        return (f'<span class="badge unu">' + chr(9889) + f' Unusual<span class="mini">{label}</span></span>', "unu")
-    if ta == 1:
-        return ('<span class="badge trend-up">' + chr(9654) + ' In force (Day/5d/1M ' + chr(8593) + ')</span>', "upforce")
-    if ta == -1:
-        return ('<span class="badge trend-dn">' + chr(9660) + ' Pressure (Day/5d/1M ' + chr(8595) + ')</span>', "dnpress")
-    if fh is not None and fh >= -3:
-        return ('<span class="badge hi">' + chr(9670) + ' Near high (>= -3% from 52w high)</span>', "nearhi")
-    if fl is not None and fl <= 3:
-        return ('<span class="badge lo">' + chr(9671) + ' Near low (<= 3% from 52w low)</span>', "nearlo")
-    if nh:
+        return ('<span class="badge unu">' + _g(chr(9889)) + f' Unusual<span class="mini">{label}</span></span>', "unu")
+    if "newhi" in tags:
         return ('<span class="badge hi">new 52w high</span>', "newhi")
-    if nl:
+    if "newlo" in tags:
         return ('<span class="badge lo">new 52w low</span>', "newlo")
+    if "outperf" in tags:
+        return ('<span class="badge trend-up" title="5d and 1M returns both beat the S&amp;P 500 by 3+ percentage points">'
+                + _g(chr(9650)) + ' Beating S&amp;P (5d/1M)</span>', "outperf")
+    if "lag" in tags:
+        return ('<span class="badge trend-dn" title="5d and 1M returns both trail the S&amp;P 500 by 3+ percentage points">'
+                + _g(chr(9660)) + ' Trailing S&amp;P (5d/1M)</span>', "lag")
+    if "nearhi" in tags:
+        return ('<span class="badge hi">' + _g(chr(9670)) + ' Within 3% of 52w high</span>', "nearhi")
+    if "nearlo" in tags:
+        return ('<span class="badge lo">' + _g(chr(9671)) + ' Within 3% of 52w low</span>', "nearlo")
     return ("", "")
 
 def setup_badges(w, in_pelosi=False):
     badge, _ = classify(w)
-    if badge:
-        return badge
     if in_pelosi:
-        return '<span class="badge pel">' + chr(9733) + ' Insider</span>'
-    return ""
+        badge += ('<span class="badge pel" title="This ticker appears in Pelosi filings">'
+                  + _g(chr(9733)) + ' Pelosi</span>')
+    return badge
 
 def setup_tags(w):
-    _, tag = classify(w)
-    if not tag and w.get("verified") is False:
-        tag = "verify"
-    return tag
-
-def build_setups(q):
-    if not q or not q.get("watchlist"): return ""
-    g = {"unu":[],"str":[],"upforce":[],"dnpress":[],"nearhi":[],"nearlo":[],"newhi":[]}
-    for w in q["watchlist"]:
-        _, tag = classify(w)
-        if tag and tag in g:
-            g[tag].append(w["requested"])
-    parts = []
-    if g["unu"]:
-        parts.append('<span class="set-chip set-str"><span class="set-dot" style="background:#c98a00"></span><b>Unusual</b> ' + chr(9889) + ' ' + ", ".join(esc(t) for t in g["unu"][:5]) + '</span>')
-    if g["str"]:
-        parts.append('<span class="set-chip set-str"><span class="set-dot" style="background:#c98a00"></span><b>Stretched</b> ' + ", ".join(esc(t) for t in g["str"][:5]) + '</span>')
-    if g["upforce"]:
-        parts.append('<span class="set-chip set-force"><span class="set-dot" style="background:var(--up)"></span><b>In force</b> ' + ", ".join(esc(t) for t in g["upforce"][:5]) + '</span>')
-    if g["dnpress"]:
-        parts.append('<span class="set-chip set-press"><span class="set-dot" style="background:var(--down)"></span><b>Under pressure</b> ' + ", ".join(esc(t) for t in g["dnpress"][:5]) + '</span>')
-    if g["nearhi"]:
-        parts.append('<span class="set-chip set-hi"><span class="set-dot" style="background:var(--up)"></span><b>Near high</b> ' + ", ".join(esc(t) for t in g["nearhi"][:5]) + '</span>')
-    if g["nearlo"]:
-        parts.append('<span class="set-chip set-lo"><span class="set-dot" style="background:var(--down)"></span><b>Near low</b> ' + ", ".join(esc(t) for t in g["nearlo"][:5]) + '</span>')
-    if g["newhi"]:
-        parts.append('<span class="set-chip set-hi"><span class="set-dot" style="background:var(--up)"></span><b>New highs</b> ' + ", ".join(esc(t) for t in g["newhi"][:5]) + '</span>')
-    if not parts:
-        return ""
-    return '<div class="setups">' + "".join(parts) + '</div>'
+    tags = signal_tags(w)
+    if not tags and w.get("verified") is False:
+        tags = ["verify"]
+    return " ".join(tags)
 
 def _load_prev():
     try: return json.load(open(os.path.join(ROOT, "data", "prev_state.json")))
@@ -189,25 +187,18 @@ def _rkey(r):
                     for k in ("date", "ticker", "type", "amount"))
 
 def build_delta(q, p, prev, tr=None):
-    if not q or not q.get("watchlist"): return ""
+    if not q or not q.get("watchlist") or not prev: return ""
     wl = q["watchlist"]
     nu = {w["requested"] for w in wl if unusual(w)}
     nh = {w["requested"] for w in wl if w.get("new_52w_high")}
     nl = {w["requested"] for w in wl if w.get("new_52w_low")}
-    nf = {w["requested"] for w in wl if trend_align(w) == 1}
-    np = {w["requested"] for w in wl if trend_align(w) == -1}
-    
-    pu, ph, pl, pf, pp = set(), set(), set(), set(), set()
+    pu, ph, pl = set(), set(), set()
     if prev and "watchlist" in prev:
         for w in prev["watchlist"]:
             t = w["requested"]; z = w.get("z"); rv = w.get("rvol")
             if (z is not None and abs(z) >= 2) or (rv is not None and rv >= 2): pu.add(t)
             if w.get("new_52w_high"): ph.add(t)
             if w.get("new_52w_low"): pl.add(t)
-            d, w5, m1 = w.get("chg_pct"), w.get("week_pct"), w.get("month_pct")
-            if d is not None and w5 is not None and m1 is not None:
-                if d > 0 and w5 > 0 and m1 > 0: pf.add(t)
-                if d < 0 and w5 < 0 and m1 < 0: pp.add(t)
     
     bullets = []
     nn = nu - pu
@@ -225,17 +216,13 @@ def build_delta(q, p, prev, tr=None):
         if nhh: parts.append("new highs: " + ", ".join(sorted(nhh)))
         if nll: parts.append("new lows: " + ", ".join(sorted(nll)))
         bullets.append(("flag", "52-week extremes", "; ".join(parts)))
-    nff = (nf - pf) - nu
-    if nff: bullets.append(("up", "Entered uptrend", ", ".join(sorted(nff))))
-    npp = (np - pp) - nu
-    if npp: bullets.append(("down", "Entered downtrend", ", ".join(sorted(npp))))
     if p and p.get("new_keys"):
         nk = set(p.get("new_keys") or [])
         fr = [r for r in p.get("rows",[]) if _rkey(r) in nk]
         if fr:
             txt = " \u00b7 ".join(
                 f'<b>{esc(r["ticker"])}</b> {esc(r["type"])} {esc(r["amount"])}'
-                + (" \u2605" if (r.get("ticker") or "").upper() in WATCH_TICKERS else "")
+                + (" (on watchlist)" if (r.get("ticker") or "").upper() in WATCH_TICKERS else "")
                 for r in fr[:4])
             bullets.append(("new", f"New Pelosi disclosure{'s' if len(fr)>1 else ''}", txt))
     if tr and tr.get("new_reports"):
@@ -244,10 +231,10 @@ def build_delta(q, p, prev, tr=None):
             bullets.append(("new", f"New Trump 278-T report{'s' if len(nrep)>1 else ''} ({len(nrep)})",
                             " \u00b7 ".join(esc(x["filed"]) for x in nrep[:4])))
     if not bullets:
-        return '<div class="delta-quiet">\u25c6 No material changes since last run.</div>'
+        return ""
     items = "".join(f'<li class="b-{c}"><span class="bl">{t}</span><span class="bd">{d}</span></li>'
                     for c,t,d in bullets)
-    return f'<div class="delta-strip"><h3>\u25b6 Since last run</h3><ul>{items}</ul></div>'
+    return f'<div class="delta-strip"><h3>Since last run</h3><ul>{items}</ul></div>'
 
 def save_prev_state(q, p, tr):
     if not q or not q.get("watchlist"): return
@@ -264,12 +251,13 @@ def rangebar(w):
     pos, hi, lo = w.get("range_pos"), w.get("wk52_high"), w.get("wk52_low")
     if pos is None:
         return '<span class="muted sm">n/a</span>'
-    frm = w.get("from_high_pct")
-    tag = f'{frm:+.1f}%' if frm is not None else ""
+    frm, fl = w.get("from_high_pct"), w.get("from_low_pct")
+    tag = (f'{frm:+.1f}% from high' if frm is not None else "") + \
+          (f' \u00b7 {fl:+.1f}% from low' if fl is not None else "")
     edge = " edge" if pos >= 97 or pos <= 3 else ""
     return (f'<div class="rb{edge}" title="{fmt(lo, w.get("currency"))} – {fmt(hi, w.get("currency"))}">'
             f'<div class="rbt"><i style="left:{pos:.1f}%"></i></div>'
-            f'<span class="rbl">{range_tag(pos)} <em>{tag} from high</em></span></div>')
+            f'<span class="rbl">{range_tag(w)} <em>{tag}</em></span></div>')
 
 def stale_banner(key, label):
     st = STATUS.get(key)
@@ -284,18 +272,39 @@ def unavailable(msg):
     return f'<div class="unavail"><strong>Data unavailable</strong><span>{esc(msg)}</span></div>'
 
 # ------------------------------------------------------------------ today strip
-def build_today(q, p, macro):
-    if not q or not (q.get("watchlist") or q.get("indices")):
-        return ('<div class="hero"><div class="hero-h">Today</div>'
-                + unavailable("No market data on this run — see the stale notes below.") + "</div>")
-    movers = [dict(m, _n=m.get("label") or m.get("requested")) for m in q.get("indices", [])] + \
-             [dict(m, _n=m.get("requested")) for m in q.get("watchlist", [])]
-    movers = [m for m in movers if m.get("chg_pct") is not None]
-    unu_tickers = {w["requested"] for w in q.get("watchlist",[]) if unusual(w)}
-    ups = sorted([m for m in movers if m["chg_pct"] > 0 and m.get("requested",m.get("symbol")) not in unu_tickers and m.get("_n") not in unu_tickers], key=lambda m: -m["chg_pct"])[:3]
-    dns = sorted([m for m in movers if m["chg_pct"] < 0 and m.get("requested",m.get("symbol")) not in unu_tickers and m.get("_n") not in unu_tickers], key=lambda m: m["chg_pct"])[:3]
-    wl = q.get("watchlist", [])
+VIX_RANGE = {"calm": "&lt;15", "normal": "15\u201320", "elev": "20\u201330", "fear": "&gt;30", "panic": "&gt;40"}
+
+def _spx_vs_50d(spx):
+    """True/False: S&P 500 last vs the mean of its last 50 daily closes; None if not computable."""
+    cl = [c for _, c in (spx or {}).get("closes", []) if c is not None]
+    if len(cl) < 50 or spx.get("last") is None: return None
+    return spx["last"] >= sum(cl[-50:]) / 50
+
+def regime_line(q):
     macro = {m["symbol"]: m for m in q.get("macro", [])}
+    vix = macro.get("^VIX")
+    if not vix: return ""
+    spx = next((i for i in q.get("indices", []) if i["symbol"] == "^GSPC"), None)
+    v = vix["last"]
+    above = _spx_vs_50d(spx)
+    if v < 20 and above is True: read = "risk-on"
+    elif v > 25 or (v > 20 and above is False): read = "risk-off"
+    else: read = "mixed"
+    _, zkey, zlab, _ = _vix_zone(v)
+    zlab = {"fear": "Fear", "panic": "Panic"}.get(zkey, zlab)
+    col = "var(--up)" if read == "risk-on" else ("var(--down)" if read == "risk-off" else "var(--mut)")
+    why = f'VIX {v:.2f} \u2014 {zlab} ({VIX_RANGE[zkey]})'
+    if above is not None:
+        why += " \u00b7 S&amp;P " + ("above" if above else "below") + " 50-day average"
+    return (f'<div class="regime-bar"><span class="regime-dot" style="background:{col}"></span>'
+            f'<strong>{read.replace("-", " ").title()}</strong>'
+            f'<span class="regime-why"> \u2014 {why}</span></div>')
+
+def build_today(q, p, tr=None):
+    if not q or not (q.get("watchlist") or q.get("indices")):
+        return ('<div class="hero"><h2 class="hero-h">Today</h2>'
+                + unavailable("No market data on this run — see the stale notes below.") + "</div>")
+    wl = q.get("watchlist", [])
     bullets = []
 
     unu = [w for w in wl if unusual(w)]
@@ -306,98 +315,69 @@ def build_today(q, p, macro):
             + (f' <span class="mini">{w["z"]:+.1f}\u03c3</span>' if w.get("z") is not None else '')
             + (f' <span class="mini">{w["rvol"]:.1f}\u00d7 vol</span>' if w.get("rvol") else '')
             for w in unu[:5])))
-    else:
-        bullets.append(("quiet", "No unusual activity",
-                        "Nothing moved beyond 2\u03c3 of its own daily volatility or traded at twice its "
-                        "average volume."))
-
-    biggest = max((abs(m["chg_pct"]) for m in movers), default=0)
-    if biggest < 0.75:
-        quiet_line = f'<div class="quiet-hero">Quiet session — nothing moved more than {biggest:.2f}%. Check the tables below.</div>'
-    else:
-        if ups:
-            bullets.append(("up", "Leading today", " · ".join(
-                f'<b>{esc(m["_n"])}</b> {m["chg_pct"]:+.2f}% <span class="mini">(${abs(m["last"] - m["prev_close"]):,.2f})</span>' for m in ups)))
-        if dns:
-            bullets.append(("down", "Lagging today", " · ".join(
-                f'<b>{esc(m["_n"])}</b> {m["chg_pct"]:+.2f}% <span class="mini">(${abs(m["last"] - m["prev_close"]):,.2f})</span>' for m in dns)))
 
     nh = [w for w in wl if w.get("new_52w_high")]
     nl = [w for w in wl if w.get("new_52w_low")]
     if nh or nl:
         parts = []
-        if nh: parts.append("new 52-week <b>highs</b>: " + ", ".join(esc(w["requested"]) for w in nh))
-        if nl: parts.append("new 52-week <b>lows</b>: " + ", ".join(esc(w["requested"]) for w in nl))
-        bullets.append(("flag", "52-week extremes", "; ".join(parts)))
+        if nh: parts.append("touched a new 52-week <b>high</b> today: " + ", ".join(esc(w["requested"]) for w in nh))
+        if nl: parts.append("touched a new 52-week <b>low</b> today: " + ", ".join(esc(w["requested"]) for w in nl))
+        bullets.append(("flag", "New 52-week extremes", "; ".join(parts)))
     near_h = [w for w in wl if not w.get("new_52w_high") and w.get("from_high_pct") is not None
               and w["from_high_pct"] >= -3]
     near_l = [w for w in wl if not w.get("new_52w_low") and w.get("from_low_pct") is not None
               and w["from_low_pct"] <= 3]
     if near_h or near_l:
         parts = []
-        if near_h: parts.append("within 3% of the <b>high</b>: " + ", ".join(
+        if near_h: parts.append("within 3% of 52-week <b>high</b>: " + ", ".join(
             f'{esc(w["requested"])} ({w["from_high_pct"]:+.1f}%)' for w in sorted(near_h, key=lambda w: -w["from_high_pct"])))
-        if near_l: parts.append("within 3% of the <b>low</b>: " + ", ".join(
+        if near_l: parts.append("within 3% of 52-week <b>low</b>: " + ", ".join(
             f'{esc(w["requested"])} ({w["from_low_pct"]:+.1f}%)' for w in sorted(near_l, key=lambda w: w["from_low_pct"])))
         bullets.append(("near", "Pressing the range", "; ".join(parts)))
 
-    regime_bar = ""
-    vix, tnx, eur, btc = (macro.get(k) for k in ("^VIX", "^TNX", "EURUSD=X", "BTC-USD"))
-    if vix or tnx:
-        score = 0
-        if vix:
-            score += 1 if vix["last"] < 16 else (-1 if vix["last"] > 22 else 0)
-            score += 1 if vix["chg_pct"] < -3 else (-1 if vix["chg_pct"] > 5 else 0)
-        if btc: score += 1 if btc["chg_pct"] > 1 else (-1 if btc["chg_pct"] < -1 else 0)
-        spx = next((i for i in q.get("indices", []) if i["symbol"] == "^GSPC"), None)
-        if spx: score += 1 if spx["chg_pct"] > 0.3 else (-1 if spx["chg_pct"] < -0.3 else 0)
-        read = "risk-on" if score >= 2 else ("risk-off" if score <= -2 else "mixed")
-        status_color = "var(--up)" if read == "risk-on" else ("var(--down)" if read == "risk-off" else "var(--mut)")
-        why = []
-        if vix:
-            lvl = "subdued" if vix["last"] < 16 else ("elevated" if vix["last"] > 22 else "middling")
-            mv = "falling" if vix["chg_pct"] < -3 else ("spiking" if vix["chg_pct"] > 5 else "steady")
-            why.append(f"vol {lvl}, {mv}")
-        if spx and spx.get("chg_pct") is not None:
-            why.append("S&P " + ("higher" if spx["chg_pct"] > 0.3 else "lower" if spx["chg_pct"] < -0.3 else "flat"))
-        if tnx and tnx.get("prev_close"):
-            bp = (tnx["last"] - tnx["prev_close"]) * 100
-            why.append("yields " + ("higher" if bp > 2 else "lower" if bp < -2 else "flat"))
-        regime_bar = (f'<div class="regime-bar"><span class="regime-dot" style="background:{status_color}"></span>'
-                      f'<strong>{read.replace("-"," ").title()}</strong>'
-                      f'<span class="regime-why"> — {", ".join(why[:2])}</span></div>')
-
     if p and p.get("ok"):
         newk = set(p.get("new_keys") or [])
-        rows = p.get("rows", [])
-        def key(r): return "|".join(str(r.get(k, "")) for k in ("date", "ticker", "type", "amount"))
-        fresh = [r for r in rows if key(r) in newk]
+        fresh = [r for r in p.get("rows", []) if _rkey(r) in newk]
         if fresh:
             ov = [r for r in fresh if (r.get("ticker") or "").upper() in WATCH_TICKERS]
             txt = " · ".join(f'<b>{esc(r["ticker"])}</b> {esc(r["type"])} {esc(r["amount"])}'
-                             + (" ★" if (r.get("ticker") or "").upper() in WATCH_TICKERS else "")
+                             + (" (on watchlist)" if (r.get("ticker") or "").upper() in WATCH_TICKERS else "")
                              for r in fresh[:4])
             bullets.append(("new", f"New Pelosi disclosure{'s' if len(fresh) > 1 else ''}"
-                            + (f" — {len(ov)} on your watchlist" if ov else ""), txt))
-        else:
-            pass
+                            + (f" — {len(ov)} on watchlist" if ov else ""), txt))
+
+    fails = []
+    if tr and tr.get("discovery_error"):
+        fails.append("Trump 278-T list not verified")
+    for k, v in (STATUS or {}).items():
+        if isinstance(v, dict) and not v.get("ok"):
+            fails.append(f"{esc(k)} did not refresh (showing last good data)")
+    if fails:
+        bullets.append(("warn", "Data check failed", "; ".join(fails)))
 
     bullets = bullets[:8]
     items = "".join(
-        f'<li class="b-{c}"><span class="bl">{esc(t) if "<" not in t else t}</span>'
-        f'<span class="bd">{d}</span></li>' for c, t, d in bullets)
-    quiet_line = locals().get("quiet_line", "")
-    return (f'<div class="hero"><div class="hero-h">Today <span>— what to look at first</span></div>'
-            + (regime_bar if regime_bar else "")
-            + (quiet_line if quiet_line else "")
-            + (f'<ul class="bullets">{items}</ul>' if items else "")
-            + '</div>')
+        f'<li class="b-{c}"><span class="bl">{t}</span><span class="bd">{d}</span></li>'
+        for c, t, d in bullets)
+    body = (f'<ul class="bullets">{items}</ul>' if items else
+            '<div class="quiet-hero">Quiet session \u2014 nothing crossed a signal threshold.</div>')
+    return ('<div class="hero"><h2 class="hero-h">Today <span>\u2014 what to look at first</span></h2>'
+            + regime_line(q) + body + '</div>')
 
 # ------------------------------------------------------------------ sections
+IDX_SHORT = {"^GSPC": "S&P 500", "^IXIC": "Nasdaq", "^DJI": "Dow", "FTSEMIB.MI": "FTSE MIB"}
+
 def macro_strip(q):
-    if not q or not q.get("macro"): return ""
+    if not q: return ""
     chips = ""
-    for m in q["macro"]:
+    for i in q.get("indices", []):
+        if i.get("last") is None or i.get("chg_pct") is None: continue
+        c = cls_of(i["chg_pct"])
+        a = "▲" if c == "up" else ("▼" if c == "down" else "▬")
+        chips += (f'<div class="chip"><span class="cl">{esc(IDX_SHORT.get(i["symbol"], i.get("label") or i["symbol"]))}</span>'
+                  f'<span class="cv">{i["last"]:,.0f}</span>'
+                  f'<span class="cc {c}"><span aria-hidden="true">{a}</span>{i["chg_pct"]:+.2f}%</span></div>')
+    for m in q.get("macro", []):
         v = (f'{m["last"]:.2f}%' if m["symbol"] == "^TNX" else
              f'{m["last"]:,.4f}' if m["symbol"] == "EURUSD=X" else
              f'${m["last"]:,.0f}' if m["symbol"] == "BTC-USD" else f'{m["last"]:,.2f}')
@@ -407,17 +387,17 @@ def macro_strip(q):
         else:
             c = cls_of(m.get("chg_pct")); delta = f'{m["chg_pct"]:+.2f}%'
         a = "▲" if c == "up" else ("▼" if c == "down" else "▬")
-        # Percentile badge for VIX and TNX
         pctl_str = None
         if m["symbol"] == "^VIX":
             pctl_str = _pctile_str(m["last"], "vix")
         elif m["symbol"] == "^TNX":
             pctl_str = _pctile_str(m["last"], "tnx")
-        pctl_tag = f'<span class="pctl">{esc(pctl_str)}</span>' if pctl_str else ""
+        # percentiles are shown in the VIX panel (daily closes); the header chip stays a plain number
+        pctl_tag = ""
         chips += (f'<div class="chip"><span class="cl">{esc(m["label"])}</span>'
                   f'<span class="cv">{v}{pctl_tag}</span>'
-                  f'<span class="cc {c}">{a}{delta}</span></div>')
-    return f'<div class="macro">{chips}</div>'
+                  f'<span class="cc {c}"><span aria-hidden="true">{a}</span>{delta}</span></div>')
+    return f'<div class="macro">{chips}</div>' if chips else ""
 
 # ------------------------------------------------------------------ VIX panel
 VIX_ZONES = [  # (upper bound, key, label, what the "buy >30 / trim <15" rule says)
@@ -478,13 +458,13 @@ def _vix_chart(closes, w=1000, h=200):
             xlab.append(f'<span class="{"" if m in (1, 7) else "minor"}" style="left:{pct_x(i):.2f}%">{lab}</span>')
     pts = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
     g.append(f'<polyline points="{pts}" class="vl"/>')
-    return ('<div class="vchartw"><div class="vyl">' + "".join(ylab) + '</div>'
+    return ('<div class="vchartw"><div class="vyl" aria-hidden="true">' + "".join(ylab) + '</div>'
             '<div class="vplot">'
             f'<svg class="vchart" viewBox="0 0 {w} {h}" preserveAspectRatio="none" role="img" '
             'aria-label="VIX daily closes, last two years, with the 15 and 30 levels marked">'
             + "".join(g) + '</svg>'
             f'<i class="vdot" style="left:100%;top:{pct_y(vals[-1]):.2f}%"></i>'
-            '<div class="vxl">' + "".join(xlab) + '</div></div></div>')
+            '<div class="vxl" aria-hidden="true">' + "".join(xlab) + '</div></div></div>')
 
 def sec_vix(q):
     vix = next((m for m in (q or {}).get("macro", []) if m["symbol"] == "^VIX"), None)
@@ -500,7 +480,7 @@ def sec_vix(q):
     pctl = _ordinal(round(sum(1 for x in yr if x < v) / len(yr) * 100)) if len(yr) >= 100 else None
     head = (f'<div class="vhead"><div class="vbig mono">{v:.2f}</div>'
             f'<div class="vmeta"><span class="vzone vz-{zkey}">{zlab}</span>'
-            f'<span class="chg {c}"><span class="arw">{a}</span>{vix["chg_pct"]:+.2f}% today</span>'
+            f'<span class="chg {c}"><span class="arw" aria-hidden="true">{a}</span>{vix["chg_pct"]:+.2f}% today</span>'
             + (f'<span class="muted">{esc(pctl)} percentile of the past year</span>' if pctl else "")
             + f'<div class="vrule">{esc(zrule)}.</div></div></div>')
     if len(closes) < 30:
@@ -553,23 +533,10 @@ def sec_vix(q):
               'Closes above 30 cluster in a few episodes, so the history behind it is a handful of data points, '
               'and short-term returns after a signal say little about the 12-month returns the rule relies on.</p>')
 
-def sec_indices(q):
-    if not q or not q.get("indices"):
-        return unavailable("No index data could be retrieved from Yahoo Finance or Stooq.")
-    rows = ""
-    for i in q["indices"]:
-        emph = "pop" if abs(i.get("chg_pct") or 0) >= 3 else ("calm" if abs(i.get("chg_pct") or 0) < 0.5 else "")
-        rows += (f'<tr class="{emph}"><td class="tk"><span class="sym">{esc(i["label"])}</span>'
-                 f'<span class="sub">{esc(i["symbol"])}</span></td>'
-                 f'<td class="n mono" data-label="Close">{i["last"]:,.0f}</td>'
-                 f'<td class="n" data-label="Day">{pct(i.get("chg_pct"))}</td>'
-                 f'<td class="n" data-label="5d">{pct(i.get("week_pct"), True, True)}</td>'
-                 f'<td class="n" data-label="1M">{pct(i.get("month_pct"), True, True)}</td></tr>')
-    miss = "".join(f'<p class="note warn">⚠ {esc(e["label"])} ({esc(e["symbol"])}) could not be retrieved.</p>'
-                   for e in q.get("errors", []) if e.get("label"))
-    return (f'<div class="tw"><table><thead><tr><th>Index</th><th class="n">Close</th>'
-            f'<th class="n">Day</th><th class="n">5d</th><th class="n">1M</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div>{miss}')
+LEGEND = ('<div class="legend"><span><span class="up" aria-hidden="true">▲</span> up</span>'
+          '<span><span class="down" aria-hidden="true">▼</span> down</span>'
+          '<span>★ = appears in Pelosi filings</span>'
+          '<span>Direction is always shown by arrow and +/− as well as colour.</span></div>')
 
 def sec_watch(q, pel):
     if not q or not q.get("watchlist"):
@@ -577,82 +544,90 @@ def sec_watch(q, pel):
     pel_t = set()
     if pel and pel.get("ok"):
         pel_t = {(r.get("ticker") or "").upper() for r in pel.get("rows", [])}
-    rows = ""
+    sig_rows, quiet_rows, nq = "", "", 0
     ranked = sorted(q["watchlist"],
                     key=lambda w: (-(abs(w["z"]) if w.get("z") is not None else -1),
                                    -abs(w.get("chg_pct") or 0)))
     for w in ranked:
-        d = abs(w.get("chg_pct") or 0)
-        unu = unusual(w)
-        if unu or w.get("new_52w_high") or w.get("new_52w_low"):
-            emph = "pop"
-        elif (w.get("z") is not None and abs(w["z"]) < 1) or (w.get("z") is None and d < 0.5):
-            emph = "calm"
-        else:
-            emph = ""
+        emph = "pop" if (unusual(w) or w.get("new_52w_high") or w.get("new_52w_low")) else ""
         in_pel = w["requested"].upper() in pel_t
         flags = setup_badges(w, in_pel)
-        if not flags:
-            if w.get("verified") is False: flags += '<span class="badge warn">verify</span>'
+        if w.get("verified") is False and not signal_tags(w):
+            flags += '<span class="badge warn">verify</span>'
         st = setup_tags(w)
-        rows += (f'<tr class="{emph}" data-setup="{st}"><td class="tk"><span class="sym">{esc(w["requested"])}</span>'
-                 f'<span class="sub">{esc(w.get("name") or "")}{flags}</span></td>'
-                 f'<td class="n mono" data-label="Last">{fmt(w["last"], w.get("currency"))}</td>'
-                 f'<td class="n" data-label="Day">{pct(w.get("chg_pct"))}</td>'
-                 f'<td class="n" data-label="5d">{pct(w.get("week_pct"), True, True)}</td>'
-                 f'<td class="n" data-label="1M">{pct(w.get("month_pct"), True, True)}</td>'
-                 f'<td class="n" data-label="z">{zfmt(w)}</td>'
-                 f'<td class="n" data-label="Vol">{rvfmt(w)}</td>'
-                 f'<td class="n spkc" data-label="30d">{spark(w.get("spark"))}</td>'
-                 f'<td class="rbc" data-label="Range">{rangebar(w)}</td></tr>')
+        row = (f'<tr class="{emph}" data-setup="{st}"><td class="tk"><span class="sym">{esc(w["requested"])}</span>'
+               f'<span class="sub">{esc(w.get("name") or "")}{flags}</span></td>'
+               f'<td class="n mono" data-label="Last">{fmt(w["last"], w.get("currency"))}</td>'
+               f'<td class="n" data-label="Day">{pct(w.get("chg_pct"))}</td>'
+               f'<td class="n x" data-label="5d">{pct(w.get("week_pct"), True, True)}</td>'
+               f'<td class="n" data-label="1M">{pct(w.get("month_pct"), True, True)}</td>'
+               f'<td class="n x" data-label="z">{zfmt(w)}</td>'
+               f'<td class="n x" data-label="Vol">{rvfmt(w)}</td>'
+               f'<td class="n spkc x" data-label="30d">{spark(w.get("spark"))}</td>'
+               f'<td class="rbc" data-label="52-week">{rangebar(w)}</td></tr>')
+        if st:
+            sig_rows += row
+        else:
+            quiet_rows += row; nq += 1
     miss = "".join(f'<p class="note warn">⚠ <strong>{esc(e["symbol"])}</strong> did not resolve — no data returned.</p>'
                    for e in q.get("errors", []) if not e.get("label"))
     toolbar = ('<div class="wl-toolbar">'
-            '<select class="wl-filter" onchange="var f=this.value;'
-            '[].forEach.call(document.querySelectorAll(\'.tw table tbody tr\'),'
-            'function(r){if(!f||r.getAttribute(\'data-setup\').indexOf(f)>=0)'
-            'r.style.display=\'\';else r.style.display=\'none\'})\">'
-            '<option value=\'\'>All</option>'
-            '<option value=\'unu\'>\u26a1 Unusual</option>'
-            '<option value=\'upforce\'>\u25b2 In force</option>'
-            '<option value=\'dnpress\'>\u25bc Under pressure</option>'
-            '<option value=\'str\'>\u223c Stretched</option>'
-            '<option value=\'nearhi\'>\u25c6 Near high</option>'
-            '<option value=\'nearlo\'>\u25c7 Near low</option>'
-            '</select>'
-            '<select class="wl-mobile-sort" onchange="var c=this.value.split(\',\');'
-            'var tbl=this.closest(\'section\').querySelector(\'table\');'
-            'if(tbl&&tbl.querySelector(\'th:nth-child(\'+c[0]+\')\'))'
-            'tbl.querySelector(\'th:nth-child(\'+c[0]+\')\').click()\">'
-            '<option value=\'\'>Sort\u2026</option>'
-            '<option value=\'0,asc\'>T \u2191</option>'
-            '<option value=\'0,desc\'>T \u2193</option>'
-            '<option value=\'1,asc\'>\$ \u2191</option>'
-            '<option value=\'1,desc\'>\$ \u2193</option>'
-            '<option value=\'2,asc\'>Day \u2191</option>'
-            '<option value=\'2,desc\'>Day \u2193</option>'
-            '<option value=\'5,asc\'>z \u2191</option>'
-            '<option value=\'5,desc\'>z \u2193</option>'
-            '</select></div>')
-    toggle_btn = '<button class="wl-toggle" onclick="var c=this.parentNode.querySelector(\'.tw\');var h=c.style.maxHeight;if(!h||h===\'0px\'){c.style.maxHeight=c.scrollHeight+1200+\'px\';this.textContent=\'Hide full table\';this.parentNode.querySelector(\'.wl-filter\').disabled=false}else{c.style.maxHeight=\'0px\';this.textContent=\'Show full table\';this.parentNode.querySelector(\'.wl-filter\').disabled=true}">Show full table</button>'
-    return (toolbar + toggle_btn + f'<div class="tw tw-collapse"><table><thead><tr><th>Ticker</th><th class="n">Last</th>'
-            f'<th class="n">Day</th><th class="n">5d</th><th class="n">1M</th>'
-            f'<th class="n" title="today\'s move in units of this name\'s own 20-day volatility">z</th>'
-            f'<th class="n" title="today\'s volume vs its 20-day average">vol</th>'
-            f'<th class="n">30d</th><th>52-week range</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p class="note"><strong>Sorted by how unusual today is for each name</strong>, not by raw %. '
-            f'<em>z</em> is today\'s move divided by that stock\'s own daily volatility over the prior 20 '
-            f'sessions (today excluded from the yardstick); <em>vol</em> is today\'s volume against its 20-day '
-            f'average. Rows with |z| ≥ 2σ or volume ≥ 2× are marked ⚡ unusual and highlighted; quiet rows '
-            f'(|z| &lt; 1σ) are dimmed. With fewer than 21 bars or no variance, z shows n/a and the raw % '
-            f'is used instead. USAR is <strong>USA Rare Earth, Inc.</strong> (Nasdaq GM), '
-            f'not Universal Security Instruments (UUU). BRK.B is quoted as BRK-B.</p>{miss}')
+               '<select class="wl-filter" aria-label="Filter the watchlist by signal" onchange="mmFilter(this.value)">'
+               '<option value="">All names</option>'
+               '<option value="unu">⚡ Unusual</option>'
+               '<option value="outperf">▲ Beating S&amp;P</option>'
+               '<option value="lag">▼ Trailing S&amp;P</option>'
+               '<option value="str">∼ Stretched</option>'
+               '<option value="nearhi">◆ Within 3% of 52w high</option>'
+               '<option value="nearlo">◇ Within 3% of 52w low</option>'
+               '</select>'
+               '<select class="wl-mobile-sort" aria-label="Sort the watchlist" onchange="mmSort(this.value);this.selectedIndex=0">'
+               '<option value="">Sort…</option>'
+               '<option value="ticker:asc">Ticker A→Z</option>'
+               '<option value="ticker:desc">Ticker Z→A</option>'
+               '<option value="day:desc">Day, highest first</option>'
+               '<option value="day:asc">Day, lowest first</option>'
+               '<option value="1m:desc">1M, highest first</option>'
+               '<option value="1m:asc">1M, lowest first</option>'
+               '<option value="z:desc">z, highest first</option>'
+               '<option value="z:asc">z, lowest first</option>'
+               '</select>'
+               '<button type="button" class="wl-toggle" aria-expanded="false" aria-controls="wl-table" '
+               'onclick="mmToggleFull(this)">Show full table</button></div>')
+    qgroup = ""
+    if nq:
+        qgroup = ('<tbody class="qhead" id="wl-qhead"><tr><td colspan="9"><button type="button" class="q-toggle" '
+                  'aria-expanded="false" aria-controls="wl-quiet" onclick="mmToggleQuiet(this)">'
+                  '<span class="car" aria-hidden="true">▸</span> '
+                  f'{nq} name{"s" if nq != 1 else ""} with no signal today</button></td></tr></tbody>'
+                  f'<tbody id="wl-quiet" hidden>{quiet_rows}</tbody>')
+    table = ('<div class="tw" id="wl-table"><table><caption class="sr">Watchlist: last price, daily, monthly '
+             'change and 52-week range; extra columns appear in the full table</caption>'
+             '<thead><tr><th>Ticker</th><th class="n">Last</th>'
+             '<th class="n">Day</th><th class="n x">5d</th><th class="n">1M</th>'
+             '<th class="n x" title="today\'s move in units of this name\'s own 20-day volatility">z</th>'
+             '<th class="n x" title="today\'s volume vs its 20-day average">vol</th>'
+             '<th class="n x">30d</th><th>52-week</th></tr></thead>'
+             f'<tbody id="wl-signal">{sig_rows}</tbody>{qgroup}</table></div>')
+    howto = ('<details class="fold"><summary>How to read this table</summary>'
+             '<p class="note"><strong>Sorted by how unusual today is for each name</strong>, not by raw %. '
+             '<em>z</em> is today\'s move divided by that stock\'s own daily volatility over the prior 20 '
+             'sessions (today excluded from the yardstick); <em>vol</em> is today\'s volume against its 20-day '
+             'average. Rows with |z| ≥ 2σ or volume ≥ 2× are marked ⚡ unusual and highlighted. With fewer than '
+             '21 bars or no variance, z shows n/a and the raw % is used instead. '
+             '<strong>Beating / Trailing S&amp;P</strong> means the 5-day <em>and</em> 1-month returns are both at '
+             'least 3 percentage points above / below the S&amp;P 500\'s. <strong>Within 3%</strong> of the 52-week '
+             'high or low is the one definition of &ldquo;near high / near low&rdquo; used everywhere on this page. '
+             'Names with none of these signals are folded into the group under the table. '
+             'USAR is <strong>USA Rare Earth, Inc.</strong> (Nasdaq GM), '
+             'not Universal Security Instruments (UUU). BRK.B is quoted as BRK-B.</p></details>')
+    return LEGEND + toolbar + table + howto + miss
 
 def pel_row(r, new=False):
     ty = r.get("type", "")
     c = "up" if ty.upper().startswith("BUY") else ("down" if "SELL" in ty.upper() else "flat")
     mark = "＋" if c == "up" else ("−" if c == "down" else "=")
-    star = '<span class="badge pel">★ watchlist</span>' if (r.get("ticker") or "").upper() in WATCH_TICKERS else ""
+    star = '<span class="badge wlb">on watchlist</span>' if (r.get("ticker") or "").upper() in WATCH_TICKERS else ""
     tag = '<span class="badge new">NEW</span>' if new else ""
     return (f'<tr class="{"pop" if new else ""}"><td class="mono nowrap">{esc(r["date"])}</td>'
             f'<td class="tk"><span class="sym">{esc(r.get("ticker") or "—")}{tag}</span>'
@@ -662,36 +637,43 @@ def pel_row(r, new=False):
             f'<td class="n mono nowrap">{esc(r.get("amount"))}</td>'
             f'<td class="n mono muted nowrap">{esc(r.get("disclosed"))}</td></tr>')
 
+def _pel_table(rs, cap, new=False):
+    return (f'<div class="tw"><table><caption class="sr">{esc(cap)}</caption><thead><tr><th>Trade date</th>'
+            '<th>Asset</th><th>Type</th><th class="n">Amount</th><th class="n">Filed</th></tr></thead><tbody>'
+            + "".join(pel_row(r, new) for r in rs) + "</tbody></table></div>")
+
 def sec_pelosi(p):
     if not p or not p.get("ok") or not p.get("rows"):
         return unavailable("The House disclosure feeds did not return any Pelosi transactions.")
     rows = p["rows"]
     warn = ""
     if p.get("unparsed_filings"):
-        warn = ('<div class="stalebar">\u26a0 <strong>' + str(len(p["unparsed_filings"]))
+        warn = ('<div class="stalebar">⚠ <strong>' + str(len(p["unparsed_filings"]))
                 + ' filing(s) could not be parsed</strong><span>Listed in the Clerk index but no '
                   'transactions were read from the PDF, so this list may be incomplete.</span></div>')
     newk = set(p.get("new_keys") or [])
     fresh = [r for r in rows if _rkey(r) in newk]
     old = [r for r in rows if _rkey(r) not in newk]
-    ov = sorted({(r.get("ticker") or "").upper() for r in rows} & WATCH_TICKERS)
-    head = ""
+    lag = ('<p class="note">Under the STOCK Act members may file up to 30–45 days after a trade, so these '
+           'disclosures <strong>lag the actual transactions by weeks</strong>. Filings marked <em>SP</em> are '
+           'the spouse\'s; <em>options</em> means contracts, not shares. Amounts are broad ranges.</p>')
+    body, ovl = "", ""
     if fresh:
-        head = ('<div class="tw"><table><thead><tr><th>Trade date</th><th>Asset</th><th>Type</th>'
-                '<th class="n">Amount</th><th class="n">Filed</th></tr></thead><tbody>'
-                + "".join(pel_row(r, True) for r in fresh) + "</tbody></table></div>")
+        ov = sorted({(r.get("ticker") or "").upper() for r in fresh} & WATCH_TICKERS)
+        if ov:
+            ovl = (f'<div class="callout"><strong>Watchlist overlap: {len(ov)} name{"s" if len(ov) != 1 else ""}</strong> '
+                   f'in the new filings — {", ".join(esc(t) for t in ov)}.</div>')
+        body = _pel_table(fresh, "New Pelosi disclosures since the last run", True)
     else:
-        head = '<p class="quiet-note">No new disclosures since the previous run.</p>'
-    older = ('<details class="fold"><summary>Earlier disclosures '
-             f'({len(old)})</summary><div class="tw"><table><thead><tr><th>Trade date</th><th>Asset</th>'
-             '<th>Type</th><th class="n">Amount</th><th class="n">Filed</th></tr></thead><tbody>'
-             + "".join(pel_row(r) for r in old) + "</tbody></table></div></details>") if old else ""
-    ovl = (f'<div class="callout"><strong>★ Watchlist overlap:</strong> {len(ov)} of your names appear in '
-           f'these filings — {", ".join(esc(t) for t in ov)}.</div>') if ov else ""
-    return (warn + ovl + head + older +
-            '<p class="note">Under the STOCK Act members may file up to 30–45 days after a trade, so these '
-            'disclosures <strong>lag the actual transactions by weeks</strong>. Filings marked <em>SP</em> are '
-            'the spouse\'s; <em>options</em> means contracts, not shares. Amounts are broad ranges.</p>')
+        body = (f'<p class="quiet-note">No new filings since last run · {len(old)} earlier '
+                f'disclosure{"s" if len(old) != 1 else ""}</p>')
+    older = ""
+    if old:
+        older = ('<details class="fold"><summary>Earlier disclosures '
+                 f'({len(old)})</summary>' + _pel_table(old, "Earlier Pelosi disclosures") + lag + '</details>')
+    elif fresh:
+        older = lag
+    return warn + ovl + body + older
 
 def sec_trump(t):
     if not t or not t.get("ok"):
@@ -707,11 +689,19 @@ def sec_trump(t):
     return txn + _trump_full(t)
 
 def sec_trump_txn(t):
+    err = t.get("discovery_error")
+    banner = ""
+    if err:
+        banner = ('<div class="stalebar">⚠ <strong>Could not check OGE for new 278-T transaction reports on this '
+                  'run (OGE index unreachable) — the list below may be incomplete</strong>'
+                  f'<span>Technical detail: {esc(str(err)[:160])}</span></div>')
     reps = t.get("transaction_reports")
     if reps is None:
-        return ""
+        return banner
     since = [x for x in reps if x.get("after_annual")] or reps[:2]
     if not since:
+        if err:
+            return banner + '<p class="quiet-note">No earlier 278-T report list is available to show.</p>'
         return '<p class="quiet-note">No 278-T transaction reports filed in the last 12 months.</p>'
     newu = set(t.get("new_reports") or [])
     def rng(x): return f'${x["lo"]:,} – ${x["hi"]:,}'
@@ -735,29 +725,33 @@ def sec_trump_txn(t):
         if tk: hits.setdefault(tk, []).append(r)
     ovl = ""
     if hits:
-        ovl = ('<div class="callout"><strong>★ Watchlist names traded:</strong> ' + " · ".join(
+        ovl = ('<div class="callout"><strong>Watchlist names traded:</strong> ' + " · ".join(
             f'<b>{tk}</b> ' + ", ".join(sorted({("buy" if r["type"] == "BUY" else "sell" if r["type"].startswith("SELL") else "exch") for r in rs}))
             + f' ({len(rs)})' for tk, rs in sorted(hits.items())) + '</div>')
     big = sorted((r for r in rows if r["hi"]), key=lambda r: (-r["lo"], r["description"]))[:15]
     def trow(r):
         c = "up" if r["type"] == "BUY" else ("down" if r["type"].startswith("SELL") else "flat")
         mark = "＋" if c == "up" else ("−" if c == "down" else "=")
-        star = '<span class="badge pel">★ watchlist</span>' if watch_hit(r["description"]) else ""
+        star = '<span class="badge wlb">on watchlist</span>' if watch_hit(r["description"]) else ""
         return (f'<tr><td class="mono nowrap">{esc(r["date"] or "—")}</td>'
                 f'<td class="tk"><span class="sym cap">{esc(nice(r["description"][:60]))}{star}</span></td>'
                 f'<td><span class="pill {c}">{mark} {esc(r["type"])}</span></td>'
                 f'<td class="n mono nowrap">{esc(r["amount"])}</td><td class="n mono muted nowrap">{esc(r["filed"])}</td></tr>')
-    return ('<div class="callout light"><strong>Periodic transaction reports (278-T) — actual purchases and sales</strong>, '
-            'filed since the last annual report. Mostly municipal bonds and managed-account equity trades. '
-            'They are scanned PDFs read by OCR, so counts are approximate and a few lines are missed.</div>'
-            + ovl +
-            '<div class="tw"><table><thead><tr><th>Posted</th><th>Report</th><th class="n">Buys</th>'
-            '<th class="n">Sells</th><th class="n">Sum of ranges</th><th>Lines</th></tr></thead>'
-            f'<tbody>{trs}</tbody></table></div>'
-            + ('<details class="fold"><summary>Largest transactions in these reports '
-               f'({len(big)})</summary><div class="tw"><table><thead><tr><th>Trade date</th><th>Asset</th>'
-               '<th>Type</th><th class="n">Amount</th><th class="n">Posted</th></tr></thead><tbody>'
-               + "".join(trow(r) for r in big) + '</tbody></table></div></details>' if big else ""))
+    inner = ('<div class="callout light"><strong>Periodic transaction reports (278-T) — actual purchases and sales</strong>, '
+             'filed since the last annual report. Mostly municipal bonds and managed-account equity trades. '
+             'They are scanned PDFs read by OCR, so counts are approximate and a few lines are missed.</div>'
+             + ovl +
+             '<div class="tw"><table><caption class="sr">Trump 278-T transaction reports</caption><thead><tr><th>Posted</th><th>Report</th><th class="n">Buys</th>'
+             '<th class="n">Sells</th><th class="n">Sum of ranges</th><th>Lines</th></tr></thead>'
+             f'<tbody>{trs}</tbody></table></div>'
+             + ('<details class="fold"><summary>Largest transactions in these reports '
+                f'({len(big)})</summary><div class="tw"><table><caption class="sr">Largest Trump 278-T transactions</caption><thead><tr><th>Trade date</th><th>Asset</th>'
+                '<th>Type</th><th class="n">Amount</th><th class="n">Posted</th></tr></thead><tbody>'
+                + "".join(trow(r) for r in big) + '</tbody></table></div></details>' if big else ""))
+    if newu or err:
+        return banner + inner
+    return (f'<p class="quiet-note">No new 278-T reports since last run · {len(since)} on file</p>'
+            f'<details class="fold"><summary>278-T reports on file ({len(since)})</summary>{inner}</details>')
 
 def _next_trump_update(fetched_at_str):
     try:
@@ -775,10 +769,10 @@ def _trump_full(t):
                        ("AMZN", "AMAZON"), ("IBM", "IBM"), ("LLY", "LILLY"), ("TXN", "TEXAS INSTRUMENT"),
                        ("INTC", "INTEL"), ("MU", "MICRON"), ("UBER", "UBER")):
             if nm in d and tk not in ov: ov.append(tk)
-    ovl = (f'<div class="callout"><strong>\u2605 Watchlist overlap:</strong> {", ".join(ov)}.</div>') if ov else ""
+    ovl = (f'<div class="callout"><strong>Watchlist overlap:</strong> {", ".join(ov)}.</div>') if ov else ""
     rows = "".join(
         f'<tr><td class="tk"><span class="sym cap">{esc(nice(h["description"][:56]))}'
-        + ('<span class="badge pel">\u2605 watchlist</span>' if any(
+        + ('<span class="badge wlb">on watchlist</span>' if any(
             n in h["description"].upper() for n in ("NVIDIA", "BROADCOM", "ALPHABET", "AMAZON",
                                                     "IBM", "LILLY", "TEXAS INSTRUMENT", "INTEL",
                                                     "MICRON", "UBER")) else "")
@@ -788,7 +782,7 @@ def _trump_full(t):
             'purchases or sales and does not reflect current market value. It changes once a year.</div>'
             + ovl +
             '<details class="fold" open><summary>Top 10 reported holdings by value range</summary>'
-            '<div class="tw"><table><thead><tr><th>Asset</th><th class="n">Reported range</th></tr></thead>'
+            '<div class="tw"><table><caption class="sr">Top reported holdings by value range</caption><thead><tr><th>Asset</th><th class="n">Reported range</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>'
             f'<p class="note">Parsed from the certified PDF: {t["line_items_parsed"]:,} asset line items, '
             f'{t["unique_assets"]:,} distinct assets. Ranges for an asset held in several accounts are summed, '
@@ -831,9 +825,83 @@ def _ordinal(k):
     suffix = "th" if 10 <= k % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th")
     return f"{k}{suffix}"
 
-SORT_JS = "<script>\n(function(){\n  var tables = document.querySelectorAll('.tw table');\n  [].forEach.call(tables, function(tb) {\n    var headers = tb.querySelectorAll('th');\n    var body = tb.tBodies[0];\n    if (!body || !headers.length) return;\n    [].forEach.call(headers, function(th, i) {\n      var label = th.textContent.trim().toLowerCase();\n      if (!label.match(/^(ticker|last|day|5d|1m|z|vol)$/i)) return;\n      th.style.cursor = 'pointer';\n      th.title = 'Sort by ' + label;\n      th.addEventListener('click', function() {\n        var dir = this._d = (this._d === 'asc') ? 'desc' : 'asc';\n        var rows = [].slice.call(body.rows);\n        rows.sort(function(a, c) {\n          var va = parseCell((a.cells[i] || a).textContent),\n              vc = parseCell((c.cells[i] || c).textContent);\n          if (typeof va === 'number' && typeof vc === 'number') return dir === 'asc' ? va - vc : vc - va;\n          va = String(va); vc = String(vc);\n          return dir === 'asc' ? va.localeCompare(vc) : vc.localeCompare(va);\n        });\n        var frag = document.createDocumentFragment();\n        rows.forEach(function(r) { frag.appendChild(r); });\n        body.appendChild(frag);\n        [].forEach.call(headers, function(x) { x.classList.remove('sort-asc', 'sort-desc'); });\n        this.classList.add(dir === 'asc' ? 'sort-asc' : 'sort-desc');\n      });\n    });\n  });\n  function parseCell(s) {\n    s = (s || '').trim();\n    if (!s) return '';\n    var num = function(x) { return parseFloat(x.replace(/[^0-9.\\-]/g, '')) || 0; };\n    if (s.charAt(0) === '$') return num(s);                       // price\n    if (s.indexOf('\\u03c3') > 0) return num(s);                   // z-score\n    if (s.indexOf('\\u00d7') > 0) return num(s);                   // volume ratio\n    if (s.indexOf('%') > 0) return num(s);                        // percentage\n    return s.toLowerCase();                                       // ticker / text\n  }\n})();\n</script>"# ------------------------------------------------------------------ page
+SORT_JS = r"""<script>
+(function(){
+  function cellVal(c){
+    var sy = c.querySelector && c.querySelector('.sym');
+    var s = ((sy || c).textContent || '').trim();
+    if (!s || s === 'n/a' || s === '—') return null;
+    var num = function(x){ var v = parseFloat(x.replace(/[^0-9.\-]/g, '')); return isNaN(v) ? null : v; };
+    if (/^[$€¥]/.test(s)) return num(s);
+    if (s.indexOf('σ') > 0 || s.indexOf('×') > 0 || s.indexOf('%') > 0) return num(s);
+    return s.toLowerCase();
+  }
+  document.querySelectorAll('.tw table').forEach(function(tb){
+    var heads = tb.querySelectorAll('thead th');
+    [].forEach.call(heads, function(th, i){
+      var label = th.textContent.trim().toLowerCase();
+      if (!/^(ticker|last|day|5d|1m|z|vol)$/.test(label)) return;
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = th.textContent.trim();
+      btn.title = 'Sort by ' + label;
+      th.textContent = ''; th.appendChild(btn);
+      th.setAttribute('aria-sort', 'none'); th.setAttribute('data-col', label);
+      th.sortBy = function(dir){
+        [].forEach.call(tb.tBodies, function(body){
+          if (body.classList.contains('qhead')) return;
+          var rows = [].slice.call(body.rows);
+          rows.sort(function(a, c){
+            var va = cellVal(a.cells[i]), vc = cellVal(c.cells[i]);
+            if (va === null && vc === null) return 0;
+            if (va === null) return 1;
+            if (vc === null) return -1;
+            var r = (typeof va === 'number' && typeof vc === 'number') ? va - vc : String(va).localeCompare(String(vc));
+            return dir === 'asc' ? r : -r;
+          });
+          var frag = document.createDocumentFragment();
+          rows.forEach(function(r){ frag.appendChild(r); });
+          body.appendChild(frag);
+        });
+        [].forEach.call(heads, function(x){ if (x.hasAttribute('aria-sort')) x.setAttribute('aria-sort', 'none'); });
+        th.setAttribute('aria-sort', dir === 'asc' ? 'ascending' : 'descending');
+      };
+      btn.addEventListener('click', function(){
+        th.sortBy(th.getAttribute('aria-sort') === 'ascending' ? 'desc' : 'asc');
+      });
+    });
+  });
+  window.mmSort = function(v){
+    var p = (v || '').split(':'); if (p.length < 2) return;
+    var th = document.querySelector('#wl-table th[data-col="' + p[0] + '"]');
+    if (th && th.sortBy) th.sortBy(p[1]);
+  };
+  window.mmFilter = function(f){
+    var q = document.getElementById('wl-quiet'), h = document.getElementById('wl-qhead');
+    [].forEach.call(document.querySelectorAll('#wl-table tr[data-setup]'), function(r){
+      var tags = ' ' + r.getAttribute('data-setup') + ' ';
+      r.style.display = (!f || tags.indexOf(' ' + f + ' ') >= 0) ? '' : 'none';
+    });
+    if (h) h.style.display = f ? 'none' : '';
+    if (q && f) q.hidden = false;
+    else if (q && !f) { var b = h && h.querySelector('button'); q.hidden = !(b && b.getAttribute('aria-expanded') === 'true'); }
+  };
+  window.mmToggleFull = function(b){
+    var on = document.getElementById('wl-table').classList.toggle('full');
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    b.textContent = on ? 'Hide full table' : 'Show full table';
+  };
+  window.mmToggleQuiet = function(b){
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.getElementById('wl-quiet').hidden = !open;
+  };
+})();
+</script>"""
+
+# ------------------------------------------------------------------ page
 def main():
     q, p, tr = load("quotes.json"), load("pelosi.json"), load("trump.json")
+    _CTX["spx"] = next((i for i in (q or {}).get("indices", []) if i.get("symbol") == "^GSPC"), None)
     now = datetime.datetime.now(TZ)
     stamp = now.strftime("%A %d %B %Y, %H:%M %Z (UTC%z)")
     mkt = ""
@@ -854,7 +922,7 @@ def main():
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Market Monitor</title>
 <style>
-:root{{--bg:#f5f6f8;--card:#fff;--ink:#0f1419;--mut:#6a727e;--line:#e4e7eb;
+:root{{--bg:#f5f6f8;--card:#fff;--ink:#0f1419;--mut:#5c6470;--line:#e4e7eb;
 --up:#0a7d5a;--upbg:#e8f5f0;--down:#b3261e;--downbg:#fceceb;--accent:#141d28;--star:#7a4bd6;}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,
@@ -869,14 +937,14 @@ border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 13px;font
 .macro{{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}}
 .chip{{display:flex;align-items:baseline;gap:7px;background:rgba(255,255,255,.07);
 border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:7px 11px}}
-.chip .cl{{font-size:11px;color:#a9b6c4;text-transform:uppercase;letter-spacing:.05em;font-weight:650}}
+.chip .cl{{font-size:12px;color:#a9b6c4;text-transform:uppercase;letter-spacing:.05em;font-weight:650}}
 .chip .cv{{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}}
-.chip .cc{{font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums}}
+.chip .cc{{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}}
 .chip .cc.up{{color:#5ee0a8}} .chip .cc.down{{color:#ff9d94}} .chip .cc.flat{{color:#a9b6c4}}
 main{{padding:22px 0 60px}}
 .hero{{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
 border-radius:12px;padding:16px 20px 6px;margin-bottom:20px;box-shadow:0 1px 3px rgba(15,20,25,.06)}}
-.hero-h{{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px}}
+.hero-h{{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin:0 0 10px}}
 .hero-h span{{color:var(--mut);font-weight:600;text-transform:none;letter-spacing:0;font-size:12.5px}}
 .bullets{{list-style:none;margin:0;padding:0}}
 .bullets li{{display:flex;flex-wrap:wrap;gap:4px 12px;padding:9px 0 9px 16px;border-top:1px solid #f0f2f4;
@@ -888,7 +956,7 @@ position:relative;font-size:14px}}
 .b-new:before{{background:var(--star)!important}}
 .b-regimeriskon:before{{background:var(--up)!important}}
 .b-regimeriskoff:before{{background:var(--down)!important}}
-.b-quiet{{opacity:.62}}
+.b-warn:before{{background:#c98a00!important}}
 .bl{{font-weight:650;min-width:150px}} .bd{{color:#39424d;flex:1;min-width:220px}}
 .bd b{{font-weight:650;color:var(--ink)}}
 section{{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;
@@ -897,22 +965,21 @@ overflow:hidden;box-shadow:0 1px 2px rgba(15,20,25,.04)}}
 padding:14px 20px;border-bottom:1px solid var(--line)}}
 .hd h2{{margin:0;font-size:15px;font-weight:650}}
 .hd h2 .n{{color:var(--mut);font-weight:600;margin-right:8px}}
-.src{{font-size:11.5px;color:var(--mut)}}
+.src{{font-size:12px;color:var(--mut)}}
 .tw{{overflow-x:auto}}
 table{{width:100%;border-collapse:collapse;font-size:14px}}
-th{{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);
+th{{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);
 font-weight:700;padding:9px 18px;background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}}
 td{{padding:9px 18px;border-bottom:1px solid #f2f4f6;vertical-align:middle}}
 tr:last-child td{{border-bottom:none}}
 td.n,th.n{{text-align:right;white-space:nowrap}} .nowrap{{white-space:nowrap}}
-tr.calm td{{opacity:.4;font-size:13px}} tr.calm:hover td{{opacity:1}}
 tr.pop td{{background:#fffdf5;font-weight:700}}
 tr.pop td:first-child{{box-shadow:inset 4px 0 0 #e0b445}}
 .tk .sym{{display:block;font-weight:650}} .tk .sym.cap{{font-weight:600}}
-.tk .sub{{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}}
+.tk .sub{{display:block;font-size:12px;color:var(--mut);margin-top:1px}}
 .mono{{font-variant-numeric:tabular-nums}}
 .chg{{display:inline-flex;align-items:center;gap:4px;font-weight:650;font-variant-numeric:tabular-nums}}
-.chg.sm{{font-weight:500;font-size:13px;opacity:.85}} .chg .arw{{font-size:10px}}
+.chg.sm{{font-weight:500;font-size:13px}} .chg .arw{{font-size:12px}}
 .up{{color:var(--up)}} .down{{color:var(--down)}} .flat{{color:var(--mut)}}
 .spkc{{width:96px;padding-right:8px}} .spk{{display:block;margin-left:auto}}
 .rbc{{width:150px}}
@@ -921,17 +988,16 @@ background:linear-gradient(90deg,#e7eaee,#d6dbe1)}}
 .rb i{{position:absolute;top:-3px;width:3px;height:11px;border-radius:2px;background:var(--accent);
 transform:translateX(-1.5px)}}
 .rb.edge i{{background:#c98a00;width:4px}}
-.rbl{{display:block;font-size:11px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}}
-.rbl em{{font-style:normal;opacity:.75}}
-.badge{{display:inline-block;margin-left:6px;border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:700;
+.rbl{{display:block;font-size:12px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}}
+.rbl em{{font-style:normal}}
+.badge{{display:inline-block;margin-left:6px;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:700;
 vertical-align:1px}}
 .badge.hi{{background:var(--upbg);color:var(--up)}} .badge.lo{{background:var(--downbg);color:var(--down)}}
-.badge.pel{{background:#f2ecfd;color:var(--star)}} .badge.warn{{background:#fff2d6;color:#8a5a00}}
+.badge.pel{{background:#f2ecfd;color:#5b34b0}} .badge.wlb{{background:#eef0f3;color:#39424d}} .badge.warn{{background:#fff2d6;color:#8a5a00}}
 .badge.new{{background:var(--star);color:#fff}}
 .badge.trend-up{{background:#e8f5f0;color:#0a7d5a}}
 .badge.trend-dn{{background:#fceceb;color:#b3261e}}
 .badge.stretch{{background:#fff2d6;color:#8a5a00;border:1px solid #efd9ab}}
-.setups{{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}}
 .vpanel{{padding:16px 20px 4px}}
 .vhead{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:12px}}
 .vbig{{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1}}
@@ -944,7 +1010,7 @@ vertical-align:1px}}
 .vz-panic{{background:var(--down);color:#fff}}
 .vchartw{{display:flex;gap:6px;margin-bottom:24px}}
 .vyl{{position:relative;width:20px;flex:none}}
-.vyl span,.vxl span{{position:absolute;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1}}
+.vyl span,.vxl span{{position:absolute;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1}}
 .vyl span{{right:0;transform:translateY(-50%)}}
 .vplot{{position:relative;flex:1;min-width:0}}
 .vxl span{{top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap}}
@@ -963,30 +1029,21 @@ vertical-align:1px}}
 .vsince{{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}}
 .vsh{{font-size:13px;font-weight:650;margin-bottom:8px}}
 .vgrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;font-size:14px}}
-.vgrid .vk{{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:650}}
-.set-chip{{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12.5px}}
-.set-chip b{{font-weight:700;margin-right:2px}}
-.set-dot{{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0}}
-.set-force{{border-left:3px solid var(--up)}}
-.set-press{{border-left:3px solid var(--down)}}
-.set-str{{border-left:3px solid #c98a00}}
-.set-hi{{border-left:3px solid var(--up)}}
-.set-lo{{border-left:3px solid var(--down)}}
-.wl-toolbar{{display:flex;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line);background:#fafbfc}}
+.vgrid .vk{{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:650}}
+.wl-toolbar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);background:#fafbfc}}
 .wl-toolbar select{{padding:4px 8px;border:1px solid var(--line);border-radius:6px;font:13px -apple-system,sans-serif;color:var(--ink);background:#fff;cursor:pointer}}
-.wl-toolbar select:focus{{outline:none;border-color:var(--accent)}}
 .wl-mobile-sort{{display:none}}
-@media(max-width:640px){{.wl-mobile-sort{{display:block}}.wl-filter{{flex:1}}.sched-h{{font-size:11px}}}}
-.delta-strip{{background:#f0f2f5;border-radius:8px;padding:10px 14px;margin:10px 0 14px;font-size:13.5px}}.delta-strip h3{{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}}.delta-strip ul{{list-style:none;margin:0;padding:0}}.delta-strip li{{display:flex;gap:6px;align-items:baseline;padding:2px 0}}.delta-strip .bl{{white-space:nowrap;color:var(--mut);font-size:12px;flex-shrink:0}}.delta-strip .bd{{color:var(--ink)}}.delta-quiet{{background:#f0f2f5;border-radius:8px;padding:8px 14px;margin:10px 0 14px;font-size:13px;color:var(--mut);text-align:center}}.tw-collapse{{max-height:0;overflow:hidden;transition:max-height .35s ease}}.wl-toggle{{display:block;width:100%;padding:6px;margin:2px 0 0;background:none;border:1px dashed var(--line);border-radius:6px;font:12.5px -apple-system,sans-serif;color:var(--mut);cursor:pointer;transition:background .15s}}.wl-toggle:hover{{background:#f0f2f5;color:var(--ink)}}
+@media(max-width:640px){{.wl-mobile-sort{{display:block}}.wl-filter{{flex:1}}}}
+.delta-strip{{background:#f0f2f5;border-radius:8px;padding:10px 14px;margin:10px 0 14px;font-size:13.5px}}.delta-strip h3{{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}}.delta-strip ul{{list-style:none;margin:0;padding:0}}.delta-strip li{{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:2px 0}}.delta-strip .bl{{white-space:nowrap;color:var(--mut);font-size:12px;flex-shrink:0}}.delta-strip .bd{{color:var(--ink);min-width:0;flex:1 1 200px}}.wl-toggle{{margin-left:auto;padding:5px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;font:13px -apple-system,sans-serif;color:var(--ink);cursor:pointer}}.wl-toggle:hover{{background:#f0f2f5;color:var(--ink)}}
 .badge.unu{{background:#fdf0d9;color:#8a5a00;border:1px solid #efd9ab}}
 .zs{{font-variant-numeric:tabular-nums;font-weight:650;font-size:13px}}
-.zs.unu{{color:#8a5a00}} .zs.faint{{color:var(--mut);font-weight:500;opacity:.75}}
-.rtag{{display:inline-block;border-radius:4px;padding:0 6px;font-size:10.5px;font-weight:700;
+.zs.unu{{color:#8a5a00}} .zs.faint{{color:var(--mut);font-weight:500}}
+.rtag{{display:inline-block;border-radius:4px;padding:0 6px;font-size:12px;font-weight:700;
 text-transform:uppercase;letter-spacing:.03em}}
 .rtag.hi{{background:var(--upbg);color:var(--up)}}
 .rtag.lo{{background:var(--downbg);color:var(--down)}}
 .rtag.mid{{background:#eef0f3;color:var(--mut)}}
-.mini{{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}}
+.mini{{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}}
 .b-unu:before{{background:#c98a00!important}}
 .pill{{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid}}
 .pill.up{{background:var(--upbg);border-color:#bfe3d4;color:var(--up)}}
@@ -1002,27 +1059,34 @@ text-transform:uppercase;letter-spacing:.03em}}
 .fold summary{{cursor:pointer;padding:11px 18px;font-size:12.5px;font-weight:650;color:var(--mut);
 background:#fafbfc;list-style:none;user-select:none}}
 .fold summary::-webkit-details-marker{{display:none}}
-.fold summary:before{{content:"▸ ";font-size:11px}}
+.fold summary:before{{content:"▸ ";font-size:12px}}
 .fold[open] summary:before{{content:"▾ "}}
 .stalebar{{display:flex;flex-direction:column;gap:2px;padding:10px 18px;background:#fff8ea;
 border-bottom:1px solid #f0e0bd;color:#7a5200;font-size:12.5px}} .stalebar span{{color:#8a6a2f}}
 .unavail{{padding:24px 18px;display:flex;flex-direction:column;gap:4px;color:var(--mut);
 background:repeating-linear-gradient(45deg,#fbfcfd,#fbfcfd 10px,#f7f8fa 10px,#f7f8fa 20px)}}
 .unavail strong{{color:#8a5a00}}
-.legend{{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0 0 16px}}
+.legend{{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0;padding:10px 18px 0}}
 footer{{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 0;line-height:1.7}}
-.regime-bar{{display:flex;align-items:center;gap:8px;padding:6px 0 4px;font-size:14px;border-bottom:1px solid var(--line);margin-bottom:6px}}
-.regime-bar strong{{font-weight:700;text-transform:capitalize}}
+.regime-bar{{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0 4px;font-size:14px;border-bottom:1px solid var(--line);margin-bottom:6px}}
+.regime-bar strong{{font-weight:700;text-transform:capitalize;white-space:nowrap}}
 .regime-bar .regime-why{{color:var(--mut);font-size:12.5px}}
 .regime-dot{{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}}
-.quiet-hero{{padding:6px 0;font-size:13px;color:var(--mut);font-style:italic}}
-.rbl em{{font-style:normal;opacity:.65}}
-.sort-asc:after{{content:" \u25b2";font-size:9px;margin-left:2px}}
-.sort-desc:after{{content:" \u25bc";font-size:9px;margin-left:2px}}
-@media(max-width:780px){{th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){{display:none}}
-th,td{{padding-left:10px;padding-right:8px;font-size:13px}}
+.quiet-hero{{padding:6px 0 14px;font-size:13px;color:var(--mut)}}
+th button{{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit}}
+th button:hover{{color:var(--ink)}}
+th[aria-sort=ascending] button:after{{content:" \u25b2";font-size:12px}}
+th[aria-sort=descending] button:after{{content:" \u25bc";font-size:12px}}
+:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
+th button:focus-visible,.fold summary:focus-visible,.q-toggle:focus-visible{{outline-offset:-2px}}
+.sr{{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
+[hidden]{{display:none!important}}
+.tw:not(.full) .x{{display:none!important}}
+.q-toggle{{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;font:650 13px -apple-system,sans-serif;color:var(--mut);cursor:pointer}}
+.q-toggle .car{{display:inline-block;transition:transform .15s}} .q-toggle[aria-expanded=true] .car{{transform:rotate(90deg)}}
+tbody.qhead td{{background:#fafbfc;border-top:1px solid var(--line)}}
+@media(max-width:780px){{th,td{{padding-left:10px;padding-right:8px;font-size:13px}}
 .bl{{min-width:100%;font-size:13px}}
-.hero-h{{font-size:11px}}
 .bullets li{{font-size:13px;padding:7px 0 7px 14px}}
 .macro{{gap:5px}}
 .chip{{padding:5px 9px;font-size:12px}}
@@ -1032,52 +1096,44 @@ th,td{{padding-left:10px;padding-right:8px;font-size:13px}}
 @media(max-width:500px){{.wrap{{padding:0 12px}}
 .chip .cv{{font-size:13px}}
 td{{padding:7px 6px;font-size:12px}}
-.rbc{{width:60px}}
-.mini{{font-size:10px}}}}
+.rbc{{width:60px}}}}
 @media(max-width:640px){{
 section .tw table,.tw thead,.tw tbody,.tw th,.tw td,.tw tr{{display:block}}
 .tw thead{{display:none!important}}
 .tw tr{{margin-bottom:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);box-shadow:0 1px 2px rgba(15,20,25,.04)}}
 .tw td{{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border:none;font-size:13px;text-align:left!important}}
-.tw td:before{{content:attr(data-label);font-weight:600;color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;margin-right:8px}}
+.tw td:before{{content:attr(data-label);font-weight:600;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;margin-right:8px}}
 .tw td.n{{justify-content:space-between}}
-.tk .sub{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}}
 .tk .sym{{white-space:nowrap}}
 .spk{{width:62px!important;height:16px!important}}
 .rbc{{width:auto!important;flex:1;min-width:0;padding:4px 0!important;flex-direction:column;align-items:stretch!important}}
 .rb{{min-width:0;width:100%}}
-.rbl{{font-size:10.5px}}
-.mini{{font-size:10px}}}}
+.tk .sub{{white-space:normal!important;max-width:none!important}}
+.tw td.tk{{display:block;padding-bottom:8px}} .tw td.tk:before{{content:none}}
+.tw td.tk .sym{{font-size:15px}}}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <h1>Market Monitor</h1>
 <div class="updated"><span class="dot"></span>Last updated: {esc(stamp)}</div>
 <div class="sub-h">{esc(mkt)}</div>
-<div class="sched-h">▶ Auto-refresh: Mon · Wed · Fri — 22:30 {now.strftime("%Z")}</div>
+<div class="sched-h"><span aria-hidden="true">▶</span> Auto-refresh: Mon · Wed · Fri — 22:30 {now.strftime("%Z")}</div>
 {macro_strip(q)}
 </div></header>
 <main><div class="wrap">
-{build_today(q, p, q.get("macro", {}))}
-{build_setups(q)}
+{build_today(q, p, tr)}
 {build_delta(q, p, _load_prev(), tr)}
-<div class="legend"><span class="up">▲ + up</span><span class="down">▼ − down</span>
-<span>▬ flat</span><span>★ = on your watchlist</span>
-<span>Arrows and +/− carry the same meaning as the colours.</span></div>
 
-<section><div class="hd"><h2><span class="n">1</span>VIX — fear gauge</h2>{src(bool(q and q.get('macro')),'Yahoo Finance (^VIX)')}</div>
+<section><div class="hd"><h2><span class="n" aria-hidden="true">1</span>VIX — fear gauge</h2>{src(bool(q and q.get('macro')),'Yahoo Finance (^VIX)')}</div>
 {stale_banner("quotes","market")}<div class="vpanel">{sec_vix(q)}</div></section>
 
-<section><div class="hd"><h2><span class="n">2</span>Watchlist</h2>{src(bool(q and q.get('watchlist')),'Yahoo Finance')}</div>
+<section><div class="hd"><h2><span class="n" aria-hidden="true">2</span>Watchlist</h2>{src(bool(q and q.get('watchlist')),'Yahoo Finance')}</div>
 {stale_banner("quotes","market")}{sec_watch(q, p)}</section>
 
-<section><div class="hd"><h2><span class="n">3</span>Congress trading — Nancy Pelosi</h2>{src(bool(p and p.get('ok')),'House Clerk PTR filings')}</div>
+<section><div class="hd"><h2><span class="n" aria-hidden="true">3</span>Congress trading — Nancy Pelosi</h2>{src(bool(p and p.get('ok')),'House Clerk PTR filings')}</div>
 {stale_banner("pelosi","House disclosure")}{sec_pelosi(p)}</section>
 
-<section><div class="hd"><h2><span class="n">4</span>Trump — annual disclosure</h2>{src(bool(tr and tr.get('ok')),'OGE Form 278e')}</div>
+<section><div class="hd"><h2><span class="n" aria-hidden="true">4</span>Trump — annual disclosure</h2>{src(bool(tr and tr.get('ok')),'OGE Form 278e')}</div>
 {stale_banner("trump","OGE 278e")}{sec_trump(tr)}</section>
-
-<section><div class="hd"><h2><span class="n">5</span>Indices</h2>{src(bool(q and q.get('indices')),'Yahoo Finance')}</div>
-{stale_banner("quotes","market")}{sec_indices(q)}</section>
 
 <footer>{esc(runline)}<br>Informational only — not investment advice.</footer>
 {SORT_JS}

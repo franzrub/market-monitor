@@ -278,6 +278,15 @@ def main():
         a["lo"] += r["lo"]; a["hi"] += r["hi"]; a["lots"] += 1
     top = sorted(agg.values(), key=lambda x: -x["lo"])[:25]
     txns = transactions(filings, annual["date"])
+    if disc_err and not txns:
+        # discovery failed: carry the last known 278-T list over rather than reporting "none"
+        try:
+            prev_t = json.load(open(OUT)).get("transaction_reports") or []
+            if prev_t:
+                txns = prev_t
+                print(f"  carried over {len(prev_t)} 278-T report(s) from the previous trump.json")
+        except Exception:
+            pass
     ry = re.search(r"\((\d{4})\)", annual["label"])
     out = {"source": f"U.S. Office of Government Ethics — OGE Form 278e ({annual['label']}"
                      f"{', report year ' + str(int(ry.group(1)) - 1) if ry else ''}; posted by OGE {annual['date']})",

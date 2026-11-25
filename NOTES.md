@@ -121,3 +121,17 @@ Retry `publish` once the deployment runtime is enabled; the app dir is ready as-
   stay readable at phone width.
 - Also fixed in the same change: `build_setups` was rendered twice, and the Indices section sat
   inside `<footer>` with an unclosed `<section>`.
+
+## Accessibility + signal-over-noise pass (2026-11-25)
+- Trump: `discovery_error` (OGE index unreachable) now shows a stale warning + a Today bullet,
+  never "No 278-T filed". `fetch_trump.py` carries over the previous 278-T list when discovery fails.
+- A11y: no opacity-dimmed rows (quiet names fold behind "N names with no signal today"), text ≥12px,
+  all text ≥4.5:1 (`--mut` darkened to #5c6470), sortable headers are buttons with aria-sort,
+  labelled selects, aria-expanded toggles, arrows/axis labels aria-hidden, Today is an h2,
+  table captions, :focus-visible outline.
+- One definition per signal: near high/low = within 3% of the 52w extreme; trend badges are now
+  relative to the S&P 500 (5d AND 1M beat/trail by ≥3 pp); ★ = appears in Pelosi filings only.
+- "New 52-week low" = today's intraday low touched the 52w low (wording says "touched").
+- Removed: Leading/Lagging bullets, setups strip, empty delta box, Indices section (now header
+  chips), header percentile tags. Regime = VIX zone + S&P vs 50-day average.
+- Watchlist compact view: Ticker, Last, Day, 1M, 52-week; 5d/z/vol/30D only in full table.
