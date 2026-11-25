@@ -36,12 +36,12 @@ WATCH = [("BRK-B", "Berkshire Hathaway Inc. Class B", "BRK.B"), ("GOOGL", "Alpha
          ("600111.SS", "China Northern Rare Earth (Group) High-Tech", None),
          ("000831.SZ", "China Rare Earth Resources And Technology", None)]
 
-def yahoo(symbol):
+def yahoo(symbol, rng="6mo"):
     last_err = None
     for attempt in range(6):
         host = "query1" if attempt % 2 == 0 else "query2"
         url = (f"https://{host}.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(symbol)
-               + "?range=6mo&interval=1d")
+               + f"?range={rng}&interval=1d")
         try:
             raw = http_get(url)
             if b'"chart"' not in raw[:200]:
@@ -94,7 +94,12 @@ def yahoo(symbol):
         avg_vol = sum(prior_v) / len(prior_v)
         if avg_vol > 0:
             rvol = vols[-1] / avg_vol
+    tz = meta.get("gmtoffset") or 0
+    dated = [[datetime.datetime.fromtimestamp(t + tz, datetime.timezone.utc).strftime("%Y-%m-%d"),
+              round(c, 4)] for t, c in closes]
     return {"symbol": symbol,
+            # dated daily closes: the VIX panel uses them for its chart and "since last >30"
+            "closes": dated,
             "z": z, "sigma": sigma, "rvol": rvol, "avg_vol": avg_vol,
             "volume": vols[-1] if vols else None, "bars": len(closes),
             "month_pct": (last / month_ref - 1) * 100 if month_ref else None,
@@ -129,7 +134,8 @@ def fetch(symbol):
     errs = []
     for fn in (yahoo, stooq):
         try:
-            return fn(symbol), None
+            # 2 years of VIX for the fear-gauge chart; everything else keeps 6 months
+            return (fn(symbol, "2y") if fn is yahoo and symbol == "^VIX" else fn(symbol)), None
         except Exception as e:
             errs.append(f"{fn.__name__}: {e}")
     return None, "; ".join(errs)

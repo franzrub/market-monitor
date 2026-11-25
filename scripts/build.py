@@ -419,6 +419,140 @@ def macro_strip(q):
                   f'<span class="cc {c}">{a}{delta}</span></div>')
     return f'<div class="macro">{chips}</div>'
 
+# ------------------------------------------------------------------ VIX panel
+VIX_ZONES = [  # (upper bound, key, label, what the "buy >30 / trim <15" rule says)
+    (15, "calm", "Calm", "below 15 — the zone where the rule trims"),
+    (20, "normal", "Normal", "15–20 — the rule does nothing"),
+    (30, "elev", "Elevated", "20–30 — the rule does nothing"),
+    (40, "fear", "Fear", "above 30 — the zone where the rule buys"),
+    (1e9, "panic", "Panic", "above 40 — historically the strongest buy zone"),
+]
+
+def _vix_zone(v):
+    return next(z for z in VIX_ZONES if v < z[0])
+
+def _vix_episodes(closes, thr=30, gap=5):
+    """Runs of closes above thr; runs separated by <= gap sessions count as one episode."""
+    eps, last_i = [], None
+    for i, (_, c) in enumerate(closes):
+        if c > thr:
+            if last_i is not None and i - last_i <= gap: eps[-1][1] = i
+            else: eps.append([i, i])
+            last_i = i
+    return eps
+
+def _close_on_or_before(closes, day):
+    prev = None
+    for d, c in closes or []:
+        if d > day: break
+        prev = c
+    return prev
+
+def _vix_chart(closes, w=1000, h=200):
+    """Line + zone bands in a stretchable SVG; axis labels and the last-point dot are HTML
+    positioned in %, so they don't get squashed when the chart is narrow (phone)."""
+    vals = [c for _, c in closes]
+    lo, hi = 0.0, max(45.0, max(vals) * 1.08)
+    n = len(vals)
+    X = lambda i: i * w / (n - 1)
+    Y = lambda v: h - (v - lo) / (hi - lo) * h
+    pct_x = lambda i: i / (n - 1) * 100
+    pct_y = lambda v: (1 - (v - lo) / (hi - lo)) * 100
+    g, ylab, xlab = [], [], []
+    g.append(f'<rect x="0" y="0" width="{w}" height="{Y(30):.1f}" class="vz-buy"/>')
+    g.append(f'<rect x="0" y="{Y(15):.1f}" width="{w}" height="{h-Y(15):.1f}" class="vz-trim"/>')
+    for t in (10, 15, 20, 30, 40):
+        if t < hi:
+            g.append(f'<line x1="0" x2="{w}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" '
+                     f'class="{"vg-key" if t in (15, 30) else "vg"}"/>')
+            ylab.append(f'<span style="top:{pct_y(t):.2f}%">{t}</span>')
+    seen = set()
+    for i, (d, _) in enumerate(closes):
+        ym = d[:7]
+        if ym in seen: continue
+        seen.add(ym)
+        m = int(d[5:7])
+        if m in (1, 4, 7, 10) and i > 0:
+            lab = datetime.date(int(d[:4]), m, 1).strftime("%b %y")
+            # Jan/Jul only on phones (class "minor" is hidden there)
+            xlab.append(f'<span class="{"" if m in (1, 7) else "minor"}" style="left:{pct_x(i):.2f}%">{lab}</span>')
+    pts = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
+    g.append(f'<polyline points="{pts}" class="vl"/>')
+    return ('<div class="vchartw"><div class="vyl">' + "".join(ylab) + '</div>'
+            '<div class="vplot">'
+            f'<svg class="vchart" viewBox="0 0 {w} {h}" preserveAspectRatio="none" role="img" '
+            'aria-label="VIX daily closes, last two years, with the 15 and 30 levels marked">'
+            + "".join(g) + '</svg>'
+            f'<i class="vdot" style="left:100%;top:{pct_y(vals[-1]):.2f}%"></i>'
+            '<div class="vxl">' + "".join(xlab) + '</div></div></div>')
+
+def sec_vix(q):
+    vix = next((m for m in (q or {}).get("macro", []) if m["symbol"] == "^VIX"), None)
+    if not vix:
+        return unavailable("The VIX could not be retrieved from Yahoo Finance.")
+    closes = vix.get("closes") or []
+    v = vix["last"]
+    _, zkey, zlab, zrule = _vix_zone(v)
+    c = cls_of(vix.get("chg_pct"))
+    a = "▲" if c == "up" else ("▼" if c == "down" else "▬")
+    # percentile vs the last 252 daily closes (one trading year), not the 3x/week snapshots
+    yr = [x for _, x in closes[-253:-1]]
+    pctl = _ordinal(round(sum(1 for x in yr if x < v) / len(yr) * 100)) if len(yr) >= 100 else None
+    head = (f'<div class="vhead"><div class="vbig mono">{v:.2f}</div>'
+            f'<div class="vmeta"><span class="vzone vz-{zkey}">{zlab}</span>'
+            f'<span class="chg {c}"><span class="arw">{a}</span>{vix["chg_pct"]:+.2f}% today</span>'
+            + (f'<span class="muted">{esc(pctl)} percentile of the past year</span>' if pctl else "")
+            + f'<div class="vrule">{esc(zrule)}.</div></div></div>')
+    if len(closes) < 30:
+        return head + '<p class="note">Not enough VIX history yet for the chart.</p>'
+
+    eps = _vix_episodes(closes)
+    days30 = sum(1 for _, x in closes if x > 30)
+    span_from = datetime.date.fromisoformat(closes[0][0]).strftime("%b %Y")
+    stats = [f'<b>{days30}</b> closes above 30 since {span_from} '
+             f'(<b>{len(eps)}</b> separate episode{"s" if len(eps) != 1 else ""})',
+             f'2-year range <b>{min(x for _, x in closes):.1f}</b>–<b>{max(x for _, x in closes):.1f}</b>']
+
+    since = ""
+    if eps:
+        s0, s1 = eps[-1]
+        peak_i = max(range(s0, s1 + 1), key=lambda i: closes[i][1])
+        sig_day, sig_v = closes[s1]      # last close above 30 in the latest episode
+        peak_day, peak_v = closes[peak_i]
+        rows = []
+        spx = next((i for i in q.get("indices", []) if i["symbol"] == "^GSPC"), None)
+        def ret(rec):
+            ref = _close_on_or_before(rec.get("closes"), sig_day)
+            return (rec["last"] / ref - 1) * 100 if ref else None
+        spx_r = ret(spx) if spx else None
+        wl = [(w["requested"], ret(w)) for w in q.get("watchlist", [])]
+        wl = [(t, r) for t, r in wl if r is not None]
+        if wl:
+            avg = sum(r for _, r in wl) / len(wl)
+            ups = sum(1 for _, r in wl if r > 0)
+            best = max(wl, key=lambda x: x[1]); worst = min(wl, key=lambda x: x[1])
+            sessions = len(closes) - 1 - s1
+            fmt_d = lambda d: datetime.date.fromisoformat(d).strftime("%-d %b %Y")
+            since = (f'<div class="vsince"><div class="vsh">Since the last close above 30 — '
+                     f'{fmt_d(sig_day)} ({sig_v:.2f})'
+                     + (f', peak {peak_v:.2f} on {fmt_d(peak_day)}' if peak_day != sig_day else "")
+                     + f' · {sessions} session{"s" if sessions != 1 else ""} ago</div>'
+                     f'<div class="vgrid">'
+                     + (f'<div><span class="vk">S&amp;P 500</span>{pct(spx_r)}</div>' if spx_r is not None else "")
+                     + f'<div><span class="vk">Watchlist, equal weight</span>{pct(avg)}</div>'
+                     f'<div><span class="vk">Names up</span><span class="mono"><b>{ups}</b> of {len(wl)}</span></div>'
+                     f'<div><span class="vk">Best</span><b>{esc(best[0])}</b> {pct(best[1])}</div>'
+                     f'<div><span class="vk">Worst</span><b>{esc(worst[0])}</b> {pct(worst[1])}</div>'
+                     f'</div></div>')
+    return (head + _vix_chart(closes)
+            + '<div class="vlegend"><span><i class="sw sw-buy"></i>above 30: rule buys</span>'
+              '<span><i class="sw sw-trim"></i>below 15: rule trims</span>'
+              f'<span>{" · ".join(stats)}</span></div>'
+            + since
+            + '<p class="note">The rule tested here is “buy when the VIX is above 30, trim when it is below 15”. '
+              'Closes above 30 cluster in a few episodes, so the history behind it is a handful of data points, '
+              'and short-term returns after a signal say little about the 12-month returns the rule relies on.</p>')
+
 def sec_indices(q):
     if not q or not q.get("indices"):
         return unavailable("No index data could be retrieved from Yahoo Finance or Stooq.")
@@ -691,11 +825,11 @@ def _pctile_str(val, series_key):
     # percentile of val in vals (interpolated)
     pos = sum(1 for v in vals if v < val) + 0.5 * sum(1 for v in vals if v == val)
     p = pos / n * 100
-    if p >= 99: suffix = "st"
-    elif p >= 90: suffix = "th"
-    elif p >= 80: suffix = "th"
-    else: suffix = "th"
-    return f"{p:.0f}{suffix}"
+    return _ordinal(round(p))
+
+def _ordinal(k):
+    suffix = "th" if 10 <= k % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th")
+    return f"{k}{suffix}"
 
 SORT_JS = "<script>\n(function(){\n  var tables = document.querySelectorAll('.tw table');\n  [].forEach.call(tables, function(tb) {\n    var headers = tb.querySelectorAll('th');\n    var body = tb.tBodies[0];\n    if (!body || !headers.length) return;\n    [].forEach.call(headers, function(th, i) {\n      var label = th.textContent.trim().toLowerCase();\n      if (!label.match(/^(ticker|last|day|5d|1m|z|vol)$/i)) return;\n      th.style.cursor = 'pointer';\n      th.title = 'Sort by ' + label;\n      th.addEventListener('click', function() {\n        var dir = this._d = (this._d === 'asc') ? 'desc' : 'asc';\n        var rows = [].slice.call(body.rows);\n        rows.sort(function(a, c) {\n          var va = parseCell((a.cells[i] || a).textContent),\n              vc = parseCell((c.cells[i] || c).textContent);\n          if (typeof va === 'number' && typeof vc === 'number') return dir === 'asc' ? va - vc : vc - va;\n          va = String(va); vc = String(vc);\n          return dir === 'asc' ? va.localeCompare(vc) : vc.localeCompare(va);\n        });\n        var frag = document.createDocumentFragment();\n        rows.forEach(function(r) { frag.appendChild(r); });\n        body.appendChild(frag);\n        [].forEach.call(headers, function(x) { x.classList.remove('sort-asc', 'sort-desc'); });\n        this.classList.add(dir === 'asc' ? 'sort-asc' : 'sort-desc');\n      });\n    });\n  });\n  function parseCell(s) {\n    s = (s || '').trim();\n    if (!s) return '';\n    var num = function(x) { return parseFloat(x.replace(/[^0-9.\\-]/g, '')) || 0; };\n    if (s.charAt(0) === '$') return num(s);                       // price\n    if (s.indexOf('\\u03c3') > 0) return num(s);                   // z-score\n    if (s.indexOf('\\u00d7') > 0) return num(s);                   // volume ratio\n    if (s.indexOf('%') > 0) return num(s);                        // percentage\n    return s.toLowerCase();                                       // ticker / text\n  }\n})();\n</script>"# ------------------------------------------------------------------ page
 def main():
@@ -798,6 +932,38 @@ vertical-align:1px}}
 .badge.trend-dn{{background:#fceceb;color:#b3261e}}
 .badge.stretch{{background:#fff2d6;color:#8a5a00;border:1px solid #efd9ab}}
 .setups{{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}}
+.vpanel{{padding:16px 20px 4px}}
+.vhead{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:12px}}
+.vbig{{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1}}
+.vmeta{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px}}
+.vmeta .muted{{color:var(--mut)}}
+.vrule{{flex-basis:100%;color:#39424d;font-size:13.5px}}
+.vzone{{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.02em}}
+.vz-calm{{background:#e9eef6;color:#2f4b75}} .vz-normal{{background:#eef0f3;color:#4a525d}}
+.vz-elev{{background:#fff2d6;color:#8a5a00}} .vz-fear{{background:var(--downbg);color:var(--down)}}
+.vz-panic{{background:var(--down);color:#fff}}
+.vchartw{{display:flex;gap:6px;margin-bottom:24px}}
+.vyl{{position:relative;width:20px;flex:none}}
+.vyl span,.vxl span{{position:absolute;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1}}
+.vyl span{{right:0;transform:translateY(-50%)}}
+.vplot{{position:relative;flex:1;min-width:0}}
+.vxl span{{top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap}}
+.vchart{{display:block;width:100%;height:200px}}
+.vdot{{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent)}}
+@media (max-width:600px){{.vxl .minor{{display:none}} .vchart{{height:170px}} .vbig{{font-size:34px}}}}
+.vchart .vz-buy{{fill:#b3261e;opacity:.07}} .vchart .vz-trim{{fill:#2f4b75;opacity:.07}}
+.vchart .vg{{stroke:#e4e7eb;stroke-width:1;vector-effect:non-scaling-stroke}}
+.vchart .vg-key{{stroke:#9aa3ad;stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}}
+.vchart .vl{{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}}
+.vlegend{{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mut);margin:6px 0 4px}}
+.vlegend b{{color:var(--ink)}}
+.sw{{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}}
+.vpanel .note{{margin:12px -20px 0}}
+.sw-buy{{background:rgba(179,38,30,.18)}} .sw-trim{{background:rgba(47,75,117,.18)}}
+.vsince{{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}}
+.vsh{{font-size:13px;font-weight:650;margin-bottom:8px}}
+.vgrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;font-size:14px}}
+.vgrid .vk{{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:650}}
 .set-chip{{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12.5px}}
 .set-chip b{{font-weight:700;margin-right:2px}}
 .set-dot{{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0}}
@@ -893,29 +1059,27 @@ section .tw table,.tw thead,.tw tbody,.tw th,.tw td,.tw tr{{display:block}}
 <main><div class="wrap">
 {build_today(q, p, q.get("macro", {}))}
 {build_setups(q)}
-{build_setups(q)}
 {build_delta(q, p, _load_prev(), tr)}
 <div class="legend"><span class="up">▲ + up</span><span class="down">▼ − down</span>
 <span>▬ flat</span><span>★ = on your watchlist</span>
 <span>Arrows and +/− carry the same meaning as the colours.</span></div>
 
-<section><div class="hd"><h2><span class="n">1</span>Watchlist</h2>{src(bool(q and q.get('watchlist')),'Yahoo Finance')}</div>
+<section><div class="hd"><h2><span class="n">1</span>VIX — fear gauge</h2>{src(bool(q and q.get('macro')),'Yahoo Finance (^VIX)')}</div>
+{stale_banner("quotes","market")}<div class="vpanel">{sec_vix(q)}</div></section>
+
+<section><div class="hd"><h2><span class="n">2</span>Watchlist</h2>{src(bool(q and q.get('watchlist')),'Yahoo Finance')}</div>
 {stale_banner("quotes","market")}{sec_watch(q, p)}</section>
 
-<section><div class="hd"><h2><span class="n">2</span>Congress trading — Nancy Pelosi</h2>{src(bool(p and p.get('ok')),'House Clerk PTR filings')}</div>
+<section><div class="hd"><h2><span class="n">3</span>Congress trading — Nancy Pelosi</h2>{src(bool(p and p.get('ok')),'House Clerk PTR filings')}</div>
 {stale_banner("pelosi","House disclosure")}{sec_pelosi(p)}</section>
 
-<section><div class="hd"><h2><span class="n">3</span>Trump — annual disclosure</h2>{src(bool(tr and tr.get('ok')),'OGE Form 278e')}</div>
+<section><div class="hd"><h2><span class="n">4</span>Trump — annual disclosure</h2>{src(bool(tr and tr.get('ok')),'OGE Form 278e')}</div>
 {stale_banner("trump","OGE 278e")}{sec_trump(tr)}</section>
 
-<footer>{esc(runline)}<br>Informational only — not investment advice.
-
-<h2><span class="n">4</span>Indices</h2>{src(bool(q and q.get('indices')),'Yahoo Finance')}</div>
+<section><div class="hd"><h2><span class="n">5</span>Indices</h2>{src(bool(q and q.get('indices')),'Yahoo Finance')}</div>
 {stale_banner("quotes","market")}{sec_indices(q)}</section>
 
-<section><div class="hd">
-
-</footer>
+<footer>{esc(runline)}<br>Informational only — not investment advice.</footer>
 {SORT_JS}
 </div></main></body></html>"""
     try:

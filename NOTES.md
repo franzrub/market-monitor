@@ -105,3 +105,19 @@ Retry `publish` once the deployment runtime is enabled; the app dir is ready as-
   `.env.deploy`, never committed). It must be disabled so the two don't both publish;
   after that QM can stay off (`qm-off`). `run_all.sh` / `deploy_*.py` are kept only as history.
 - A manual run: Actions → refresh → Run workflow (untick "deploy" for a dry run).
+
+## VIX panel (2026-11-25)
+- New section 1 "VIX — fear gauge" (`sec_vix` in `build.py`): level, zone (Calm <15 · Normal · Elevated ·
+  Fear >30 · Panic >40) with what the "buy >30 / trim <15" rule says, a 2-year chart with the 15/30
+  bands, count of closes >30 and episodes (runs ≤5 sessions apart merge), and "since the last close
+  above 30": S&P 500, equal-weight watchlist, names up, best/worst.
+- Data: `fetch_quotes.py` now stores dated daily `closes` on every symbol; ^VIX is fetched with
+  `range=2y`, everything else stays 6mo. Watchlist returns use the close on or before the signal day
+  (A-shares trade different days).
+- The panel's percentile uses the last 252 daily VIX closes, not `macro_history.json` (that only
+  has 3 snapshots a week since the history started, so it read 100th far too easily).
+  `_pctile_str` ordinals fixed ("100st" → "100th").
+- Chart: stretchable SVG for line/bands; axis labels and the last-point dot are HTML in % so they
+  stay readable at phone width.
+- Also fixed in the same change: `build_setups` was rendered twice, and the Indices section sat
+  inside `<footer>` with an unclosed `<section>`.
