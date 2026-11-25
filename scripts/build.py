@@ -346,6 +346,27 @@ def build_today(q, p, tr=None):
             bullets.append(("new", f"New Pelosi disclosure{'s' if len(fresh) > 1 else ''}"
                             + (f" — {len(ov)} on watchlist" if ov else ""), txt))
 
+    # new Trump 278-T reports: count, filing dates, and which watchlist names they trade
+    if tr:
+        newu = set(tr.get("new_reports") or [])
+        fresh_t = [x for x in tr.get("transaction_reports", []) if x.get("url") in newu]
+        if fresh_t:
+            names = {}
+            for x in fresh_t:
+                for r in x.get("rows", []) if x.get("ok") else []:
+                    tk = watch_hit(r.get("description"))
+                    if tk:
+                        names.setdefault(tk, set()).add("buy" if r.get("type") == "BUY" else "sell")
+            dates = ", ".join(esc(x.get("filed", "")) for x in fresh_t)
+            txt = f"posted {dates}"
+            if names:
+                txt += " · watchlist names traded: " + ", ".join(
+                    f'<b>{esc(tk)}</b> ({"/".join(sorted(v))})' for tk, v in sorted(names.items()))
+            unread = sum(1 for x in fresh_t if not x.get("ok"))
+            if unread:
+                txt += f" · {unread} not readable yet"
+            bullets.append(("new", f"New Trump 278-T report{'s' if len(fresh_t) > 1 else ''}", txt))
+
     fails = []
     if tr and tr.get("discovery_error"):
         fails.append("Trump 278-T list not verified")

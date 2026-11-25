@@ -135,3 +135,15 @@ Retry `publish` once the deployment runtime is enabled; the app dir is ready as-
 - Removed: Leading/Lagging bullets, setups strip, empty delta box, Indices section (now header
   chips), header percentile tags. Regime = VIX zone + S&P vs 50-day average.
 - Watchlist compact view: Ticker, Last, Day, 1M, 52-week; 5d/z/vol/30D only in full table.
+
+## OGE index moved to /v3/ (fixed 2026-11-25)
+- `API.xsp/v2/rest` now answers 200 with a ~1.6 KB HTML stub ("This page is used to allow access to
+  REST Services"), so discovery failed with "malformed index" from ~late Sep 2026 and the 278-Ts of
+  09/17 and 11/01/2026 never reached the page. OGE's search page now calls `API.xsp/v3/rest`
+  (same row format; the search value is filtered server-side, so the answer is ~12 KB, not 7 MB).
+- `discover()` first reads `apiUrl` from OGE's own search page
+  (www.oge.gov … Officials Individual Disclosures Search Collection), then tries v3, then v2,
+  so the next move is picked up without a code change. Errors list every path tried.
+- Today hero: bullet "New Trump 278-T reports" with filing dates and the watchlist names they trade.
+- Local runs need `pypdf` (requirements.txt) and tesseract for image-only 278-Ts (08/12/2026 is one);
+  both are installed in the Action.

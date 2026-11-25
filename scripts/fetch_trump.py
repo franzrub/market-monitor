@@ -7,7 +7,12 @@ with every filing. 278-Ts are scanned PDFs: the text layer is OCR-noisy and some
 at all, in which case we OCR them with tesseract when it is installed."""
 import json, re, os, time, subprocess, datetime, hashlib, shutil, tempfile
 
-OGE_API = "https://extapps2.oge.gov/201/Presiden.nsf/API.xsp/v2/rest?start=0&length=100000&search%5Bvalue%5D=Trump"
+# OGE moved its index API from /v2/ to /v3/ (Nov 2026); /v2/ now answers with an HTML stub.
+# The endpoint is read from OGE's own search page first, so a future move is picked up too.
+OGE_BASE = "https://extapps2.oge.gov"
+OGE_SEARCH_PAGE = "https://www.oge.gov/web/oge.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm"
+OGE_API_KNOWN = ["/201/Presiden.nsf/API.xsp/v3/rest", "/201/Presiden.nsf/API.xsp/v2/rest"]
+OGE_QUERY = "?start=0&length=100000&search%5Bvalue%5D=Trump"
 # last known annual — used only if the OGE index API is unreachable
 FALLBACK_ANNUAL = {"url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/69AEAA9D7455ACD585258E27002DDEE1/$FILE/Donald-J-Trump-2026-278ANNUAL.pdf",
                    "label": "Annual (2026)", "date": "2026-07-01"}
@@ -51,26 +56,36 @@ def curl(url, dest, timeout=300):
     return ok
 
 # ------------------------------------------------------------------ discovery
+def _api_candidates():
+    """API paths to try: the one OGE's search page currently uses, then the known ones."""
+    found = []
+    r = subprocess.run(["curl", "-sS", "-L", "--max-time", "60", "-A", "Mozilla/5.0", OGE_SEARCH_PAGE],
+                       capture_output=True)
+    if r.returncode == 0:
+        for m in re.finditer(r'apiUrl\s*=\s*(?:"|&quot;)([^"&]+?/API\.xsp/[^"&]+?)(?:"|&quot;)',
+                             r.stdout.decode(errors="replace")):
+            path = re.sub(r"^https?://[^/]+", "", m.group(1))
+            if path not in found: found.append(path)
+    return found + [p for p in OGE_API_KNOWN if p not in found]
+
 def discover():
     """All of Trump's filings from the OGE index: [{label, url, date}] newest first.
-    The index is a ~7 MB JSON document, so a short read can truncate it: retry, and
-    ignore anything in it that is not a well-formed row."""
-    last = ""
-    for attempt in range(3):
+    The API filters server-side on the search value, so the answer is small; anything in it
+    that is not a well-formed row is ignored."""
+    errs = []
+    for path in _api_candidates():
+        url = OGE_BASE + path + OGE_QUERY
         r = subprocess.run(["curl", "-sS", "-L", "--max-time", "300", "--retry", "2",
-                            "-A", "Mozilla/5.0", OGE_API], capture_output=True)
+                            "-A", "Mozilla/5.0", url], capture_output=True)
         if r.returncode != 0:
-            last = f"curl exit {r.returncode}: {r.stderr.decode()[-120:]}"
-            continue
+            errs.append(f"{path}: curl exit {r.returncode}"); continue
         try:
             doc = json.loads(r.stdout)
         except Exception as e:
-            last = f"malformed index ({len(r.stdout)} bytes): {type(e).__name__}"
-            continue
+            errs.append(f"{path}: not JSON ({len(r.stdout)} bytes)"); continue
         rows = doc.get("data") if isinstance(doc, dict) else doc
         if not isinstance(rows, list) or not rows:
-            last = "index contained no rows"
-            continue
+            errs.append(f"{path}: no rows"); continue
         out = []
         for row in rows:
             if not isinstance(row, dict):
@@ -83,9 +98,10 @@ def discover():
                             "date": str(row.get("docDate", ""))[:10]})
         if out:
             out.sort(key=lambda f: f["date"], reverse=True)
+            print(f"  OGE index: {path} -> {len(out)} Trump PDFs", flush=True)
             return out
-        last = "no Trump filings found in the index"
-    raise IOError(f"OGE index API unusable: {last}")
+        errs.append(f"{path}: no Trump filings")
+    raise IOError("OGE index API unusable: " + "; ".join(errs))
 
 # ------------------------------------------------------------------ 278-T
 T_RANGES = [(1001, 15000), (15001, 50000), (50001, 100000), (100001, 250000), (250001, 500000),
