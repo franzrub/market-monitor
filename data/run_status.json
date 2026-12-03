@@ -1,23 +1,23 @@
 {
- "run_at": "2026-12-01T10:28:35.364576+01:00",
- "run_at_human": "2026-12-01 10:28 CET",
+ "run_at": "2026-12-03T21:38:35.835621+01:00",
+ "run_at_human": "2026-12-03 21:38 CET",
  "sources": {
   "quotes": {
    "ok": true,
    "detail": "ok",
-   "age_hours": 0.006302224444444444,
+   "age_hours": 0.006083191666666667,
    "stale": false
   },
   "pelosi": {
    "ok": true,
    "detail": "ok",
-   "age_hours": 0.00010760083333333334,
+   "age_hours": 2.1214166666666664e-05,
    "stale": false
   },
   "trump": {
    "ok": true,
    "detail": "ok",
-   "age_hours": 0.00017509027777777778,
+   "age_hours": 5.311944444444445e-05,
    "stale": false
   }
  },
