@@ -5,6 +5,17 @@
  "primary_source_note": "house-stock-watcher unavailable (HTTP Error 403: Forbidden)",
  "rows": [
   {
+   "date": "11/16/2026",
+   "disclosed": "12/11/2026",
+   "ticker": "",
+   "asset": "1635 Chestnut Street",
+   "class": "OT",
+   "class_label": "OT",
+   "type": "BUY",
+   "amount": "$1,000,001 - $5,000,000",
+   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037991.pdf"
+  },
+  {
    "date": "10/07/2026",
    "disclosed": "11/6/2026",
    "ticker": "WBD",
@@ -432,17 +443,6 @@
    "type": "BUY",
    "amount": "$500,001 - $1,000,000",
    "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
-  },
-  {
-   "date": "12/20/2024",
-   "disclosed": "1/17/2025",
-   "ticker": "PANW",
-   "asset": "Palo Alto Networks, Inc.",
-   "class": "ST",
-   "class_label": "stock",
-   "type": "BUY",
-   "amount": "$1,000,001 - $5,000,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
   }
  ],
  "filings": [
@@ -472,6 +472,11 @@
    "rows": 1
   },
   {
+   "doc": "20037991",
+   "filed": "12/11/2026",
+   "rows": 1
+  },
+  {
    "doc": "20026590",
    "filed": "1/17/2025",
    "rows": 9
@@ -488,6 +493,8 @@
   }
  ],
  "unparsed_filings": [],
- "fetched_at": "2026-12-12T10:41:18.596693+00:00",
- "new_keys": []
+ "fetched_at": "2026-12-15T15:02:07.937236+00:00",
+ "new_keys": [
+  "11/16/2026|1635 Chestnut Street|BUY|$1,000,001 - $5,000,000"
+ ]
 }
