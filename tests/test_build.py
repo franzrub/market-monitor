@@ -30,6 +30,12 @@ class Page(unittest.TestCase):
         self.assertIn("1.4x its usual week", b.page(weekly(), None, None, [], {}))
     def test_kept_region_is_announced(self):
         self.assertIn("did not update", b.page(weekly(kept=True), None, None, [], {}))
+    def test_whole_price_failure_and_partial_failure_read_differently(self):
+        old = b.page(weekly(), None, None, [], {"weekly": {"ok": False, "age_hours": 170}})
+        self.assertIn("price update failed", old)
+        self.assertNotIn("Part of", old)
+        new = b.page(weekly(), None, None, [], {"weekly": {"ok": False, "age_hours": 0.1}})
+        self.assertIn("Part of the price update failed", new)
     def test_failed_searches_are_stated(self):
         h = b.page(weekly(), {"ok": True, "rows": [], "new_keys": []}, {"ok": True, "discovery_error": "x"}, [],
                    {"pelosi": {"ok": False}, "trump": {"ok": True}})

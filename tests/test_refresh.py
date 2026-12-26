@@ -31,6 +31,14 @@ class CoverageFallback(unittest.TestCase):
         old, _ = r.merge_weekly(week(1, .5, "w2"), week(1, 1, "w1"))
         merged, _ = r.merge_weekly(week(1, .5, "w3"), old)
         self.assertEqual(merged["regions"]["europe"]["end_date"], "w1")
+    def test_watchlist_survives_a_holiday_on_one_exchange(self):
+        new = week(1, 1, "new"); new["watchlist"] = part(17 / 19, "new")     # China closed
+        merged, problems = r.merge_weekly(new, week(1, 1, "old"))
+        self.assertEqual((merged["watchlist"]["end_date"], problems), ("new", []))
+    def test_mostly_empty_watchlist_keeps_the_last_good_one(self):
+        new = week(1, 1, "new"); new["watchlist"] = part(.4, "new")
+        merged, problems = r.merge_weekly(new, week(1, 1, "old"))
+        self.assertEqual(merged["watchlist"]["end_date"], "old")
     def test_missing_market_figure_is_a_problem(self):
         new = week(1, 1, "new"); new["errors"] = ["^VIX: 404"]
         _, problems = r.merge_weekly(new, None)

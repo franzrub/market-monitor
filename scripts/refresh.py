@@ -18,6 +18,7 @@ DATA, APP, LOGS = (os.path.join(ROOT, d) for d in ("data", "app", "logs"))
 TZ = ZoneInfo("Europe/Rome")
 STALE_AFTER_H = 8 * 24      # a section older than this is flagged stale on the page
 MIN_COVERAGE = 0.9          # share of a region's names that need a full week of data
+MIN_WATCH = 0.5             # lower for the short watchlist: a holiday on one exchange is not a failure
 
 SOURCES = [
     ("weekly", "fetch_weekly.py", "weekly.json", 2400,
@@ -34,17 +35,17 @@ def r_key(r):
 def merge_weekly(new, old):
     """(data to promote, problems). A part below MIN_COVERAGE is replaced by the last good one."""
     old = old or {}
-    good = lambda p: bool(p) and p.get("coverage", 0) >= MIN_COVERAGE
+    good = lambda p, least=MIN_COVERAGE: bool(p) and p.get("coverage", 0) >= least
     if not any(good(p) for p in new["regions"].values()):
         raise ValueError("no region reached 90% coverage")
     problems = list(new.get("errors", []))
-    def pick(label, fresh, last):
-        if good(fresh): return fresh
+    def pick(label, fresh, last, least=MIN_COVERAGE):
+        if good(fresh, least): return fresh
         problems.append(f"{label}: {fresh.get('coverage', 0):.0%} coverage, "
                         + ("kept the last good data" if last else "nothing older to show"))
         return {**last, "kept": True} if last else None
     regions = {k: pick(k, p, (old.get("regions") or {}).get(k)) for k, p in new["regions"].items()}
-    watch = pick("watchlist", new["watchlist"], old.get("watchlist"))
+    watch = pick("watchlist", new["watchlist"], old.get("watchlist"), MIN_WATCH)
     market = {k: {**v, "kept": True} for k, v in (old.get("market") or {}).items()}
     market.update(new["market"])
     return {**new, "regions": regions, "watchlist": watch, "market": market}, problems

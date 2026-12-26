@@ -266,9 +266,9 @@ def page(d, pel, trump, watch, status):
                  f'{span_of["end_date"][:4]}, close to close</p>')
         lede = f'<p class="lede">{summary(d)}</p>'
         w = status.get("weekly") or {}
-        if w.get("stale") or (w.get("ok") is False and not any((p or {}).get("kept") for p in
-                              [us, eu, d["watchlist"]]) and not all([us, eu])):
-            body = notice(f'The price update did not work fully on the last run. Figures are for the week to {day(span_of["end_date"])}.')
+        age = w.get("age_hours")
+        if w.get("stale") or (w.get("ok") is False and (age is None or age > 12)):   # nothing new was written
+            body = notice(f'The price update failed on the last run. Figures are for the week to {day(span_of["end_date"])}.')
         elif w.get("ok") is False:
             body = notice("Part of the price update failed on the last run.")
         tiles = ""
