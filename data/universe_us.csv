@@ -1,0 +1,504 @@
+symbol,company,country,sector,industry,index,source,checked
+MMM,3M,United States,Industrials,Industrial Conglomerates,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AOS,A. O. Smith,United States,Industrials,Building Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ABT,Abbott Laboratories,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ABBV,AbbVie,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ACN,Accenture,United States,Information Technology,IT Consulting & Other Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ADBE,Adobe Inc.,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AMD,Advanced Micro Devices,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AFL,Aflac,United States,Financials,Life & Health Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+A,Agilent Technologies,United States,Health Care,Life Sciences Tools & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+APD,Air Products,United States,Materials,Industrial Gases,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ABNB,Airbnb,United States,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AKAM,Akamai Technologies,United States,Information Technology,Internet Services & Infrastructure,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ALB,Albemarle Corporation,United States,Materials,Specialty Chemicals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ALGN,Align Technology,United States,Health Care,Health Care Supplies,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ALLE,Allegion,United States,Industrials,Building Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LNT,Alliant Energy,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ALL,Allstate,United States,Financials,Property & Casualty Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GOOGL,Alphabet Inc. (Class A),United States,Communication Services,Interactive Media & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GOOG,Alphabet Inc. (Class C),United States,Communication Services,Interactive Media & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MO,Altria,United States,Consumer Staples,Tobacco,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AMZN,Amazon,United States,Consumer Discretionary,Broadline Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AMCR,Amcor,United States,Materials,Paper & Plastic Packaging Products & Materials,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AEE,Ameren,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AEP,American Electric Power,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AXP,American Express,United States,Financials,Consumer Finance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AIG,American International Group,United States,Financials,Multi-line Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AMT,American Tower,United States,Real Estate,Telecom Tower REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AWK,American Water Works,United States,Utilities,Water Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AMP,Ameriprise Financial,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AME,Ametek,United States,Industrials,Electrical Components & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AMGN,Amgen,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+APH,Amphenol,United States,Information Technology,Electronic Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ADI,Analog Devices,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AON,Aon plc,United States,Financials,Insurance Brokers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+APA,APA Corporation,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+APO,Apollo Global Management,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AAPL,Apple Inc.,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AMAT,Applied Materials,United States,Information Technology,Semiconductor Materials & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+APP,AppLovin,United States,Communication Services,Advertising,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+APTV,Aptiv,United States,Consumer Discretionary,Automotive Parts & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ACGL,Arch Capital Group,United States,Financials,Property & Casualty Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ADM,Archer Daniels Midland,United States,Consumer Staples,Agricultural Products & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ARES,Ares Management,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ANET,Arista Networks,United States,Information Technology,Communications Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AJG,Arthur J. Gallagher & Co.,United States,Financials,Insurance Brokers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AIZ,Assurant,United States,Financials,Multi-line Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+T,AT&T,United States,Communication Services,Integrated Telecommunication Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ATO,Atmos Energy,United States,Utilities,Gas Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ADSK,Autodesk,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ADP,Automatic Data Processing,United States,Industrials,Human Resource & Employment Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AZO,AutoZone,United States,Consumer Discretionary,Automotive Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AVY,Avery Dennison,United States,Materials,Paper & Plastic Packaging Products & Materials,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AXON,Axon Enterprise,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BKR,Baker Hughes,United States,Energy,Oil & Gas Equipment & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BALL,Ball Corporation,United States,Materials,"Metal, Glass & Plastic Containers",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BAC,Bank of America,United States,Financials,Diversified Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BAX,Baxter International,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BDX,Becton Dickinson,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BRK-B,Berkshire Hathaway,United States,Financials,Multi-Sector Holdings,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BBY,Best Buy,United States,Consumer Discretionary,Computer & Electronics Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BIIB,Biogen,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BLK,BlackRock,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BX,Blackstone Inc.,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+XYZ,"Block, Inc.",United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BE,Bloom Energy,United States,Industrials,Electrical Components & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BNY,BNY Mellon,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BA,Boeing,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BKNG,Booking Holdings,United States,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BSX,Boston Scientific,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BMY,Bristol Myers Squibb,United States,Health Care,Pharmaceuticals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+AVGO,Broadcom,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BR,Broadridge Financial Solutions,United States,Industrials,Data Processing & Outsourced Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BRO,Brown & Brown,United States,Financials,Insurance Brokers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BF-B,Brown–Forman,United States,Consumer Staples,Distillers & Vintners,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BG,Bunge Global,United States,Consumer Staples,Agricultural Products & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BXP,"BXP, Inc.",United States,Real Estate,Office REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CHRW,C.H. Robinson,United States,Industrials,Air Freight & Logistics,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CDNS,Cadence Design Systems,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CPT,Camden Property Trust,United States,Real Estate,Multi-Family Residential REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+COF,Capital One,United States,Financials,Consumer Finance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CAH,Cardinal Health,United States,Health Care,Health Care Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CCL,Carnival Corporation,United States,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CARR,Carrier Global,United States,Industrials,Building Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CVNA,Carvana,United States,Consumer Discretionary,Automotive Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CASY,Casey's,United States,Consumer Staples,Food Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CAT,Caterpillar Inc.,United States,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CBOE,Cboe Global Markets,United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CBRE,CBRE Group,United States,Real Estate,Real Estate Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CDW,CDW Corporation,United States,Information Technology,Technology Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+COR,Cencora,United States,Health Care,Health Care Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CNC,Centene Corporation,United States,Health Care,Managed Health Care,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CNP,CenterPoint Energy,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CF,CF Industries,United States,Materials,Fertilizers & Agricultural Chemicals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CRL,Charles River Laboratories,United States,Health Care,Life Sciences Tools & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SCHW,Charles Schwab Corporation,United States,Financials,Investment Banking & Brokerage,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CHTR,Charter Communications,United States,Communication Services,Cable & Satellite,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LNG,Cheniere Energy,United States,Energy,Oil & Gas Storage & Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CVX,Chevron Corporation,United States,Energy,Integrated Oil & Gas,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CMG,Chipotle Mexican Grill,United States,Consumer Discretionary,Restaurants,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CB,Chubb Limited,United States,Financials,Property & Casualty Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CHD,Church & Dwight,United States,Consumer Staples,Household Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CIEN,Ciena,United States,Information Technology,Communications Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CI,Cigna,United States,Health Care,Health Care Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CINF,Cincinnati Financial,United States,Financials,Property & Casualty Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CTAS,Cintas,United States,Industrials,Diversified Support Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CSCO,Cisco,United States,Information Technology,Communications Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+C,Citigroup,United States,Financials,Diversified Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CFG,Citizens Financial Group,United States,Financials,Regional Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CLX,Clorox,United States,Consumer Staples,Household Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CME,CME Group,United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CMS,CMS Energy,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KO,Coca-Cola Company (The),United States,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CTSH,Cognizant,United States,Information Technology,IT Consulting & Other Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+COHR,Coherent Corp.,United States,Information Technology,Electronic Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+COIN,Coinbase,United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CL,Colgate-Palmolive,United States,Consumer Staples,Household Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CMCSA,Comcast,United States,Communication Services,Cable & Satellite,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FIX,Comfort Systems USA,United States,Industrials,Construction & Engineering,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+COP,ConocoPhillips,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ED,Consolidated Edison,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+STZ,Constellation Brands,United States,Consumer Staples,Distillers & Vintners,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CEG,Constellation Energy,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+COO,Cooper Companies (The),United States,Health Care,Health Care Supplies,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CPRT,Copart,United States,Industrials,Diversified Support Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GLW,Corning Inc.,United States,Information Technology,Electronic Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CPAY,Corpay,United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CSGP,CoStar Group,United States,Real Estate,Real Estate Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+COST,Costco,United States,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CRH,CRH plc,United States,Materials,Construction Materials,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CRWD,CrowdStrike,United States,Information Technology,Systems Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CCI,Crown Castle,United States,Real Estate,Telecom Tower REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CSX,CSX Corporation,United States,Industrials,Rail Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CMI,Cummins,United States,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CVS,CVS Health,United States,Health Care,Health Care Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DHR,Danaher Corporation,United States,Health Care,Life Sciences Tools & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DRI,Darden Restaurants,United States,Consumer Discretionary,Restaurants,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DDOG,Datadog,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DVA,DaVita,United States,Health Care,Health Care Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DECK,Deckers Brands,United States,Consumer Discretionary,Footwear,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DE,Deere & Company,United States,Industrials,Agricultural & Farm Machinery,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DELL,Dell Technologies,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DAL,Delta Air Lines,United States,Industrials,Passenger Airlines,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DVN,Devon Energy,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DXCM,Dexcom,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FANG,Diamondback Energy,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DLR,Digital Realty,United States,Real Estate,Data Center REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DG,Dollar General,United States,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DLTR,Dollar Tree,United States,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+D,Dominion Energy,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DPZ,Domino's,United States,Consumer Discretionary,Restaurants,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DASH,DoorDash,United States,Consumer Discretionary,Specialized Consumer Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DOV,Dover Corporation,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DOW,Dow Inc.,United States,Materials,Commodity Chemicals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DHI,D. R. Horton,United States,Consumer Discretionary,Homebuilding,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DTE,DTE Energy,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DUK,Duke Energy,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DD,DuPont,United States,Industrials,Industrial Conglomerates,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ETN,Eaton Corporation,United States,Industrials,Electrical Components & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EBAY,eBay Inc.,United States,Consumer Discretionary,Broadline Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ECHO,EchoStar,United States,Communication Services,Wireless Telecommunication Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ECL,Ecolab,United States,Materials,Specialty Chemicals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EIX,Edison International,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EW,Edwards Lifesciences,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ELV,Elevance Health,United States,Health Care,Managed Health Care,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EME,Emcor,United States,Industrials,Construction & Engineering,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EMR,Emerson Electric,United States,Industrials,Electrical Components & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ETR,Entergy,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EOG,EOG Resources,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EQT,EQT Corporation,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EFX,Equifax,United States,Industrials,Research & Consulting Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EQIX,Equinix,United States,Real Estate,Data Center REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ERIE,Erie Indemnity,United States,Financials,Insurance Brokers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ESS,Essex Property Trust,United States,Real Estate,Multi-Family Residential REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EL,Estée Lauder Companies (The),United States,Consumer Staples,Personal Care Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EG,Everest Group,United States,Financials,Reinsurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EVRG,Evergy,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+P,Everpure,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ES,Eversource Energy,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EXC,Exelon,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EXE,Expand Energy,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EXPE,Expedia Group,United States,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EXPD,Expeditors International,United States,Industrials,Air Freight & Logistics,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+EXR,Extra Space Storage,United States,Real Estate,Self-Storage REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+XOM,ExxonMobil,United States,Energy,Integrated Oil & Gas,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FFIV,"F5, Inc.",United States,Information Technology,Communications Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FDS,FactSet,United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FICO,Fair Isaac,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FAST,Fastenal,United States,Industrials,Trading Companies & Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FRT,Federal Realty Investment Trust,United States,Real Estate,Retail REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FDX,FedEx,United States,Industrials,Air Freight & Logistics,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FDXF,FedEx Freight,United States,Industrials,Cargo Ground Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FERG,Ferguson Enterprises,United States,Industrials,Trading Companies & Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FIS,Fidelity National Information Services,United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FITB,Fifth Third Bancorp,United States,Financials,Regional Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FSLR,First Solar,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FE,FirstEnergy,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FISV,Fiserv,United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FLEX,Flex Ltd.,United States,Information Technology,Electronic Manufacturing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+F,Ford Motor Company,United States,Consumer Discretionary,Automobile Manufacturers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FTNT,Fortinet,United States,Information Technology,Systems Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FTV,Fortive,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FOXA,Fox Corporation (Class A),United States,Communication Services,Broadcasting,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FOX,Fox Corporation (Class B),United States,Communication Services,Broadcasting,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+BEN,Franklin Resources,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+FCX,Freeport-McMoRan,United States,Materials,Copper,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GRMN,Garmin,United States,Consumer Discretionary,Consumer Electronics,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IT,Gartner,United States,Information Technology,IT Consulting & Other Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GE,GE Aerospace,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GEHC,GE HealthCare,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GEV,GE Vernova,United States,Industrials,Heavy Electrical Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GEN,Gen Digital,United States,Information Technology,Systems Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GNRC,Generac,United States,Industrials,Heavy Electrical Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GD,General Dynamics,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GIS,General Mills,United States,Consumer Staples,Packaged Foods & Meats,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GM,General Motors,United States,Consumer Discretionary,Automobile Manufacturers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GPC,Genuine Parts Company,United States,Consumer Discretionary,Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GILD,Gilead Sciences,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GPN,Global Payments,United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GL,Globe Life,United States,Financials,Life & Health Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GDDY,GoDaddy,United States,Information Technology,Internet Services & Infrastructure,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GS,Goldman Sachs,United States,Financials,Investment Banking & Brokerage,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HAL,Halliburton,United States,Energy,Oil & Gas Equipment & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HIG,Hartford (The),United States,Financials,Property & Casualty Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HAS,Hasbro,United States,Consumer Discretionary,Leisure Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HCA,HCA Healthcare,United States,Health Care,Health Care Facilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DOC,Healthpeak Properties,United States,Real Estate,Health Care REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HSIC,Henry Schein,United States,Health Care,Health Care Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HSY,Hershey Company (The),United States,Consumer Staples,Packaged Foods & Meats,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HPE,Hewlett Packard Enterprise,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HLT,Hilton Worldwide,United States,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HD,Home Depot (The),United States,Consumer Discretionary,Home Improvement Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HONA,Honeywell Aerospace,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HON,Honeywell Technologies,United States,Industrials,Industrial Conglomerates,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HRL,Hormel Foods,United States,Consumer Staples,Packaged Foods & Meats,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HST,Host Hotels & Resorts,United States,Real Estate,Hotel & Resort REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HWM,Howmet Aerospace,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HPQ,HP Inc.,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HUBB,Hubbell Incorporated,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HUM,Humana,United States,Health Care,Managed Health Care,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HBAN,Huntington Bancshares,United States,Financials,Regional Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HII,Huntington Ingalls Industries,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IBM,IBM,United States,Information Technology,IT Consulting & Other Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IEX,IDEX Corporation,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IDXX,Idexx Laboratories,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ITW,Illinois Tool Works,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ILMN,"Illumina, Inc.",United States,Health Care,Life Sciences Tools & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+INCY,Incyte,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IR,Ingersoll Rand,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PODD,Insulet Corporation,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+INTC,Intel,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IBKR,Interactive Brokers,United States,Financials,Investment Banking & Brokerage,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ICE,Intercontinental Exchange,United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IFF,International Flavors & Fragrances,United States,Materials,Specialty Chemicals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IP,International Paper,United States,Materials,Paper & Plastic Packaging Products & Materials,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+INTU,Intuit,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ISRG,Intuitive Surgical,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IVZ,Invesco,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+INVH,Invitation Homes,United States,Real Estate,Single-Family Residential REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IQV,IQVIA,United States,Health Care,Life Sciences Tools & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+IRM,Iron Mountain,United States,Real Estate,Other Specialized REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+JBHT,J.B. Hunt,United States,Industrials,Cargo Ground Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+JBL,Jabil,United States,Information Technology,Electronic Manufacturing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+JKHY,Jack Henry & Associates,United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+J,Jacobs Solutions,United States,Industrials,Construction & Engineering,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+JNJ,Johnson & Johnson,United States,Health Care,Pharmaceuticals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+JCI,Johnson Controls,United States,Industrials,Building Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+JPM,JPMorgan Chase,United States,Financials,Diversified Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KDP,Keurig Dr Pepper,United States,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KEY,KeyCorp,United States,Financials,Regional Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KEYS,Keysight Technologies,United States,Information Technology,Electronic Equipment & Instruments,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KMB,Kimberly-Clark,United States,Consumer Staples,Household Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KIM,Kimco Realty,United States,Real Estate,Retail REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KMI,Kinder Morgan,United States,Energy,Oil & Gas Storage & Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KKR,KKR & Co.,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KLAC,KLA Corporation,United States,Information Technology,Semiconductor Materials & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KHC,Kraft Heinz,United States,Consumer Staples,Packaged Foods & Meats,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+KR,Kroger,United States,Consumer Staples,Food Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LHX,L3Harris,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LH,Labcorp,United States,Health Care,Health Care Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LRCX,Lam Research,United States,Information Technology,Semiconductor Materials & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LVS,Las Vegas Sands,United States,Consumer Discretionary,Casinos & Gaming,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LDOS,Leidos,United States,Industrials,Diversified Support Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LEN,Lennar,United States,Consumer Discretionary,Homebuilding,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LII,Lennox International,United States,Industrials,Building Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LLY,Lilly (Eli),United States,Health Care,Pharmaceuticals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LIN,Linde plc,United States,Materials,Industrial Gases,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LYV,Live Nation Entertainment,United States,Communication Services,Movies & Entertainment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LMT,Lockheed Martin,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+L,Loews Corporation,United States,Financials,Multi-line Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LOW,Lowe's,United States,Consumer Discretionary,Home Improvement Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LULU,Lululemon Athletica,United States,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LITE,Lumentum,United States,Information Technology,Communications Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LYB,LyondellBasell,United States,Materials,Specialty Chemicals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MTB,M&T Bank,United States,Financials,Regional Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MPC,Marathon Petroleum,United States,Energy,Oil & Gas Refining & Marketing,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MAR,Marriott International,United States,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MRSH,Marsh McLennan,United States,Financials,Insurance Brokers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MLM,Martin Marietta Materials,United States,Materials,Construction Materials,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MRVL,Marvell Technology,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MAS,Masco,United States,Industrials,Building Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MA,Mastercard,United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MKC,McCormick & Company,United States,Consumer Staples,Packaged Foods & Meats,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MCD,McDonald's,United States,Consumer Discretionary,Restaurants,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MCK,McKesson,United States,Health Care,Health Care Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MDT,Medtronic,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MRK,Merck & Co.,United States,Health Care,Pharmaceuticals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+META,Meta Platforms,United States,Communication Services,Interactive Media & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MET,MetLife,United States,Financials,Life & Health Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MTD,Mettler Toledo,United States,Health Care,Life Sciences Tools & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MGM,MGM Resorts,United States,Consumer Discretionary,Casinos & Gaming,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MCHP,Microchip Technology,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MU,Micron Technology,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MSFT,Microsoft,United States,Information Technology,Systems Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MAA,Mid-America Apartment Communities,United States,Real Estate,Multi-Family Residential REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MRNA,Moderna,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MDLZ,Mondelez International,United States,Consumer Staples,Packaged Foods & Meats,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MPWR,Monolithic Power Systems,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MNST,Monster Beverage,United States,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MCO,Moody's Corporation,United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MS,Morgan Stanley,United States,Financials,Investment Banking & Brokerage,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MSI,Motorola Solutions,United States,Information Technology,Communications Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+MSCI,MSCI,United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NDAQ,"Nasdaq, Inc.",United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NTAP,NetApp,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NFLX,Netflix,United States,Communication Services,Movies & Entertainment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NEM,Newmont,United States,Materials,Gold,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NWSA,News Corp (Class A),United States,Communication Services,Publishing,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NWS,News Corp (Class B),United States,Communication Services,Publishing,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NEE,NextEra Energy,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NKE,"Nike, Inc.",United States,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NI,NiSource,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NDSN,Nordson Corporation,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NSC,Norfolk Southern,United States,Industrials,Rail Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NTRS,Northern Trust,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NOC,Northrop Grumman,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NCLH,Norwegian Cruise Line Holdings,United States,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NRG,NRG Energy,United States,Utilities,Independent Power Producers & Energy Traders,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NUE,Nucor,United States,Materials,Steel,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NVDA,Nvidia,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NVR,"NVR, Inc.",United States,Consumer Discretionary,Homebuilding,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NXPI,NXP Semiconductors,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ORLY,O'Reilly Automotive,United States,Consumer Discretionary,Automotive Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+OXY,Occidental Petroleum,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+OKTA,"Okta, Inc.",United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ODFL,Old Dominion,United States,Industrials,Cargo Ground Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+OMC,Omnicom Group,United States,Communication Services,Advertising,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ON,ON Semiconductor,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+OKE,Oneok,United States,Energy,Oil & Gas Storage & Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ORCL,Oracle Corporation,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+OTIS,Otis Worldwide,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PCAR,Paccar,United States,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PKG,Packaging Corporation of America,United States,Materials,Paper & Plastic Packaging Products & Materials,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PLTR,Palantir Technologies,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PANW,Palo Alto Networks,United States,Information Technology,Systems Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PH,Parker Hannifin,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PAYX,Paychex,United States,Industrials,Human Resource & Employment Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PYPL,PayPal,United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PNR,Pentair,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PEP,PepsiCo,United States,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PFE,Pfizer,United States,Health Care,Pharmaceuticals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PCG,PG&E Corporation,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PM,Philip Morris International,United States,Consumer Staples,Tobacco,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PSX,Phillips 66,United States,Energy,Oil & Gas Refining & Marketing,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PNW,Pinnacle West Capital,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PNC,PNC Financial Services,United States,Financials,Diversified Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PPG,PPG Industries,United States,Materials,Specialty Chemicals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PPL,PPL Corporation,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PFG,Principal Financial Group,United States,Financials,Life & Health Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PG,Procter & Gamble,United States,Consumer Staples,Personal Care Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PGR,Progressive Corporation,United States,Financials,Property & Casualty Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PLD,Prologis,United States,Real Estate,Industrial REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PRU,Prudential Financial,United States,Financials,Life & Health Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PTC,PTC Inc.,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PEG,Public Service Enterprise Group,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PSA,Public Storage,United States,Real Estate,Self-Storage REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PHM,PulteGroup,United States,Consumer Discretionary,Homebuilding,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+Q,Qnity Electronics,United States,Information Technology,Semiconductor Materials & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+QCOM,Qualcomm,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+PWR,Quanta Services,United States,Industrials,Construction & Engineering,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DGX,Quest Diagnostics,United States,Health Care,Health Care Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RL,Ralph Lauren Corporation,United States,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RJF,Raymond James Financial,United States,Financials,Investment Banking & Brokerage,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RDDT,Reddit,United States,Communication Services,Interactive Media & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+O,Realty Income,United States,Real Estate,Retail REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+REG,Regency Centers,United States,Real Estate,Retail REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+REGN,Regeneron Pharmaceuticals,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RF,Regions Financial Corporation,United States,Financials,Regional Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RSG,Republic Services,United States,Industrials,Environmental & Facilities Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RMD,ResMed,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RVTY,Revvity,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+HOOD,Robinhood Markets,United States,Financials,Investment Banking & Brokerage,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RKT,Rocket Companies,United States,Financials,Commercial & Residential Mortgage Finance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ROK,Rockwell Automation,United States,Industrials,Electrical Components & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ROIV,Roivant Sciences,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ROL,"Rollins, Inc.",United States,Industrials,Environmental & Facilities Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ROP,Roper Technologies,United States,Information Technology,Electronic Equipment & Instruments,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ROST,Ross Stores,United States,Consumer Discretionary,Apparel Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RCL,Royal Caribbean Group,United States,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+RTX,RTX Corporation,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SPGI,S&P Global,United States,Financials,Financial Exchanges & Data,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+CRM,Salesforce,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SNDK,Sandisk,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SBAC,SBA Communications,United States,Real Estate,Telecom Tower REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SLB,Schlumberger,United States,Energy,Oil & Gas Equipment & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+STX,Seagate Technology,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SRE,Sempra,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+NOW,ServiceNow,United States,Information Technology,Systems Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SN,SharkNinja,United States,Consumer Discretionary,Household Appliances,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SHW,Sherwin-Williams,United States,Materials,Specialty Chemicals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SPG,Simon Property Group,United States,Real Estate,Retail REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SKYD,Skydance,United States,Communication Services,Movies & Entertainment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SWKS,Skyworks Solutions,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SJM,J.M. Smucker Company (The),United States,Consumer Staples,Packaged Foods & Meats,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SW,Smurfit Westrock,United States,Materials,Paper & Plastic Packaging Products & Materials,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SNA,Snap-on,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SOLV,Solventum,United States,Health Care,Health Care Technology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SO,Southern Company,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+LUV,Southwest Airlines,United States,Industrials,Passenger Airlines,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SWK,Stanley Black & Decker,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SBUX,Starbucks,United States,Consumer Discretionary,Restaurants,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+STT,State Street Corporation,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+STLD,Steel Dynamics,United States,Materials,Steel,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+STE,Steris,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SYK,Stryker Corporation,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SMCI,Supermicro,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SYF,Synchrony Financial,United States,Financials,Consumer Finance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SNPS,Synopsys,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+SYY,Sysco,United States,Consumer Staples,Food Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TMUS,T-Mobile US,United States,Communication Services,Wireless Telecommunication Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TROW,T. Rowe Price,United States,Financials,Asset Management & Custody Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TTWO,Take-Two Interactive,United States,Communication Services,Interactive Home Entertainment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TPR,"Tapestry, Inc.",United States,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TRGP,Targa Resources,United States,Energy,Oil & Gas Storage & Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TGT,Target Corporation,United States,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TEL,TE Connectivity,United States,Information Technology,Electronic Manufacturing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TDY,Teledyne Technologies,United States,Information Technology,Electronic Equipment & Instruments,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TER,Teradyne,United States,Information Technology,Semiconductor Materials & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TSLA,"Tesla, Inc.",United States,Consumer Discretionary,Automobile Manufacturers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TXN,Texas Instruments,United States,Information Technology,Semiconductors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TPL,Texas Pacific Land Corporation,United States,Energy,Oil & Gas Exploration & Production,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TXT,Textron,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TMO,Thermo Fisher Scientific,United States,Health Care,Life Sciences Tools & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TJX,TJX Companies,United States,Consumer Discretionary,Apparel Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TKO,TKO Group Holdings,United States,Communication Services,Movies & Entertainment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TSCO,Tractor Supply,United States,Consumer Discretionary,Other Specialty Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TT,Trane Technologies,United States,Industrials,Building Products,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TDG,TransDigm Group,United States,Industrials,Aerospace & Defense,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TRV,Travelers Companies (The),United States,Financials,Property & Casualty Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TRMB,Trimble Inc.,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TFC,Truist Financial,United States,Financials,Diversified Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TWLO,Twilio,United States,Information Technology,Systems Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TYL,Tyler Technologies,United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+TSN,Tyson Foods,United States,Consumer Staples,Packaged Foods & Meats,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+USB,U.S. Bancorp,United States,Financials,Diversified Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+UBER,Uber,United States,Industrials,Passenger Ground Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+UDR,"UDR, Inc.",United States,Real Estate,Multi-Family Residential REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ULTA,Ulta Beauty,United States,Consumer Discretionary,Other Specialty Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+UNP,Union Pacific Corporation,United States,Industrials,Rail Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+UAL,United Airlines Holdings,United States,Industrials,Passenger Airlines,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+UPS,United Parcel Service,United States,Industrials,Air Freight & Logistics,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+URI,United Rentals,United States,Industrials,Trading Companies & Distributors,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+UNH,UnitedHealth Group,United States,Health Care,Managed Health Care,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+UHS,Universal Health Services,United States,Health Care,Health Care Facilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VLO,Valero Energy,United States,Energy,Oil & Gas Refining & Marketing,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VEEV,Veeva Systems,United States,Health Care,Health Care Technology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VTR,Ventas,United States,Real Estate,Health Care REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VLTO,Veralto,United States,Industrials,Environmental & Facilities Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VRSN,Verisign,United States,Information Technology,Internet Services & Infrastructure,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VRSK,Verisk Analytics,United States,Industrials,Research & Consulting Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VZ,Verizon,United States,Communication Services,Integrated Telecommunication Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VRTX,Vertex Pharmaceuticals,United States,Health Care,Biotechnology,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VRT,Vertiv,United States,Industrials,Electrical Components & Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VTRS,Viatris,United States,Health Care,Pharmaceuticals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VICI,Vici Properties,United States,Real Estate,Hotel & Resort REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+V,Visa Inc.,United States,Financials,Transaction & Payment Processing Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VST,Vistra Corp.,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VMRK,Vivmark Residential,United States,Real Estate,Multi-Family Residential REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VMC,Vulcan Materials Company,United States,Materials,Construction Materials,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+VYLR,Vylor,United States,Consumer Staples,Agricultural Products & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WRB,W. R. Berkley Corporation,United States,Financials,Property & Casualty Insurance,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+GWW,W. W. Grainger,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WAB,Wabtec,United States,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WMT,Walmart,United States,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+DIS,Walt Disney Company (The),United States,Communication Services,Movies & Entertainment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WM,Waste Management,United States,Industrials,Environmental & Facilities Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WAT,Waters Corporation,United States,Health Care,Life Sciences Tools & Services,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WEC,WEC Energy Group,United States,Utilities,Electric Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WFC,Wells Fargo,United States,Financials,Diversified Banks,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WELL,Welltower,United States,Real Estate,Health Care REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WST,West Pharmaceutical Services,United States,Health Care,Health Care Supplies,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WDC,Western Digital,United States,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WY,Weyerhaeuser,United States,Real Estate,Timber REITs,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WSM,"Williams-Sonoma, Inc.",United States,Consumer Discretionary,Homefurnishing Retail,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WMB,Williams Companies,United States,Energy,Oil & Gas Storage & Transportation,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WTW,Willis Towers Watson,United States,Financials,Insurance Brokers,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WDAY,"Workday, Inc.",United States,Information Technology,Application Software,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+WYNN,Wynn Resorts,United States,Consumer Discretionary,Casinos & Gaming,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+XEL,Xcel Energy,United States,Utilities,Multi-Utilities,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+XYL,Xylem Inc.,United States,Industrials,Industrial Machinery & Supplies & Components,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+YUM,Yum! Brands,United States,Consumer Discretionary,Restaurants,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ZBRA,Zebra Technologies,United States,Information Technology,Electronic Equipment & Instruments,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ZBH,Zimmer Biomet,United States,Health Care,Health Care Equipment,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
+ZTS,Zoetis,United States,Health Care,Pharmaceuticals,S&P 500,https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv,2026-12-26
