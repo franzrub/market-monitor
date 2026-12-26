@@ -214,7 +214,7 @@ def lasting_list(kind, p):
     st = p["stocks"]
     items = "".join(
         f'<li data-lasting="{E(s)}"><span><strong>{E(st[s]["company"])}</strong> <span class="meta">{E(s)}</span></span>'
-        f'<span>{span(st[s]["strength_pct"])} past year, {span(st[s]["week_pct"])} this week</span></li>' for s in p.get("lasting", []))
+        f'<span>{span(st[s]["strength_pct"])} from a year to a month ago, {span(st[s]["week_pct"])} this week</span></li>' for s in p.get("lasting", []))
     if not items: return ""
     return ('<div class="lasting"><h3>Lasting strength</h3><p class="why">Biggest rise from 52 to 4 weeks ago, still above '
             f'the 200-day average. The last month is left out on purpose.</p><ul>{items}</ul></div>')
@@ -245,7 +245,7 @@ def register_section(reg):
     if reg is None: return head + notice("The register of past signals could not be read.") + "</section>"
     def cell(c):
         gone = f'<span class="tk">{c["no_price"]} no price</span>' if c["no_price"] else ""
-        if "avg" not in c: return f'<td>too early ({c["n"]} of {register.MIN_RESULTS}){gone}</td>'
+        if "avg" not in c: return f'<td>too early<span class="tk">({c["n"]} of {register.MIN_RESULTS})</span>{gone}</td>'
         return f'<td>{span(c["avg"])}<span class="tk">{c["beat"]:.0f}% beat the index</span>{gone}</td>'
     rows = "".join(
         f'<tr><th scope="row">{E(r["type"].capitalize())}<span class="tk">{r["logged"]} logged</span></th>'
