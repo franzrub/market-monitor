@@ -145,7 +145,7 @@ class Blocked(Exception): pass
 _blocked = [0]
 
 def yahoo(symbol, start, end):
-    """(bars, splits, meta). Yahoo answers 429 to Python's own HTTP stack, so this goes through curl."""
+    """(bars, splits). Yahoo answers 429 to Python's own HTTP stack, so this goes through curl."""
     ts = lambda d: int(dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc).timestamp())
     reason = ""
     for attempt in range(4):
@@ -167,13 +167,12 @@ def yahoo(symbol, start, end):
 
 def parse(doc):
     r = doc["chart"]["result"][0]
-    q, meta = r["indicators"]["quote"][0], r["meta"]
-    off = meta.get("gmtoffset") or 0
+    q, off = r["indicators"]["quote"][0], r["meta"].get("gmtoffset") or 0
     day = lambda t: dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date()
     bars = {day(t): (c, h or c, v or 0) for t, c, h, v in
             zip(r.get("timestamp", []), q.get("close", []), q.get("high", []), q.get("volume", [])) if c}
     splits = [(day(s["date"]), s["splitRatio"]) for s in ((r.get("events") or {}).get("splits") or {}).values()]
-    return clean([(d, *bars[d]) for d in sorted(bars)]), splits, meta
+    return clean([(d, *bars[d]) for d in sorted(bars)]), splits
 
 def read_csv(name):
     with open(os.path.join(INPUTS, name), encoding="utf-8") as f: return list(csv.DictReader(f))
@@ -234,7 +233,7 @@ def main():
     print(f"week {week[0]}-W{week[1]:02d}: {len(symbols)} symbols", flush=True)
     for i, s in enumerate(symbols):
         try:
-            b, sp, _ = yahoo(s, start, end)
+            b, sp = yahoo(s, start, end)
             bars[s], splits[s] = upto(b, week), sp
         except Blocked as e:
             sys.exit(f"{e} after {i} symbols; stopping")
