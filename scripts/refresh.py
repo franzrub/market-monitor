@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""One daily refresh cycle, safely.
+"""One weekly refresh cycle, safely.
 
 Rules:
   * every fetcher runs into a SCRATCH copy of data/; a source is only promoted to
     data/ if its output validates. A failed source keeps the last good file.
+  * the weekly figures fall back per region: one with under 90% coverage keeps its
+    last good data while the rest of the file is updated.
   * the page is only replaced if the build succeeds, so app/index.html is never
     left broken/half-written; the previous good page stays served.
   * writes data/run_status.json + logs/runs.log and prints a one-line summary.
@@ -14,11 +16,12 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA, APP, LOGS = (os.path.join(ROOT, d) for d in ("data", "app", "logs"))
 TZ = ZoneInfo("Europe/Rome")
-STALE_AFTER_H = 30          # a section older than this is flagged stale on the page
+STALE_AFTER_H = 8 * 24      # a section older than this is flagged stale on the page
+MIN_COVERAGE = 0.9          # share of a region's names that need a full week of data
 
 SOURCES = [
-    ("quotes", "fetch_quotes.py", "quotes.json", 420,
-     lambda d: bool(d.get("indices")) and bool(d.get("watchlist"))),
+    ("weekly", "fetch_weekly.py", "weekly.json", 2400,
+     lambda d: bool(d.get("regions"))),
     ("pelosi", "fetch_pelosi.py", "pelosi.json", 420,
      lambda d: bool(d.get("ok")) and bool(d.get("rows"))),
     ("trump",  "fetch_trump.py",  "trump.json",  1500,
@@ -27,6 +30,24 @@ SOURCES = [
 
 def r_key(r):
     return "|".join(str(r.get(k) or (r.get("asset", "") if k == "ticker" else "")) for k in ("date", "ticker", "type", "amount"))
+
+def merge_weekly(new, old):
+    """(data to promote, problems). A part below MIN_COVERAGE is replaced by the last good one."""
+    old = old or {}
+    good = lambda p: bool(p) and p.get("coverage", 0) >= MIN_COVERAGE
+    if not any(good(p) for p in new["regions"].values()):
+        raise ValueError("no region reached 90% coverage")
+    problems = list(new.get("errors", []))
+    def pick(label, fresh, last):
+        if good(fresh): return fresh
+        problems.append(f"{label}: {fresh.get('coverage', 0):.0%} coverage, "
+                        + ("kept the last good data" if last else "nothing older to show"))
+        return {**last, "kept": True} if last else None
+    regions = {k: pick(k, p, (old.get("regions") or {}).get(k)) for k, p in new["regions"].items()}
+    watch = pick("watchlist", new["watchlist"], old.get("watchlist"))
+    market = {k: {**v, "kept": True} for k, v in (old.get("market") or {}).items()}
+    market.update(new["market"])
+    return {**new, "regions": regions, "watchlist": watch, "market": market}, problems
 
 def run_one(name, script, out, timeout, validate):
     """Run a fetcher in a scratch dir; promote its output only if it validates."""
@@ -37,6 +58,9 @@ def run_one(name, script, out, timeout, validate):
     cache_src = os.path.join(DATA, "cache")
     if os.path.isdir(cache_src):
         shutil.copytree(cache_src, os.path.join(scratch_data, "cache"))
+    # the trump fetcher also reuses reports it has already read, from the previous file
+    if name == "trump" and os.path.exists(os.path.join(DATA, out)):
+        shutil.copyfile(os.path.join(DATA, out), os.path.join(scratch_data, out))
     try:
         r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", script)],
                            capture_output=True, timeout=timeout,
@@ -47,6 +71,14 @@ def run_one(name, script, out, timeout, validate):
         d = json.load(open(path))
         if not validate(d):
             return False, "output failed validation (empty or incomplete)"
+        problems = []
+        if name == "weekly":
+            try:
+                old = json.load(open(os.path.join(DATA, out)))
+            except Exception:
+                old = None
+            d, problems = merge_weekly(d, old)
+            json.dump(d, open(path, "w"), indent=0, ensure_ascii=False)
         # promote atomically, and keep any refreshed cache
         tmp = os.path.join(DATA, out + ".new")
         shutil.copyfile(path, tmp)
@@ -54,8 +86,7 @@ def run_one(name, script, out, timeout, validate):
         sc = os.path.join(scratch_data, "cache")
         if os.path.isdir(sc):
             shutil.copytree(sc, cache_src, dirs_exist_ok=True)
-        partial = [e.get("symbol") for e in d.get("errors", [])]
-        return True, ("partial: " + ", ".join(partial)) if partial else "ok"
+        return (False, "; ".join(problems)) if problems else (True, "ok")
     except subprocess.TimeoutExpired:
         return False, f"timed out after {timeout}s"
     except Exception as e:
@@ -145,4 +176,4 @@ def main():
     print(line)
     print(json.dumps(status))
 
-main()
+if __name__ == "__main__": main()

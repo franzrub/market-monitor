@@ -214,11 +214,18 @@ def declared(rows):
 def coverage(rows):
     return min(1.0, len(rows) / declared(rows)) if rows else 0.0
 
-def transactions(filings, annual_date):
+def reusable(entry):
+    """A report already read well enough needs no second download or OCR (the PDF cache may be gone)."""
+    return bool(entry and entry.get("ok") and (entry.get("coverage", 0) >= 0.5 or entry.get("method") == "tesseract OCR"))
+
+def transactions(filings, annual_date, previous=()):
     since = (datetime.date.today() - datetime.timedelta(days=T_LOOKBACK_DAYS)).isoformat()
     picked = [f for f in filings if f["label"].startswith("278 Transaction") and f["date"] >= since][:T_MAX_FILINGS]
+    known = {e["url"]: e for e in previous}
     out = []
     for f in picked:
+        if reusable(known.get(f["url"])):
+            out.append({**known[f["url"]], "after_annual": f["date"] >= annual_date}); continue
         path = os.path.join(TCACHE, hashlib.sha1(f["url"].encode()).hexdigest()[:16] + ".pdf")
         entry = {"url": f["url"], "filed": f["date"], "name": f["url"].split("$FILE/")[-1],
                  "after_annual": f["date"] >= annual_date}
@@ -293,16 +300,16 @@ def main():
                            {"description": r["description"], "lo": 0, "hi": 0, "lots": 0})
         a["lo"] += r["lo"]; a["hi"] += r["hi"]; a["lots"] += 1
     top = sorted(agg.values(), key=lambda x: -x["lo"])[:25]
-    txns = transactions(filings, annual["date"])
+    try:
+        previous = json.load(open(OUT)).get("transaction_reports") or []
+    except Exception:
+        previous = []
+    txns = transactions(filings, annual["date"], previous)
     if disc_err and not txns:
         # discovery failed: carry the last known 278-T list over rather than reporting "none"
-        try:
-            prev_t = json.load(open(OUT)).get("transaction_reports") or []
-            if prev_t:
-                txns = prev_t
-                print(f"  carried over {len(prev_t)} 278-T report(s) from the previous trump.json")
-        except Exception:
-            pass
+        if previous:
+            txns = previous
+            print(f"  carried over {len(previous)} 278-T report(s) from the previous trump.json")
     ry = re.search(r"\((\d{4})\)", annual["label"])
     out = {"source": f"U.S. Office of Government Ethics — OGE Form 278e ({annual['label']}"
                      f"{', report year ' + str(int(ry.group(1)) - 1) if ry else ''}; posted by OGE {annual['date']})",
@@ -318,4 +325,4 @@ def main():
     if disc_err: print("  discovery failed, used fallback annual URL:", disc_err)
     for t in top[:12]: print(f"  {t['description'][:60]:60} ${t['lo']:,}-{t['hi']:,} ({t['lots']} lots)")
 
-main()
+if __name__ == "__main__": main()

@@ -1,11 +1,11 @@
 name: refresh
 
 # Market Monitor auto-refresh — replaces the QM cron (2026-09-26).
-# Mon/Wed/Fri 20:30 UTC = 22:30 CEST (21:30 CET in winter), after the US close.
+# Saturdays 06:00 UTC, when every market has finished its week.
 # Scheduled runs fire from the default branch (main).
 on:
   schedule:
-    - cron: "30 20 * * 1,3,5"
+    - cron: "0 6 * * 6"
   workflow_dispatch:
     inputs:
       deploy:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -38,14 +38,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr poppler-utils
 
-      # 278e annual + 278-T PDFs and their OCR text: too big for git, kept between runs
+      # 278e annual + 278-T PDFs and their OCR text. GitHub drops caches unused for 7 days, so a
+      # weekly job cannot count on this: reports already read are reused from data/trump.json.
       - uses: actions/cache@v4
         with:
           path: data/cache
           key: pdf-cache-${{ github.run_id }}
           restore-keys: pdf-cache-
 
-      # refresh.py only (run_all.sh is QM's wrapper: it deploys with a PAT from .env.deploy)
       - name: Refresh data and rebuild page
         run: python3 -u scripts/refresh.py
 
@@ -74,6 +74,17 @@ jobs:
           git commit -q -m "deploy index.html"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
           gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || true
+
+      # the page is out; now turn the run red (GitHub emails the owner) if any source failed
+      - name: Report failed sources
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          s = json.load(open("data/run_status.json"))
+          bad = [f"{k}: {v['detail']}" for k, v in s["sources"].items() if not v["ok"]]
+          if s["build_error"]: bad.append("build: " + s["build_error"])
+          sys.exit("\n".join(bad) if s["any_failure"] else 0)
+          PY
 
       - uses: actions/upload-artifact@v4
         if: always()
