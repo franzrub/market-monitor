@@ -1,4 +1,4 @@
-import os, sys, unittest
+import json, os, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import refresh as r
 
@@ -43,5 +43,32 @@ class CoverageFallback(unittest.TestCase):
         new = week(1, 1, "new"); new["errors"] = ["^VIX: 404"]
         _, problems = r.merge_weekly(new, None)
         self.assertEqual(problems, ["^VIX: 404"])
+
+class Register(unittest.TestCase):
+    """run_one touches data/signals.json only after it has promoted a new weekly file."""
+    def run_weekly(self, fetcher):
+        root = tempfile.mkdtemp()
+        for d in ("data", "scripts"): os.makedirs(os.path.join(root, d))
+        open(os.path.join(root, "scripts", "fake.py"), "w").write(fetcher)
+        keep = r.ROOT, r.DATA
+        r.ROOT, r.DATA = root, os.path.join(root, "data")
+        try:
+            return r.run_one("weekly", "fake.py", "weekly.json", 30, lambda d: True), r.DATA
+        finally:
+            r.ROOT, r.DATA = keep
+    FETCH = """import json, os
+s = {"company": "A", "week_pct": 1, "excess_pct": 1, "z": 2, "unusual": True, "above_200d": True, "from_high_pct": 0}
+p = lambda: {"week": "2026-W52", "coverage": 1, "stocks": {"AAA": s}, "best": ["AAA"], "worst": [], "lasting": []}
+d = {"week": "2026-W52", "regions": {"us": p(), "europe": p()}, "watchlist": p(), "market": {}, "errors": [], "results": []}
+json.dump(d, open(os.path.join(os.environ["MARKET_DASH_ROOT"], "data", "weekly.json"), "w"))
+"""
+    def test_successful_run_logs(self):
+        (ok, _), data = self.run_weekly(self.FETCH)
+        self.assertTrue(ok)
+        self.assertTrue(json.load(open(os.path.join(data, "signals.json")))["entries"])
+    def test_failed_run_leaves_no_register(self):
+        (ok, _), data = self.run_weekly(self.FETCH + "raise SystemExit(1)")
+        self.assertFalse(ok)
+        self.assertEqual(os.listdir(data), [])
 
 if __name__ == "__main__": unittest.main()

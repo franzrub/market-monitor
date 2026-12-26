@@ -133,6 +133,34 @@ class BigMoves(unittest.TestCase):
         b[2] = (b[2][0], 1.0, 1.0, 100)
         self.assertEqual(len(f.clean(b)), 9)
 
+class Trend(unittest.TestCase):
+    def test_strength_leaves_out_the_last_month(self):
+        closes = [100.0] * 60
+        closes[-53], closes[-5] = 80.0, 120.0                     # 52 weeks ago and 4 weeks ago
+        closes[-1] = 500.0
+        self.assertAlmostEqual(f.metrics(bars(closes), bars([100] * 60), W)["strength_pct"], 50)
+    def test_strength_needs_a_full_year(self):
+        self.assertIsNone(f.metrics(bars([100] * 52), bars([100] * 52), W)["strength_pct"])
+    def test_above_200_day_average_four_weeks_earlier(self):
+        closes = [100.0] * 56 + [50.0] * 4
+        closes[-5] = 150.0
+        m = f.metrics(bars(closes), bars([100] * 60), W)
+        self.assertEqual((m["above_200d"], m["above_200d_4w"]), (False, True))
+    def test_breadth_shares(self):
+        s = {"A": dict(week_pct=1, above_200d=True, above_200d_4w=False), "B": dict(week_pct=-1, above_200d=False, above_200d_4w=False),
+             "C": dict(week_pct=0, above_200d=True, above_200d_4w=True), "D": dict(week_pct=2, above_200d=None, above_200d_4w=None)}
+        b = f.breadth(s)
+        self.assertEqual((b["rose"], round(b["above"], 1), round(b["above_4w"], 1)), (50.0, 66.7, 33.3))
+    def test_lasting_strength_needs_an_uptrend_and_one_line_per_company(self):
+        m = lambda co, v, up=True: {"company": co, "strength_pct": v, "above_200d": up}
+        s = {"A": m("Acme (Class A)", 90), "B": m("Acme (Class C)", 89), "C": m("c", 200, False),
+             "D": m("d", None), "E": m("e", 10), "F": m("f", 50)}
+        self.assertEqual(f.lasting(s, 3), ["A", "F", "E"])
+    def test_sector_gap_over_several_weeks(self):
+        etf, spx = bars([100] * 10 + [100, 105, 108, 109, 110]), bars([100] * 10 + [100, 100, 100, 100, 104])
+        self.assertAlmostEqual(f.gap_over(etf, spx, W, 4), 6)
+        self.assertIsNone(f.gap_over(bars([1, 1]), spx, W, 4))
+
 class Regions(unittest.TestCase):
     def test_europe_benchmark_by_industry_then_sector(self):
         self.assertEqual(f.europe_benchmark("Financial Services", "Banks - Diversified"), "EXV1.DE")

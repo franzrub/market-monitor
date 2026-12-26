@@ -7,6 +7,7 @@ Spec: `docs/weekly-digest-design.md`. Not advice.
 - `scripts/fetch_weekly.py` -> `data/weekly.json` (metrics only, no price history)
 - `scripts/fetch_pelosi.py` -> `data/pelosi.json` (House PTR transactions)
 - `scripts/fetch_trump.py`  -> `data/trump.json` (OGE 278e and 278-T)
+- `scripts/register.py`     -> "signals that line up" and `data/signals.json`, the register of past signals
 - `scripts/build.py`        -> `app/index.html` (self-contained, no scripts)
 - `scripts/refresh.py`      -> runs all of the above; the only entry point
 - `scripts/make_universe_europe.py` -> `data/universe_europe.csv` and `data/universe_us.csv`.
@@ -24,6 +25,17 @@ A manual run without publishing: Actions -> refresh -> Run workflow, untick "dep
   stays and the page says so. Sources older than 8 days are flagged.
 - The GitHub cache of PDFs is dropped after 7 unused days, so do not rely on it: 278-T reports already
   read are reused from `data/trump.json`, and only new or badly read ones are downloaded and OCR'd.
+
+## Register (`data/signals.json`)
+- Written only by `refresh.py`, atomically, right after a new `weekly.json` is promoted, so a failed
+  fetch leaves it untouched; a damaged file is never overwritten (the run turns red). It lives in
+  `data/` so the workflow's `git add data/*.json` keeps it. Do not rebuild or back-fill it by hand:
+  it is only honest because each entry was logged in its own week.
+- A part (US, Europe, watchlist) is logged once per week; a part that kept old data logs nothing.
+  The same symbol and type again only from the 4th week.
+- `fetch_weekly.py` also downloads every symbol with an open result and writes the due results into
+  `weekly.json` (`results`). A symbol Yahoo no longer knows, or with no close in the due week, is
+  stored as "no price"; a failed download is retried next run.
 
 ## Source findings
 - Yahoo chart API works without a key but fingerprints the client: Python `urllib` gets HTTP 429, so

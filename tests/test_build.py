@@ -42,6 +42,25 @@ class Page(unittest.TestCase):
         self.assertEqual(h.count("search failed"), 2)
     def test_no_data_at_all_still_builds(self):
         self.assertIn("No price data", b.page(None, None, None, [], {}))
+    def test_empty_line_up_is_said(self):
+        self.assertIn("No stock met all the conditions this week.", b.page(weekly(), None, None, [], {}))
+    def test_register_says_too_early_and_first_date(self):
+        reg = {"entries": [{"week": "2026-W52", "type": "best", "region": "us", "symbol": "A", "company": "A", "results": {}}]}
+        h = b.page(weekly(), None, None, [], {}, reg)
+        self.assertIn("too early (0 of 20)", h); self.assertIn("22 Jan 2027", h)
+    def test_register_shows_signed_average_from_twenty(self):
+        e = {"week": "2026-W52", "type": "worst", "region": "us", "symbol": "A", "company": "A", "results": {"4": -1.25}}
+        h = b.page(weekly(), None, None, [], {}, {"entries": [e] * 20})
+        self.assertIn('<span class="down">-1.2%</span>', h); self.assertIn("0% beat the index", h)
+    def test_damaged_register_is_said_not_shown_as_empty(self):
+        self.assertIn("could not be read", b.page(weekly(), None, None, [], {}, None))
+    def test_breadth_lasting_and_sector_columns(self):
+        d = weekly(breadth={"rose": 60.0, "above": 55.0, "above_4w": 50.0}, lasting=["ACM.MI"])
+        d["regions"]["europe"]["stocks"]["ACM.MI"]["strength_pct"] = 41.0
+        d["regions"]["us"]["sectors"] = [{"sector": "Energy", "week_pct": 1, "vs_sp500": -1, "gap_4w": 2.0, "gap_13w": None}]
+        h = b.page(d, None, None, [], {})
+        for text in ("60% of companies rose", "55% are above their 200-day average", "50% four weeks", "+41.0%", "+2.0%", "n/a"):
+            self.assertIn(text, h)
     def test_no_mockup_label_or_external_assets(self):
         h = b.page(weekly(), None, None, [], {})
         self.assertNotIn("Mock-up", h)

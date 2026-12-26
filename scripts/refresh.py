@@ -8,10 +8,13 @@ Rules:
     last good data while the rest of the file is updated.
   * the page is only replaced if the build succeeds, so app/index.html is never
     left broken/half-written; the previous good page stays served.
+  * data/signals.json (the register of past signals) is written here only, atomically, after the
+    weekly file is promoted; a damaged register is left as it is and reported.
   * writes data/run_status.json + logs/runs.log and prints a one-line summary.
 """
 import json, os, shutil, subprocess, sys, datetime, tempfile
 from zoneinfo import ZoneInfo
+import register
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA, APP, LOGS = (os.path.join(ROOT, d) for d in ("data", "app", "logs"))
@@ -84,6 +87,12 @@ def run_one(name, script, out, timeout, validate):
         tmp = os.path.join(DATA, out + ".new")
         shutil.copyfile(path, tmp)
         os.replace(tmp, os.path.join(DATA, out))
+        # the register changes only now, after a promoted weekly file; a part that kept old data logs nothing
+        if name == "weekly":
+            try:
+                register.update(os.path.join(DATA, "signals.json"), d)
+            except Exception as e:
+                problems.append(f"register not updated: {type(e).__name__}: {e}")
         sc = os.path.join(scratch_data, "cache")
         if os.path.isdir(sc):
             shutil.copytree(sc, cache_src, dirs_exist_ok=True)

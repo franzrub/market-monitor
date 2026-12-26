@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """data/*.json -> the weekly page: one self-contained HTML file, no scripts, no external assets."""
 import csv, datetime as dt, html, json, math, os, urllib.parse
+import register
 from refresh import r_key
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -62,8 +63,6 @@ thead th{color:var(--mute);font-weight:500}
 details ul{list-style:disc;padding-left:20px;margin-bottom:16px;max-width:56em}
 footer{margin-top:40px}
 @media (max-width:760px){.cols,.watch{grid-template-columns:minmax(0,1fr)}.wrap{padding:24px 16px 56px}
-.sectors li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0}
-.sectors .track{grid-column:1/-1;grid-row:2;height:12px}.sectors .sv{grid-column:2;grid-row:1}
 dl div{grid-template-columns:8.5em minmax(0,1fr)}}
 
 h4{font-size:1.05rem;margin:0;line-height:1.35}
@@ -73,6 +72,18 @@ h4{font-size:1.05rem;margin:0;line-height:1.35}
 .news{display:inline-flex;align-items:center;min-height:44px}
 .pol li{max-width:60em;margin-bottom:8px}
 .pol a{overflow-wrap:anywhere}
+.why{color:var(--mute);font-size:.875rem;margin:-12px 0 12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sectors li>span{position:relative}
+.lines li{display:flex;flex-wrap:wrap;gap:0 12px;border-top:1px solid var(--line);padding:8px 0}
+.breadth{margin:8px 0}
+.lasting{margin-top:40px}.lasting h3{margin-bottom:2px}.lasting .why{margin:0 0 8px}
+.lasting li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;border-top:1px solid var(--line);padding:8px 0}
+.sectors li{grid-template-columns:14em minmax(0,1fr) repeat(3,4.5em)}
+.sectors .hd{color:var(--mute);font-size:.8rem;min-height:0}.hd span:nth-child(n+3){text-align:right}
+.reg th:first-child{width:31%}.reg th,.reg td{font-size:.82rem;padding-left:6px;vertical-align:top}.reg th:first-child{padding-left:0}
+@media (max-width:760px){.sectors li{grid-template-columns:minmax(0,1fr) repeat(3,3.7em);gap:2px 8px;padding:8px 0}
+.sectors .track{grid-column:1/-1;grid-row:2;height:12px}.sectors .hd .track{display:none}}
 """
 
 def E(s): return html.escape(str("" if s is None else s))
@@ -156,9 +167,9 @@ def region(kind, title, p, best_n):
     what = "S&amp;P 500 listings" if kind == "us" else "companies"
     return (head + kept_notice(p) + f'<p class="pattern">{pattern}</p>'
             f'<p><strong>{len(p["unusual"])}</strong> of {p["analysed"]} {what} moved in an unusual way.</p>'
-            f'<p class="note">A research shortlist, not advice.{about}</p>'
+            f'<p class="note">A research shortlist, not advice.{about}</p>' + breadth_line(p) +
             f'<div class="cols">{column(f"{best_n} best of the week", p["best"], "No stock rose this week.")}'
-            f'{column(f"{best_n} worst of the week", p["worst"], "No stock fell this week.")}</div>{also}</section>')
+            f'{column(f"{best_n} worst of the week", p["worst"], "No stock fell this week.")}</div>{also}{lasting_list(kind, p)}</section>')
 
 def watchlist(p):
     head = '<section aria-labelledby="w"><h2 id="w">Your watchlist</h2>'
@@ -178,20 +189,73 @@ def watchlist(p):
     gone = f'<p class="note">No data this week for {E(", ".join(p["missing"]))}.</p>' if p["missing"] else ""
     return head + kept_notice(p) + shown + folded + gone + "</section>"
 
+def lines_up(d):
+    def line(s, m):
+        gap = times(m["z"]) + " its usual gap" if (m.get("z") or 0) >= 1.5 else "heavy volume"
+        off = round(m["from_high_pct"])
+        high = f"{off:+d}% from 52-week high" if off else "at its 52-week high"
+        return (f'<li data-line="{E(s)}"><strong>{E(m["company"])}</strong> <span class="meta">{E(s)}</span>'
+                f'<span>{span(m["week_pct"])} this week</span><span>{gap}</span><span>{high}</span></li>')
+    items = "".join(line(s, m) for s, _, m in register.lines_up(d))
+    return ('<section aria-labelledby="l"><h2 id="l">Signals that line up</h2>'
+            '<p class="why">Rose, unusual, beat its benchmark, in a long uptrend and near its high.</p>'
+            + (f'<ul class="lines">{items}</ul>' if items else "<p>No stock met all the conditions this week.</p>") + "</section>")
+
+def breadth_line(p):
+    b = p.get("breadth")
+    if not b or b.get("rose") is None: return ""
+    text = f'Breadth, how widely the move is shared: {b["rose"]:.0f}% of companies rose this week'
+    if b.get("above") is not None:
+        text += (f'; {b["above"]:.0f}% are above their 200-day average, against '
+                 f'{b["above_4w"]:.0f}% four weeks earlier')
+    return f'<p class="breadth">{text}.</p>'
+
+def lasting_list(kind, p):
+    st = p["stocks"]
+    items = "".join(
+        f'<li data-lasting="{E(s)}"><span><strong>{E(st[s]["company"])}</strong> <span class="meta">{E(s)}</span></span>'
+        f'<span>{span(st[s]["strength_pct"])} past year, {span(st[s]["week_pct"])} this week</span></li>' for s in p.get("lasting", []))
+    if not items: return ""
+    return ('<div class="lasting"><h3>Lasting strength</h3><p class="why">Biggest rise from 52 to 4 weeks ago, still above '
+            f'the 200-day average. The last month is left out on purpose.</p><ul>{items}</ul></div>')
+
 def sectors(p):
     if not p or not p.get("sectors"): return ""
     rows = p["sectors"]
     mx = max(abs(x["vs_sp500"]) for x in rows) or 1
-    bars = ""
+    def num(label, v):
+        head = f'<span class="sr">{label}: </span>'
+        return f'<span class="sv flat">{head}n/a</span>' if v is None else f'<span class="sv {cls(v)}">{head}{pct(v)}</span>'
+    bars = ('<li class="hd" aria-hidden="true"><span>Sector</span><span class="track"></span><span>1 week</span>'
+            "<span>4 weeks</span><span>13 weeks</span></li>")
     for x in rows:
         v = x["vs_sp500"]; w = abs(v) / mx * 50
         pos = f"left:50%;width:{w:.2f}%" if v >= 0 else f"right:50%;width:{w:.2f}%"
         bars += (f'<li title="{E(x["sector"])}: {pct(x["week_pct"])} on the week"><span>{E(x["sector"])}</span>'
                  f'<span class="track" aria-hidden="true"><span class="bar {"pos" if v >= 0 else "neg"}" style="{pos}"></span></span>'
-                 f'<span class="sv {cls(v)}">{pct(v)}</span></li>')
+                 f'{num("1 week", v)}{num("4 weeks", x.get("gap_4w"))}{num("13 weeks", x.get("gap_13w"))}</li>')
     return (f'<section aria-labelledby="s"><h2 id="s">US sectors against the S&amp;P 500</h2>{kept_notice(p)}'
-            f"<p class=\"note\">Each sector fund's weekly change minus the S&amp;P 500's. Right of the line did better.</p>"
+            f"<p class=\"note\">Each sector fund's change minus the S&amp;P 500's over the same time: has a lead lasted? "
+            "The bar shows this week; right of the line did better.</p>"
             f'<ul class="sectors">{bars}</ul></section>')
+
+def register_section(reg):
+    head = ('<section aria-labelledby="r"><h2 id="r">Past signals</h2>'
+            '<p class="why">What happened after earlier signals: price change minus the index.</p>')
+    if reg is None: return head + notice("The register of past signals could not be read.") + "</section>"
+    def cell(c):
+        gone = f'<span class="tk">{c["no_price"]} no price</span>' if c["no_price"] else ""
+        if "avg" not in c: return f'<td>too early ({c["n"]} of {register.MIN_RESULTS}){gone}</td>'
+        return f'<td>{span(c["avg"])}<span class="tk">{c["beat"]:.0f}% beat the index</span>{gone}</td>'
+    rows = "".join(
+        f'<tr><th scope="row">{E(r["type"].capitalize())}<span class="tk">{r["logged"]} logged</span></th>'
+        + "".join(cell(r["h"][str(h)]) for h in register.HORIZONS) + "</tr>" for r in register.table(reg))
+    first = register.first_result(reg)
+    when = f' First possible result: week to {day(first.isoformat())} {first.year}.' if first else ""
+    return (head + '<table class="reg"><thead><tr><th scope="col">Signal</th>'
+            + "".join(f'<th scope="col">After {h} weeks</th>' for h in register.HORIZONS)
+            + f'</tr></thead><tbody>{rows}</tbody></table><p class="note">Past results do not predict the next ones. '
+            f"Dividends and trading costs are not included.{when}</p></section>")
 
 def pelosi_lines(p, status, watch):
     if not p or not p.get("ok") or status.get("ok") is False:
@@ -258,11 +322,14 @@ def method(d):
 <li>A move is called unusual for a stock if its gap to its benchmark is at least 1.5x its usual weekly gap (measured over up to 52 earlier weeks), or its average daily volume is at least 2x that of the previous 20 weeks. The thresholds are our own choice.</li>
 <li>Benchmarks: US stocks against their sector fund; European stocks against the matching STOXX Europe 600 sector fund, or the STOXX 600. Those funds are priced in euros, so for British and Swiss shares the gap also includes currency moves. Watchlist names outside the S&amp;P 500 are compared with the S&amp;P 500, the Chinese ones with the Shanghai Composite.</li>
 <li>The pattern line counts industries with 3 or more names among the 10 biggest falls or rises (GICS sub-industry in the US, Yahoo's industry in Europe).</li>
+<li>Signals that line up: names from both regions and the watchlist that in the same week rose, were unusual, beat their benchmark, closed above the 200-day average and within 5% of the 52-week high. The five with the biggest gap for their own history.</li>
+<li>Breadth: the two 200-day shares use the same companies. Lasting strength leaves out the latest month because very recent winners often give some back.</li>
+<li>Past signals: lines up, best, worst and lasting strength are logged each week, the same stock and type at most once in 4 weeks. After 4, 13 and 26 weeks the result is the price change from the signal week's close minus the S&amp;P 500's or STOXX 600's (Shanghai for the Chinese watchlist names), taken from one split-adjusted download, then kept unchanged. Averages appear from 20 results. Nothing is filled in for weeks before the register began.</li>
 <li>No causes are given. Use the news link and check before drawing conclusions. A large weekly move does not predict the next one.</li>
 <li>Data: Yahoo Finance daily prices, company lists from the datasets project on GitHub and Wikipedia, US House Clerk and Office of Government Ethics filings.</li>
 </ul></details>"""
 
-def page(d, pel, trump, watch, status):
+def page(d, pel, trump, watch, status, reg=register.empty()):
     body, title, dates, lede = "", "Market Monitor", "", ""
     if not d:
         body = notice("No price data is available yet.")
@@ -289,12 +356,13 @@ def page(d, pel, trump, watch, status):
         tiles += (f'<li><p class="lab">VIX (expected swings)</p><p class="num">{v["end"]:.1f}</p>'
                   f'<p class="sub">{v["points"]:+.1f} points, to {day(v["end_date"])}</p>{vix_legend(v["end"])}</li>' if v else
                   '<li><p class="lab">VIX</p><p class="sub">not available</p></li>')
-        body += (f'<section aria-labelledby="m"><h2 id="m">The market this week</h2><ul class="tiles">{tiles}</ul></section>'
+        body += (f'<section aria-labelledby="m"><h2 id="m">The market this week</h2><ul class="tiles">{tiles}</ul></section>' + lines_up(d)
                  + region("us", "United States", us, 5) + region("europe", "Europe", eu, 3)
                  + watchlist(d["watchlist"]) + sectors(us))
     lines = pelosi_lines(pel, status.get("pelosi") or {}, watch) + trump_lines(trump, status.get("trump") or {}, watch)
     body += ('<section class="pol" aria-labelledby="p"><h2 id="p">Politicians</h2><ul>'
              + "".join(f"<li>{x}</li>" for x in lines) + "</ul></section>")
+    if d: body += register_section(reg)
     foot = f"<footer>{method(d)}</footer>" if d else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -313,9 +381,11 @@ def main():
     try: status = json.loads(os.environ.get("RUN_STATUS") or "{}")
     except Exception: status = {}
     with open(os.path.join(ROOT, "data", "watchlist.csv"), encoding="utf-8") as f: watch = list(csv.DictReader(f))
+    try: reg = register.load()
+    except ValueError: reg = None
     os.makedirs(os.path.dirname(OUT_HTML), exist_ok=True)
     with open(OUT_HTML, "w", encoding="utf-8") as f:
-        f.write(page(load("weekly.json"), load("pelosi.json"), load("trump.json"), watch, status))
+        f.write(page(load("weekly.json"), load("pelosi.json"), load("trump.json"), watch, status, reg))
     print("written", OUT_HTML)
 
 if __name__ == "__main__": main()

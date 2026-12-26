@@ -4,6 +4,7 @@ Daily bars from Yahoo's chart API (no key). Writes data/weekly.json: metrics onl
 Company lists come from the static CSV files in this repo's data/; the output honours MARKET_DASH_ROOT."""
 import csv, datetime as dt, json, os, random, statistics, subprocess, sys, time, urllib.parse
 from collections import Counter
+import register
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 INPUTS = os.path.join(REPO, "data")
@@ -75,6 +76,36 @@ def returns(closes):
 def is_unusual(z, vol_ratio):
     return bool((z is not None and abs(z) >= Z_MIN) or (vol_ratio is not None and vol_ratio >= VOL_MIN))
 
+def above_200d(bars):
+    closes = [x[1] for x in bars]
+    return closes[-1] > statistics.mean(closes[-200:]) if len(closes) >= 200 else None
+
+def change(bars, week, back, skip=0):
+    """% from the last close of the week `back` weeks ago to that of the week `skip` weeks ago."""
+    w = weekly_closes(bars)
+    a, b = (iso(monday(week) - dt.timedelta(weeks=n)) for n in (back, skip))
+    return (w[b][1] / w[a][1] - 1) * 100 if a in w and b in w else None
+
+def gap_over(bars, bench, week, weeks):
+    a, b = change(upto(bars, week), week, weeks), change(upto(bench, week), week, weeks)
+    return None if a is None or b is None else a - b
+
+def breadth(stocks):
+    """Share that rose this week, and share above the 200-day average now and 4 weeks ago (same names)."""
+    share = lambda xs: 100 * sum(xs) / len(xs) if xs else None
+    both = [m for m in stocks.values() if m.get("above_200d") is not None and m.get("above_200d_4w") is not None]
+    return {"rose": share([m["week_pct"] > 0 for m in stocks.values()]), "above": share([m["above_200d"] for m in both]),
+            "above_4w": share([m["above_200d_4w"] for m in both])}
+
+def lasting(stocks, n):
+    """Highest return from 52 to 4 weeks ago among names still above their 200-day average."""
+    out, seen = [], set()
+    for s in sorted((s for s in stocks if stocks[s].get("strength_pct") is not None and stocks[s]["above_200d"]),
+                    key=lambda s: -stocks[s]["strength_pct"]):
+        k = company_key(stocks[s]["company"])
+        if k not in seen: seen.add(k); out.append(s)
+    return out[:n]
+
 def metrics(bars, bench, week):
     bars, bench = upto(bars, week), upto(bench, week)
     m, b = week_move(bars, week), week_move(bench, week)
@@ -89,11 +120,11 @@ def metrics(bars, bench, week):
     now = [v for d, _, _, v in bars if iso(d) == week and v > 0]
     old = [v for d, _, _, v in bars if monday(week) - dt.timedelta(weeks=20) <= d < monday(week) and v > 0]
     vol = statistics.mean(now) / statistics.mean(old) if now and len(old) >= 40 else None
-    closes = [c for _, c, _, _ in bars]
     end = dt.date.fromisoformat(m["end_date"])
     high = max(h for d, _, h, _ in bars if end - dt.timedelta(days=365) < d <= end)
     m.update(bench_pct=b["week_pct"], excess_pct=excess, excess_sd_pct=sd, z=z, weeks_history=len(gaps), vol_ratio=vol,
-             above_200d=m["end"] > statistics.mean(closes[-200:]) if len(closes) >= 200 else None,
+             above_200d=above_200d(bars), above_200d_4w=above_200d(upto(bars, iso(monday(week) - dt.timedelta(weeks=4)))),
+             strength_pct=change(bars, week, 52, 4),
              from_high_pct=(m["end"] / high - 1) * 100, unusual=is_unusual(z, vol))
     return m
 
@@ -212,7 +243,8 @@ def region(rows, bars, splits, divs, week, now, n_best, n_also):
     out = part(rows, stocks, week, now)
     out.update(best=ranked["best"], worst=ranked["worst"], also=also(stocks, ranked, n_also),
                unusual=[s for s in ranked["order"] if stocks[s]["unusual"]], pattern=pattern_of(stocks, ranked),
-               list_checked=rows[0].get("checked"))
+               list_checked=rows[0].get("checked"),
+               breadth=breadth(stocks), lasting=lasting(stocks, n_best))
     return out
 
 def rounded(x):
@@ -225,6 +257,14 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     week = target_week(now)
     start, end = monday(week) - dt.timedelta(weeks=61), monday(week) + dt.timedelta(days=8)
+    # past signals still waiting for a result are followed even after they leave the lists
+    errors, gone = [], set()
+    try:
+        reg = register.load()
+    except ValueError as e:
+        reg = register.empty(); errors.append(f"signals.json unreadable: {e}")
+    waiting = register.open_entries(reg)
+    start = min([start] + [register.monday(e["week"]) - dt.timedelta(days=7) for e in waiting])
     us, eu, watch = read_csv("universe_us.csv"), read_csv("universe_europe.csv"), read_csv("watchlist.csv")
     for r in us: r["benchmark"] = US_ETF[r["sector"]]
     for r in eu: r["benchmark"] = europe_benchmark(r["sector"], r["industry"])
@@ -235,8 +275,8 @@ def main():
         r.setdefault("benchmark", CHINA if s.endswith((".SS", ".SZ")) else "^GSPC")
 
     market = list(INDICES) + [CHINA] + list(US_ETF.values()) + sorted({r["benchmark"] for r in eu})
-    symbols = list(dict.fromkeys(market + [r["symbol"] for r in us + eu + watch]))
-    bars, splits, divs, errors, began = {}, {}, {}, [], time.time()
+    symbols = list(dict.fromkeys(market + [r["symbol"] for r in us + eu + watch] + [e["symbol"] for e in waiting]))
+    bars, splits, divs, began = {}, {}, {}, time.time()
     print(f"week {week[0]}-W{week[1]:02d}: {len(symbols)} symbols", flush=True)
     for i, s in enumerate(symbols):
         try:
@@ -245,6 +285,7 @@ def main():
         except Blocked as e:
             sys.exit(f"{e} after {i} symbols; stopping")
         except Exception as e:
+            if isinstance(e, LookupError): gone.add(s)
             print("  FAIL", s, e, flush=True)
             if s in market: errors.append(f"{s}: {e}")
         if i % 100 == 99: print(f"  {i + 1} symbols, {time.time() - began:.0f} s", flush=True)
@@ -266,11 +307,13 @@ def main():
         m = week_move(bars.get(etf, []), week)
         if m and "^GSPC" in indices:
             sectors.append({"sector": name, "etf": etf, "week_pct": m["week_pct"],
-                            "vs_sp500": m["week_pct"] - indices["^GSPC"]["week_pct"]})
+                            "vs_sp500": m["week_pct"] - indices["^GSPC"]["week_pct"],
+                            **{f"gap_{n}w": gap_over(bars[etf], bars["^GSPC"], week, n) for n in (4, 13)}})
     us_part = region(us, bars, splits, divs, week, now, 5, 5)
     us_part["sectors"] = sorted(sectors, key=lambda x: -x["vs_sp500"])
     out = {"fetched_at": now.isoformat(), "week": "%d-W%02d" % week, "seconds": round(time.time() - began),
            "symbols": len(symbols), "errors": errors, "market": indices,
+           "results": register.settle(reg, week, bars, gone),
            "regions": {"us": us_part, "europe": region(eu, bars, splits, divs, week, now, 3, 3)},
            "watchlist": part(watch, measure(watch, bars, splits, divs, week), week, now)}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
