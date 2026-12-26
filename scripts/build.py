@@ -76,7 +76,7 @@ h4{font-size:1.05rem;margin:0;line-height:1.35}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sectors li>span{position:relative}
 .lines li{display:flex;flex-wrap:wrap;gap:0 12px;border-top:1px solid var(--line);padding:8px 0}
-.breadth{margin:8px 0}
+.breadth{margin:8px 0 28px}
 .lasting{margin-top:40px}.lasting h3{margin-bottom:2px}.lasting .why{margin:0 0 8px}
 .lasting li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;border-top:1px solid var(--line);padding:8px 0}
 .sectors li{grid-template-columns:14em minmax(0,1fr) repeat(3,4.5em)}
