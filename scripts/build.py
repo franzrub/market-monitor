@@ -36,7 +36,7 @@ dt{color:var(--mute)}dd{margin:0}
 .tag{display:inline-block;margin-top:10px;font-size:.9rem;color:var(--mute)}
 .tag.hot{color:var(--navy);font-weight:700;border:2px solid var(--navy);border-radius:4px;padding:2px 8px}
 .pattern{font-size:1.15rem;font-weight:600;color:var(--navy);max-width:52em;margin-bottom:12px}
-.funnel+.note{margin-bottom:28px}
+.region>.note{margin-bottom:28px}
 .also{margin-top:40px}
 .also li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;border-top:1px solid var(--line);padding:10px 0;margin-top:0}
 .also h3{color:var(--navy);margin-bottom:8px}
@@ -88,8 +88,7 @@ def link(url, text):
     return f'<a href="{E(url)}" rel="noopener noreferrer">{E(text)}</a>' if str(url).startswith("https://") else E(text)
 
 def bench_name(b):
-    return {"^GSPC": "S&amp;P 500", "000001.SS": "Shanghai Composite", "^STOXX": "STOXX 600"}.get(
-        b, "Europe sector" if b.endswith(".DE") else "sector")
+    return {"^GSPC": "S&amp;P 500", "000001.SS": "Shanghai", "^STOXX": "STOXX 600"}.get(b, "sector")
 
 def where(symbol, m, kind):
     if kind == "europe": return f'{E(symbol)} · {E(m["country"])} · {E(m["industry"])}'
@@ -244,7 +243,7 @@ def method(d):
     us, eu = d["regions"]["us"] or {}, d["regions"]["europe"] or {}
     return f"""<details><summary>How this page is made</summary>
 <ul>
-<li>Week: last close of the previous week to last close of the latest completed week, on each market's own calendar. Prices are adjusted for splits; dividends are not included.</li>
+<li>Week: last close of the previous week to last close of the latest completed week, on each market's own calendar. Prices are adjusted for splits; dividends are not included, but a row says so when one of 1% or more came off the price that week.</li>
 <li>Universe: {us.get("analysed", 0)} S&amp;P 500 listings and {eu.get("analysed", 0)} European companies from the FTSE 100, DAX, CAC 40, FTSE MIB, IBEX 35, AEX and SMI (list of {day(eu.get("list_checked"))}), plus your watchlist.</li>
 <li>Best and worst are a plain ranking by weekly price change, one line per company.</li>
 <li>A move is called unusual for a stock if its gap to its benchmark is at least 1.5x its usual weekly gap (measured over up to 52 earlier weeks), or its average daily volume is at least 2x that of the previous 20 weeks. The thresholds are our own choice.</li>

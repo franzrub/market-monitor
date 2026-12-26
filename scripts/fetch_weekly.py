@@ -8,7 +8,7 @@ from collections import Counter
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 INPUTS = os.path.join(REPO, "data")
 OUT = os.path.join(os.environ.get("MARKET_DASH_ROOT") or REPO, "data", "weekly.json")
-Z_MIN, VOL_MIN, BIG_MOVE = 1.5, 2.0, 25.0
+Z_MIN, VOL_MIN, BIG_MOVE, DIV_MIN = 1.5, 2.0, 25.0, 1.0
 INDICES = {"^GSPC": "S&P 500", "^IXIC": "Nasdaq Composite", "^STOXX": "STOXX Europe 600",
            "FTSEMIB.MI": "FTSE MIB", "^VIX": "VIX"}
 CHINA = "000001.SS"
@@ -104,6 +104,12 @@ def big_move_note(week_pct, splits, week):
     if near: return f"Move above 25% with a {near[0]} stock split around this week. The figure may be distorted."
     return "Move above 25%: no split in the price data explains it. Check the news before relying on it."
 
+def dividend_note(m, divs):
+    """Text when the share went ex-dividend this week: the price drops by about that much, holders lose nothing."""
+    paid = sum(x for d, x in divs if m["start_date"] < d.isoformat() <= m["end_date"]) / m["start"] * 100
+    if paid < DIV_MIN: return None
+    return f"A dividend of about {paid:.1f}% came off the price this week. Without it the move would be {m['week_pct'] + paid:+.1f}%."
+
 def full_week(symbols, data, week):
     """Symbols with both weekly closes that traded up to the last day most of their exchange did."""
     moves = {s: week_move(upto(data[s], week), week) for s in symbols if s in data}
@@ -145,12 +151,12 @@ class Blocked(Exception): pass
 _blocked = [0]
 
 def yahoo(symbol, start, end):
-    """(bars, splits). Yahoo answers 429 to Python's own HTTP stack, so this goes through curl."""
+    """(bars, splits, dividends). Yahoo answers 429 to Python's own HTTP stack, so this goes through curl."""
     ts = lambda d: int(dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc).timestamp())
     reason = ""
     for attempt in range(4):
         url = (f"https://query{1 + attempt % 2}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}"
-               f"?period1={ts(start)}&period2={ts(end)}&interval=1d&events=split")
+               f"?period1={ts(start)}&period2={ts(end)}&interval=1d&events=split,div")
         r = subprocess.run(["curl", "-sS", "-L", "--max-time", "25", "-A", "Mozilla/5.0", "-w", "\n%{http_code}", url],
                            capture_output=True)
         body, code = r.stdout.rsplit(b"\n", 1) if r.returncode == 0 else (r.stderr, b"0")
@@ -172,13 +178,14 @@ def parse(doc):
     bars = {day(t): (c, h or c, v or 0) for t, c, h, v in
             zip(r.get("timestamp", []), q.get("close", []), q.get("high", []), q.get("volume", [])) if c}
     splits = [(day(s["date"]), s["splitRatio"]) for s in ((r.get("events") or {}).get("splits") or {}).values()]
-    return clean([(d, *bars[d]) for d in sorted(bars)]), splits
+    divs = [(day(x["date"]), x["amount"]) for x in ((r.get("events") or {}).get("dividends") or {}).values()]
+    return clean([(d, *bars[d]) for d in sorted(bars)]), splits, divs
 
 def read_csv(name):
     with open(os.path.join(INPUTS, name), encoding="utf-8") as f: return list(csv.DictReader(f))
 
 # ---- assembly ----
-def measure(rows, bars, splits, week):
+def measure(rows, bars, splits, divs, week):
     """{symbol: metrics} for the rows (symbol, company, ..., benchmark) that have a full week."""
     have = full_week([r["symbol"] for r in rows], bars, week)
     out = {}
@@ -188,8 +195,8 @@ def measure(rows, bars, splits, week):
         m = metrics(bars[s], bars[r["benchmark"]], week)
         if not m: continue
         m.update({k: r[k] for k in ("company", "country", "sector", "industry", "benchmark") if k in r})
-        note = big_move_note(m["week_pct"], splits.get(s, []), week)
-        if note: m["note"] = note
+        notes = [big_move_note(m["week_pct"], splits.get(s, []), week), dividend_note(m, divs.get(s, []))]
+        if any(notes): m["note"] = " ".join(n for n in notes if n)
         out[s] = m
     return out
 
@@ -199,8 +206,8 @@ def part(rows, stocks, week, now):
             "coverage": len(stocks) / len(rows) if rows else 0, "missing": [r["symbol"] for r in rows if r["symbol"] not in stocks],
             "start_date": common("start_date"), "end_date": common("end_date"), "days": common("days"), "stocks": stocks}
 
-def region(rows, bars, splits, week, now, n_best, n_also):
-    stocks = measure(rows, bars, splits, week)
+def region(rows, bars, splits, divs, week, now, n_best, n_also):
+    stocks = measure(rows, bars, splits, divs, week)
     ranked = rank(stocks, n_best)
     out = part(rows, stocks, week, now)
     out.update(best=ranked["best"], worst=ranked["worst"], also=also(stocks, ranked, n_also),
@@ -229,12 +236,12 @@ def main():
 
     market = list(INDICES) + [CHINA] + list(US_ETF.values()) + sorted({r["benchmark"] for r in eu})
     symbols = list(dict.fromkeys(market + [r["symbol"] for r in us + eu + watch]))
-    bars, splits, errors, began = {}, {}, [], time.time()
+    bars, splits, divs, errors, began = {}, {}, {}, [], time.time()
     print(f"week {week[0]}-W{week[1]:02d}: {len(symbols)} symbols", flush=True)
     for i, s in enumerate(symbols):
         try:
-            b, sp = yahoo(s, start, end)
-            bars[s], splits[s] = upto(b, week), sp
+            b, splits[s], divs[s] = yahoo(s, start, end)
+            bars[s] = upto(b, week)
         except Blocked as e:
             sys.exit(f"{e} after {i} symbols; stopping")
         except Exception as e:
@@ -260,12 +267,12 @@ def main():
         if m and "^GSPC" in indices:
             sectors.append({"sector": name, "etf": etf, "week_pct": m["week_pct"],
                             "vs_sp500": m["week_pct"] - indices["^GSPC"]["week_pct"]})
-    us_part = region(us, bars, splits, week, now, 5, 5)
+    us_part = region(us, bars, splits, divs, week, now, 5, 5)
     us_part["sectors"] = sorted(sectors, key=lambda x: -x["vs_sp500"])
     out = {"fetched_at": now.isoformat(), "week": "%d-W%02d" % week, "seconds": round(time.time() - began),
            "symbols": len(symbols), "errors": errors, "market": indices,
-           "regions": {"us": us_part, "europe": region(eu, bars, splits, week, now, 3, 3)},
-           "watchlist": part(watch, measure(watch, bars, splits, week), week, now)}
+           "regions": {"us": us_part, "europe": region(eu, bars, splits, divs, week, now, 3, 3)},
+           "watchlist": part(watch, measure(watch, bars, splits, divs, week), week, now)}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(rounded(out), f, indent=0, ensure_ascii=False)

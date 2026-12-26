@@ -112,6 +112,15 @@ class Lists(unittest.TestCase):
         named(**s)
         self.assertEqual(f.pattern_of(s, f.rank(s, 5)), [])
 
+class Dividends(unittest.TestCase):
+    M = {"start_date": "2026-12-18", "end_date": "2026-12-24", "start": 100.0, "week_pct": -6.0}
+    def test_dividend_this_week_is_named(self):
+        self.assertIn("4.0%", f.dividend_note(self.M, [(dt.date(2026, 12, 21), 4.0)]))
+        self.assertIn("-2.0%", f.dividend_note(self.M, [(dt.date(2026, 12, 21), 4.0)]))
+    def test_small_or_earlier_dividend_is_ignored(self):
+        self.assertIsNone(f.dividend_note(self.M, [(dt.date(2026, 12, 21), 0.9)]))
+        self.assertIsNone(f.dividend_note(self.M, [(dt.date(2026, 12, 18), 4.0)]))
+
 class BigMoves(unittest.TestCase):
     def test_small_move_has_no_note(self):
         self.assertIsNone(f.big_move_note(25.0, [], W))
