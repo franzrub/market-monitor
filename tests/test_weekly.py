@@ -113,6 +113,16 @@ class Lists(unittest.TestCase):
         self.assertEqual(f.pattern_of(s, f.rank(s, 5)), [])
 
 class Dividends(unittest.TestCase):
+    def test_fund_payout_is_not_a_fall(self):
+        b = bars([100, 98])                                        # 2 paid on the Monday, nothing really lost
+        a = f.with_dividends(b, [(MON, 2.0)])
+        self.assertAlmostEqual(f.week_move(a, W)["week_pct"], 0)
+        self.assertAlmostEqual(f.metrics(bars([100, 100]), a, W)["excess_pct"], 0)
+        self.assertEqual(f.with_dividends(b, []), b)
+    def test_own_dividend_counts_in_the_gap_only(self):
+        b = bars([100, 96])
+        m = f.metrics(b, bars([100, 100]), W, f.with_dividends(b, [(MON, 4.0)]))
+        self.assertAlmostEqual(m["week_pct"], -4); self.assertAlmostEqual(m["excess_pct"], 0)
     M = {"start_date": "2026-12-18", "end_date": "2026-12-24", "start": 100.0, "week_pct": -6.0}
     def test_dividend_this_week_is_named(self):
         self.assertIn("4.0%", f.dividend_note(self.M, [(dt.date(2026, 12, 21), 4.0)]))

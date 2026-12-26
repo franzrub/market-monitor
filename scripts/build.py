@@ -316,7 +316,7 @@ def method(d):
     us, eu = d["regions"]["us"] or {}, d["regions"]["europe"] or {}
     return f"""<details><summary>How this page is made</summary>
 <ul>
-<li>Week: last close of the previous week to last close of the latest completed week, on each market's own calendar. Prices are adjusted for splits; dividends are not included, but a row says so when one of 1% or more came off the price that week.</li>
+<li>Week: last close of the previous week to last close of the latest completed week, on each market's own calendar. Prices are adjusted for splits; dividends are not included, but a row says so when one of 1% or more came off the price that week. Comparisons with a sector do count dividends on both sides, because sector funds all pay on the same day.</li>
 <li>Universe: {us.get("analysed", 0)} S&amp;P 500 listings and {eu.get("analysed", 0)} European companies from the FTSE 100, DAX, CAC 40, FTSE MIB, IBEX 35, AEX and SMI (list of {day(eu.get("list_checked"))}), plus your watchlist.</li>
 <li>Best and worst are a plain ranking by weekly price change, one line per company.</li>
 <li>A move is called unusual for a stock if its gap to its benchmark is at least 1.5x its usual weekly gap (measured over up to 52 earlier weeks), or its average daily volume is at least 2x that of the previous 20 weeks. The thresholds are our own choice.</li>

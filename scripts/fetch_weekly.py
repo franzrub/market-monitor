@@ -13,6 +13,7 @@ Z_MIN, VOL_MIN, BIG_MOVE, DIV_MIN = 1.5, 2.0, 25.0, 1.0
 INDICES = {"^GSPC": "S&P 500", "^IXIC": "Nasdaq Composite", "^STOXX": "STOXX Europe 600",
            "FTSEMIB.MI": "FTSE MIB", "^VIX": "VIX"}
 CHINA = "000001.SS"
+SP500_TR = "^SP500TR"      # S&P 500 with dividends, for the comparison with the sector funds
 US_ETF = {"Information Technology": "XLK", "Financials": "XLF", "Health Care": "XLV", "Consumer Discretionary": "XLY",
           "Consumer Staples": "XLP", "Energy": "XLE", "Industrials": "XLI", "Materials": "XLB", "Utilities": "XLU",
           "Real Estate": "XLRE", "Communication Services": "XLC"}
@@ -60,6 +61,18 @@ def upto(bars, week):
 def weekly_closes(bars):
     return {iso(d): (d, c) for d, c, _, _ in bars}
 
+def with_dividends(bars, divs):
+    """The same bars with earlier closes lowered by each dividend, so a payout does not look like a fall.
+    Sector funds all pay on the same day each quarter; without this a whole sector seems to lag that week."""
+    out, factor, left = [], 1.0, sorted(divs, reverse=True)
+    for i in range(len(bars) - 1, -1, -1):
+        d, c, h, v = bars[i]
+        while left and left[0][0] > d:
+            _, x = left.pop(0)
+            if i < len(bars) - 1 and 0 < x < c / 2: factor *= 1 - x / c
+        out.append((d, c * factor, h * factor, v))
+    return out[::-1]
+
 def week_move(bars, week):
     w = weekly_closes(bars)
     prev = iso(monday(week) - dt.timedelta(days=7))
@@ -106,13 +119,14 @@ def lasting(stocks, n):
         if k not in seen: seen.add(k); out.append(s)
     return out[:n]
 
-def metrics(bars, bench, week):
-    bars, bench = upto(bars, week), upto(bench, week)
+def metrics(bars, bench, week, paid=None):
+    """`paid`: the same bars with dividends, used only for the gap to the benchmark. The rest is plain price."""
+    bars, bench, paid = upto(bars, week), upto(bench, week), upto(paid or bars, week)
     m, b = week_move(bars, week), week_move(bench, week)
     if not m or not b: return None
-    rs, rb = returns(weekly_closes(bars)), returns(weekly_closes(bench))
+    rs, rb = returns(weekly_closes(paid)), returns(weekly_closes(bench))
     gaps = [rs[k] - rb[k] for k in sorted(rs) if k < week and k in rb][-52:]
-    excess = m["week_pct"] - b["week_pct"]
+    excess = week_move(paid, week)["week_pct"] - b["week_pct"]
     z = sd = None
     if len(gaps) >= 26:
         sd = statistics.stdev(gaps) * 100
@@ -223,7 +237,8 @@ def measure(rows, bars, splits, divs, week):
     for r in rows:
         s = r["symbol"]
         if s not in have or r["benchmark"] not in bars: continue
-        m = metrics(bars[s], bars[r["benchmark"]], week)
+        bench = with_dividends(bars[r["benchmark"]], divs.get(r["benchmark"], []))
+        m = metrics(bars[s], bench, week, with_dividends(bars[s], divs.get(s, [])))
         if not m: continue
         m.update({k: r[k] for k in ("company", "country", "sector", "industry", "benchmark") if k in r})
         notes = [big_move_note(m["week_pct"], splits.get(s, []), week), dividend_note(m, divs.get(s, []))]
@@ -274,7 +289,7 @@ def main():
         r.update({k: v for k, v in in_us.get(s, {}).items() if k in ("company", "country", "sector", "industry", "benchmark")})
         r.setdefault("benchmark", CHINA if s.endswith((".SS", ".SZ")) else "^GSPC")
 
-    market = list(INDICES) + [CHINA] + list(US_ETF.values()) + sorted({r["benchmark"] for r in eu})
+    market = list(INDICES) + [SP500_TR, CHINA] + list(US_ETF.values()) + sorted({r["benchmark"] for r in eu})
     symbols = list(dict.fromkeys(market + [r["symbol"] for r in us + eu + watch] + [e["symbol"] for e in waiting]))
     bars, splits, divs, began = {}, {}, {}, time.time()
     print(f"week {week[0]}-W{week[1]:02d}: {len(symbols)} symbols", flush=True)
@@ -304,11 +319,12 @@ def main():
         elif not any(e.startswith(s + ":") for e in errors): errors.append(f"{s}: no data for the week")
     sectors = []
     for name, etf in US_ETF.items():
-        m = week_move(bars.get(etf, []), week)
-        if m and "^GSPC" in indices:
+        fund, sp = with_dividends(bars.get(etf, []), divs.get(etf, [])), bars.get(SP500_TR) or bars.get("^GSPC", [])
+        m = week_move(fund, week)
+        if m and week_move(sp, week):
             sectors.append({"sector": name, "etf": etf, "week_pct": m["week_pct"],
-                            "vs_sp500": m["week_pct"] - indices["^GSPC"]["week_pct"],
-                            **{f"gap_{n}w": gap_over(bars[etf], bars["^GSPC"], week, n) for n in (4, 13)}})
+                            "vs_sp500": gap_over(fund, sp, week, 1),
+                            **{f"gap_{n}w": gap_over(fund, sp, week, n) for n in (4, 13)}})
     us_part = region(us, bars, splits, divs, week, now, 5, 5)
     us_part["sectors"] = sorted(sectors, key=lambda x: -x["vs_sp500"])
     out = {"fetched_at": now.isoformat(), "week": "%d-W%02d" % week, "seconds": round(time.time() - began),

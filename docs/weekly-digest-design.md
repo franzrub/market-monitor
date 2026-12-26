@@ -59,3 +59,5 @@ Approved by Francesco on 2026-12-26. Same constraints: free, prices already down
    - Page: one row per type, with number logged and, per horizon, average gap and share that beat the index, only from 20 results up; below that "too early (n of 20)". State the date of the first possible result.
    - No back-filled history: today's index members were not all members then, so past results would look too good. The register starts with the week of 24 Dec 2026.
    - Text beside it: past results do not predict the next ones; dividends and trading costs are not included.
+
+Correction, 2026-12-26: gaps to a sector count dividends on both sides (S&P 500 total return for the sector table), because all US sector funds pay on the same day each quarter and seemed to lag that week. Headline moves stay plain price.
