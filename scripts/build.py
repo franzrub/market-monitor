@@ -24,6 +24,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
 .lab{color:var(--mute);font-size:.9rem}
 .num{font-size:2rem;font-weight:600;line-height:1.2}
+.per{display:block;text-align:right;font-size:.8rem;font-weight:400;color:var(--mute);line-height:1.5}
 .sub,.meta,.note{color:var(--mute);font-size:.875rem}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
@@ -112,7 +113,7 @@ def row(symbol, m, kind):
     news = f"https://finance.yahoo.com/quote/{urllib.parse.quote(symbol)}/news/"
     return f"""<li class="row" data-symbol="{E(symbol)}">
 <div class="top"><div><h4>{E(m["company"])}</h4><p class="meta">{where(symbol, m, kind)}</p></div>
-<p class="big {cls(m["week_pct"])}">{pct(m["week_pct"])}</p></div>
+<p class="big {cls(m["week_pct"])}">{pct(m["week_pct"])}<span class="per">this week</span></p></div>
 {tag_line(m)}{note}
 <dl><div><dt>Versus {bench_name(m["benchmark"])}</dt><dd>{span(m["excess_pct"])}</dd></div>
 <div><dt>Volume</dt><dd>{volume}</dd></div>
