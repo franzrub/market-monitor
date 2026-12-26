@@ -24,6 +24,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
 .lab{color:var(--mute);font-size:.9rem}
 .num{font-size:2rem;font-weight:600;line-height:1.2}
+.legend{margin-top:8px;color:var(--mute);font-size:.8rem;line-height:1.6}.legend strong{color:var(--ink)}
 .per{display:block;text-align:right;font-size:.8rem;font-weight:400;color:var(--mute);line-height:1.5}
 .sub,.meta,.note{color:var(--mute);font-size:.875rem}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
@@ -119,6 +120,13 @@ def row(symbol, m, kind):
 <div><dt>Volume</dt><dd>{volume}</dd></div>
 <div><dt>Long-term trend</dt><dd>{trend}, {abs(m["from_high_pct"]):.0f}% under 52-week high</dd></div></dl>
 <a class="news" href="{E(news)}" rel="noopener noreferrer" aria-label="Recent news on {E(m["company"])}">Recent news</a></li>"""
+
+def vix_legend(level):
+    """Three plain bands, the current one in bold. The cut-offs are common rules of thumb."""
+    now = 0 if level < 15 else 1 if level <= 30 else 2
+    bands = ("Below 15: calm", "15 to 30: normal", "Above 30: fear")
+    return '<ul class="legend">' + "".join(
+        f"<li><strong>{b} (now)</strong></li>" if i == now else f"<li>{b}</li>" for i, b in enumerate(bands)) + "</ul>"
 
 def notice(text): return f'<p class="notice" role="status">{text}</p>'
 
@@ -279,7 +287,7 @@ def page(d, pel, trump, watch, status):
                       f'<li><p class="lab">{E(label)}</p><p class="sub">not available</p></li>')
         v = d["market"].get("^VIX")
         tiles += (f'<li><p class="lab">VIX (expected swings)</p><p class="num">{v["end"]:.1f}</p>'
-                  f'<p class="sub">{v["points"]:+.1f} points, to {day(v["end_date"])}</p></li>' if v else
+                  f'<p class="sub">{v["points"]:+.1f} points, to {day(v["end_date"])}</p>{vix_legend(v["end"])}</li>' if v else
                   '<li><p class="lab">VIX</p><p class="sub">not available</p></li>')
         body += (f'<section aria-labelledby="m"><h2 id="m">The market this week</h2><ul class="tiles">{tiles}</ul></section>'
                  + region("us", "United States", us, 5) + region("europe", "Europe", eu, 3)

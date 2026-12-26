@@ -47,4 +47,9 @@ class Page(unittest.TestCase):
         self.assertNotIn("Mock-up", h)
         for bad in ("<script", "@import", "url(", " src="): self.assertNotIn(bad, h)
 
+class VixLegend(unittest.TestCase):
+    def test_marks_the_current_band(self):
+        for level, band in ((14.8, "Below 15: calm"), (15, "15 to 30: normal"), (30, "15 to 30: normal"), (30.1, "Above 30: fear")):
+            self.assertIn(f"<strong>{band} (now)</strong>", b.vix_legend(level))
+
 if __name__ == "__main__": unittest.main()
