@@ -42,3 +42,20 @@ Static file `data/universe_europe.csv` (symbol, company, country, sector, indust
 
 ## Not included
 Accounts, alerts, portfolio tracking, trade suggestions, daily data.
+
+# Addition: four signals and a register
+
+Approved by Francesco on 2026-12-26. Same constraints: free, prices already downloaded, short page, research not advice.
+
+1. **Signals that line up** (right after the market tiles). Names from both regions and the watchlist, deduplicated, that in the same week: rose, are "unusual", beat their benchmark, close above the 200-day average, and are within 5% of the 52-week high. Max 5, biggest gap in z first, one compact line each. Empty state: "No stock met all the conditions this week."
+2. **Breadth**, one sentence in each region: share of companies that rose this week, and share above their 200-day average with the same figure 4 weeks earlier. Nothing more.
+3. **Lasting strength**, a short list in each region (5 US, 3 Europe): highest return from 52 weeks ago to 4 weeks ago (the latest month is left out on purpose), only names still above their 200-day average with full history. Line: company, that return, this week's %.
+4. **Sectors over time**: the weekly bars stay; add the gap to the S&P 500 over 4 and 13 weeks as two number columns.
+5. **Register** (`data/signals.json`, near the end of the page).
+   - Logged each week by type: lines up, best, worst, lasting strength. Fields: week, type, region, symbol, company.
+   - The same symbol and type is not logged again within 4 weeks, so one stock cannot fill the table. Running the same week twice adds nothing. A region that did not update logs nothing.
+   - Result: price change from the close of the signal week to the close 4, 13 and 26 weeks later, minus the region's index (S&P 500 or STOXX 600) over the same dates. Both ends come from the same fresh split-adjusted download, never from a stored old price. Once computed, a result is frozen.
+   - Names that leave an index are still followed: the fetch includes every symbol with an open result. One with no price at the due date is kept and counted as "no price", never dropped silently.
+   - Page: one row per type, with number logged and, per horizon, average gap and share that beat the index, only from 20 results up; below that "too early (n of 20)". State the date of the first possible result.
+   - No back-filled history: today's index members were not all members then, so past results would look too good. The register starts with the week of 24 Dec 2026.
+   - Text beside it: past results do not predict the next ones; dividends and trading costs are not included.
