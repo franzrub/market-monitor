@@ -1,0 +1,223 @@
+{
+ "done": {
+  "us": [
+   "2026-W52"
+  ],
+  "europe": [
+   "2026-W52"
+  ],
+  "watchlist": [
+   "2026-W52"
+  ]
+ },
+ "entries": [
+  {
+   "week": "2026-W52",
+   "type": "lines up",
+   "region": "us",
+   "symbol": "GM",
+   "company": "General Motors",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "best",
+   "region": "us",
+   "symbol": "HPQ",
+   "company": "HP Inc.",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "best",
+   "region": "us",
+   "symbol": "COIN",
+   "company": "Coinbase",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "best",
+   "region": "us",
+   "symbol": "FOXA",
+   "company": "Fox Corporation (Class A)",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "best",
+   "region": "us",
+   "symbol": "GM",
+   "company": "General Motors",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "best",
+   "region": "us",
+   "symbol": "F",
+   "company": "Ford Motor Company",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "worst",
+   "region": "us",
+   "symbol": "CDNS",
+   "company": "Cadence Design Systems",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "worst",
+   "region": "us",
+   "symbol": "COHR",
+   "company": "Coherent Corp.",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "worst",
+   "region": "us",
+   "symbol": "SNPS",
+   "company": "Synopsys",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "worst",
+   "region": "us",
+   "symbol": "TER",
+   "company": "Teradyne",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "worst",
+   "region": "us",
+   "symbol": "AMAT",
+   "company": "Applied Materials",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lasting strength",
+   "region": "us",
+   "symbol": "MRNA",
+   "company": "Moderna",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lasting strength",
+   "region": "us",
+   "symbol": "OKTA",
+   "company": "Okta, Inc.",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lasting strength",
+   "region": "us",
+   "symbol": "MPC",
+   "company": "Marathon Petroleum",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lasting strength",
+   "region": "us",
+   "symbol": "SN",
+   "company": "SharkNinja",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lasting strength",
+   "region": "us",
+   "symbol": "VLO",
+   "company": "Valero Energy",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lines up",
+   "region": "europe",
+   "symbol": "DTG.DE",
+   "company": "Daimler Truck Holding AG",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "best",
+   "region": "europe",
+   "symbol": "STLAP.PA",
+   "company": "Stellantis N.V.",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "best",
+   "region": "europe",
+   "symbol": "DTG.DE",
+   "company": "Daimler Truck Holding AG",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "best",
+   "region": "europe",
+   "symbol": "MTX.DE",
+   "company": "MTU Aero Engines AG",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "worst",
+   "region": "europe",
+   "symbol": "LOG.MC",
+   "company": "Logista Integral, S.A.",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "worst",
+   "region": "europe",
+   "symbol": "ENG.MC",
+   "company": "Enagás, S.A.",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "worst",
+   "region": "europe",
+   "symbol": "RKT.L",
+   "company": "Reckitt Benckiser Group plc",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lasting strength",
+   "region": "europe",
+   "symbol": "SPM.MI",
+   "company": "Saipem SpA",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lasting strength",
+   "region": "europe",
+   "symbol": "REP.MC",
+   "company": "Repsol, S.A.",
+   "results": {}
+  },
+  {
+   "week": "2026-W52",
+   "type": "lasting strength",
+   "region": "europe",
+   "symbol": "TEN.MI",
+   "company": "Tenaris S.A.",
+   "results": {}
+  }
+ ]
+}
