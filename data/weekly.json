@@ -1,7 +1,7 @@
 {
-"fetched_at": "2026-12-31T10:37:09.852539+00:00",
+"fetched_at": "2026-12-31T10:48:00.742483+00:00",
 "week": "2026-W52",
-"seconds": 512,
+"seconds": 466,
 "symbols": 835,
 "errors": [],
 "market": {
@@ -60,7 +60,7 @@
 "regions": {
 "us": {
 "week": "2026-W52",
-"fetched_at": "2026-12-31T10:37:09.852539+00:00",
+"fetched_at": "2026-12-31T10:48:00.742483+00:00",
 "listed": 503,
 "analysed": 503,
 "coverage": 1.0,
@@ -12790,7 +12790,7 @@
 },
 "europe": {
 "week": "2026-W52",
-"fetched_at": "2026-12-31T10:37:09.852539+00:00",
+"fetched_at": "2026-12-31T10:48:00.742483+00:00",
 "listed": 291,
 "analysed": 291,
 "coverage": 1.0,
@@ -13586,7 +13586,7 @@
 "days": 4,
 "bench_pct": 1.9333,
 "excess_pct": -2.5807,
-"excess_sd_pct": 2.9169,
+"excess_sd_pct": 2.917,
 "z": -0.8847,
 "weeks_history": 52,
 "vol_ratio": 0.6255,
@@ -16011,7 +16011,7 @@
 "days": 3,
 "bench_pct": 2.5731,
 "excess_pct": -2.364,
-"excess_sd_pct": 4.0244,
+"excess_sd_pct": 4.0245,
 "z": -0.5874,
 "weeks_history": 52,
 "vol_ratio": 0.5466,
@@ -18136,7 +18136,7 @@
 "days": 3,
 "bench_pct": 5.1483,
 "excess_pct": -1.0696,
-"excess_sd_pct": 3.2027,
+"excess_sd_pct": 3.2028,
 "z": -0.334,
 "weeks_history": 52,
 "vol_ratio": 0.5917,
@@ -19687,7 +19687,7 @@
 "days": 3,
 "bench_pct": 4.089,
 "excess_pct": -2.5579,
-"excess_sd_pct": 2.4041,
+"excess_sd_pct": 2.4042,
 "z": -1.064,
 "weeks_history": 52,
 "vol_ratio": 0.7314,
@@ -20143,7 +20143,7 @@
 },
 "watchlist": {
 "week": "2026-W52",
-"fetched_at": "2026-12-31T10:37:09.852539+00:00",
+"fetched_at": "2026-12-31T10:48:00.742483+00:00",
 "listed": 19,
 "analysed": 19,
 "coverage": 1.0,
