@@ -1,7 +1,7 @@
 {
-"fetched_at": "2026-12-31T10:48:00.742483+00:00",
+"fetched_at": "2026-12-31T10:57:25.446124+00:00",
 "week": "2026-W52",
-"seconds": 466,
+"seconds": 523,
 "symbols": 835,
 "errors": [],
 "market": {
@@ -60,7 +60,7 @@
 "regions": {
 "us": {
 "week": "2026-W52",
-"fetched_at": "2026-12-31T10:48:00.742483+00:00",
+"fetched_at": "2026-12-31T10:57:25.446124+00:00",
 "listed": 503,
 "analysed": 503,
 "coverage": 1.0,
@@ -12790,7 +12790,7 @@
 },
 "europe": {
 "week": "2026-W52",
-"fetched_at": "2026-12-31T10:48:00.742483+00:00",
+"fetched_at": "2026-12-31T10:57:25.446124+00:00",
 "listed": 291,
 "analysed": 291,
 "coverage": 1.0,
@@ -13461,13 +13461,13 @@
 "days": 4,
 "bench_pct": 1.359,
 "excess_pct": -0.8911,
-"excess_sd_pct": 6.1836,
-"z": -0.1441,
+"excess_sd_pct": 4.2436,
+"z": -0.21,
 "weeks_history": 52,
 "vol_ratio": 0.7554,
 "above_200d": true,
 "above_200d_4w": true,
-"strength_pct": 53.1224,
+"strength_pct": 13.3216,
 "from_high_pct": -2.171,
 "unusual": false,
 "company": "Compass Group PLC",
@@ -13586,7 +13586,7 @@
 "days": 4,
 "bench_pct": 1.9333,
 "excess_pct": -2.5807,
-"excess_sd_pct": 2.917,
+"excess_sd_pct": 2.9169,
 "z": -0.8847,
 "weeks_history": 52,
 "vol_ratio": 0.6255,
@@ -20143,7 +20143,7 @@
 },
 "watchlist": {
 "week": "2026-W52",
-"fetched_at": "2026-12-31T10:48:00.742483+00:00",
+"fetched_at": "2026-12-31T10:57:25.446124+00:00",
 "listed": 19,
 "analysed": 19,
 "coverage": 1.0,
