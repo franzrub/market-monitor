@@ -1,13 +1,16 @@
 {
  "done": {
   "us": [
-   "2026-W52"
+   "2026-W52",
+   "2026-W53"
   ],
   "europe": [
-   "2026-W52"
+   "2026-W52",
+   "2026-W53"
   ],
   "watchlist": [
-   "2026-W52"
+   "2026-W52",
+   "2026-W53"
   ]
  },
  "entries": [
@@ -217,6 +220,158 @@
    "region": "europe",
    "symbol": "TEN.MI",
    "company": "Tenaris S.A.",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "best",
+   "region": "us",
+   "symbol": "FCX",
+   "company": "Freeport-McMoRan",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "best",
+   "region": "us",
+   "symbol": "OKTA",
+   "company": "Okta, Inc.",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "best",
+   "region": "us",
+   "symbol": "FTNT",
+   "company": "Fortinet",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "best",
+   "region": "us",
+   "symbol": "GEN",
+   "company": "Gen Digital",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "best",
+   "region": "us",
+   "symbol": "CRWD",
+   "company": "CrowdStrike",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "worst",
+   "region": "us",
+   "symbol": "MU",
+   "company": "Micron Technology",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "worst",
+   "region": "us",
+   "symbol": "RDDT",
+   "company": "Reddit",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "worst",
+   "region": "us",
+   "symbol": "HOOD",
+   "company": "Robinhood Markets",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "worst",
+   "region": "us",
+   "symbol": "SKYD",
+   "company": "Skydance",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "worst",
+   "region": "us",
+   "symbol": "RKT",
+   "company": "Rocket Companies",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "lasting strength",
+   "region": "us",
+   "symbol": "PANW",
+   "company": "Palo Alto Networks",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "lasting strength",
+   "region": "us",
+   "symbol": "CRWD",
+   "company": "CrowdStrike",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "best",
+   "region": "europe",
+   "symbol": "GLEN.L",
+   "company": "Glencore plc",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "best",
+   "region": "europe",
+   "symbol": "ANTO.L",
+   "company": "Antofagasta plc",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "best",
+   "region": "europe",
+   "symbol": "REP.MC",
+   "company": "Repsol, S.A.",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "worst",
+   "region": "europe",
+   "symbol": "KER.PA",
+   "company": "Kering SA",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "worst",
+   "region": "europe",
+   "symbol": "MKS.L",
+   "company": "Marks and Spencer Group plc",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "worst",
+   "region": "europe",
+   "symbol": "STLAP.PA",
+   "company": "Stellantis N.V.",
+   "results": {}
+  },
+  {
+   "week": "2026-W53",
+   "type": "lasting strength",
+   "region": "europe",
+   "symbol": "DSFIR.AS",
+   "company": "DSM-Firmenich AG",
    "results": {}
   }
  ]

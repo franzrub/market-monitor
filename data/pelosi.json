@@ -322,127 +322,6 @@
    "type": "SELL (partial)",
    "amount": "$1,000,001 - $5,000,000",
    "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033725.pdf"
-  },
-  {
-   "date": "10/22/2025",
-   "disclosed": "10/24/2025",
-   "ticker": "AAPL",
-   "asset": "Apple Inc. - Common Stock",
-   "class": "ST",
-   "class_label": "stock",
-   "type": "SELL (partial)",
-   "amount": "$100,001 - $250,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033337.pdf"
-  },
-  {
-   "date": "06/20/2025",
-   "disclosed": "7/9/2025",
-   "ticker": "AVGO",
-   "asset": "Broadcom Inc. - Common Stock",
-   "class": "ST",
-   "class_label": "stock",
-   "type": "BUY",
-   "amount": "$1,000,001 - $5,000,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030630.pdf"
-  },
-  {
-   "date": "06/20/2025",
-   "disclosed": "7/9/2025",
-   "ticker": "",
-   "asset": "Matthews International Mutual Fund",
-   "class": "OT",
-   "class_label": "OT",
-   "type": "SELL",
-   "amount": "$15,001 - $50,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030630.pdf"
-  },
-  {
-   "date": "01/14/2025",
-   "disclosed": "1/17/2025",
-   "ticker": "GOOGL",
-   "asset": "Alphabet Inc. - Class A Common Stock",
-   "class": "OP",
-   "class_label": "options",
-   "type": "BUY",
-   "amount": "$250,001 - $500,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
-  },
-  {
-   "date": "01/14/2025",
-   "disclosed": "1/17/2025",
-   "ticker": "AMZN",
-   "asset": "Amazon.com, Inc. - Common Stock",
-   "class": "OP",
-   "class_label": "options",
-   "type": "BUY",
-   "amount": "$250,001 - $500,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
-  },
-  {
-   "date": "01/14/2025",
-   "disclosed": "1/17/2025",
-   "ticker": "NVDA",
-   "asset": "NVIDIA Corporation - Common Stock",
-   "class": "OP",
-   "class_label": "options",
-   "type": "BUY",
-   "amount": "$250,001 - $500,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
-  },
-  {
-   "date": "01/14/2025",
-   "disclosed": "1/17/2025",
-   "ticker": "TEM",
-   "asset": "Tempus AI, Inc. - Class A Common Stock",
-   "class": "OP",
-   "class_label": "options",
-   "type": "BUY",
-   "amount": "$50,001 - $100,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
-  },
-  {
-   "date": "01/14/2025",
-   "disclosed": "1/17/2025",
-   "ticker": "VST",
-   "asset": "Vistra Corp. Common Stock",
-   "class": "OP",
-   "class_label": "options",
-   "type": "BUY",
-   "amount": "$500,001 - $1,000,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
-  },
-  {
-   "date": "12/31/2024",
-   "disclosed": "1/17/2025",
-   "ticker": "AAPL",
-   "asset": "Apple Inc. - Common Stock",
-   "class": "ST",
-   "class_label": "stock",
-   "type": "SELL (partial)",
-   "amount": "$5,000,001 - $25,000,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
-  },
-  {
-   "date": "12/31/2024",
-   "disclosed": "1/17/2025",
-   "ticker": "NVDA",
-   "asset": "NVIDIA Corporation - Common Stock",
-   "class": "ST",
-   "class_label": "stock",
-   "type": "SELL (partial)",
-   "amount": "$1,000,001 - $5,000,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
-  },
-  {
-   "date": "12/20/2024",
-   "disclosed": "1/17/2025",
-   "ticker": "NVDA",
-   "asset": "NVIDIA Corporation - Common Stock",
-   "class": "ST",
-   "class_label": "stock",
-   "type": "BUY",
-   "amount": "$500,001 - $1,000,000",
-   "doc": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20026590.pdf"
   }
  ],
  "filings": [
@@ -475,24 +354,9 @@
    "doc": "20037991",
    "filed": "12/11/2026",
    "rows": 1
-  },
-  {
-   "doc": "20026590",
-   "filed": "1/17/2025",
-   "rows": 9
-  },
-  {
-   "doc": "20030630",
-   "filed": "7/9/2025",
-   "rows": 2
-  },
-  {
-   "doc": "20033337",
-   "filed": "10/24/2025",
-   "rows": 1
   }
  ],
  "unparsed_filings": [],
- "fetched_at": "2026-12-31T11:06:11.263437+00:00",
+ "fetched_at": "2027-01-02T13:17:12.270172+00:00",
  "new_keys": []
 }
