@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Monitor: week to 31 Dec 2026</title><link rel="icon" href="data:,"><style>
+:root{--navy:#1e3a5f;--up:#00704a;--down:#b3261e;--ink:#1c1c1a;--mute:#5c5b57;--line:#e3e1dc;--bg:#fbfaf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 24px 72px}
+h1{color:var(--navy);font-size:2rem;margin:0;letter-spacing:-.01em}
+h2{color:var(--navy);font-size:1.3rem;margin:0 0 16px}
+h3{font-size:1.05rem;margin:0;line-height:1.35}
+p{margin:0}
+header{border-bottom:2px solid var(--navy);padding-bottom:24px}
+.dates{color:var(--mute);margin-top:4px}
+.lede{font-size:1.2rem;max-width:46em;margin-top:16px}
+section{margin-top:56px}
+ul,ol{list-style:none;margin:0;padding:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+.lab{color:var(--mute);font-size:.9rem}
+.num{font-size:2rem;font-weight:600;line-height:1.2}
+.legend{margin-top:8px;color:var(--mute);font-size:.8rem;line-height:1.6}.legend strong{color:var(--ink)}
+.per{display:block;text-align:right;font-size:.8rem;font-weight:400;color:var(--mute);line-height:1.5}
+.sub,.meta,.note{color:var(--mute);font-size:.875rem}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.row{border-top:1px solid var(--line);padding:20px 0 22px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.big{font-size:1.9rem;font-weight:700;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+dl{margin:12px 0;display:grid;gap:2px;font-size:.9rem}
+dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px}
+dt{color:var(--mute)}dd{margin:0}
+.tag{display:inline-block;margin-top:10px;font-size:.9rem;color:var(--mute)}
+.tag.hot{color:var(--navy);font-weight:700;border:2px solid var(--navy);border-radius:4px;padding:2px 8px}
+.pattern{font-size:1.15rem;font-weight:600;color:var(--navy);max-width:52em;margin-bottom:12px}
+.region>.note{margin-bottom:28px}
+.also{margin-top:40px}
+.also li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;border-top:1px solid var(--line);padding:10px 0;margin-top:0}
+.also h3{color:var(--navy);margin-bottom:8px}
+a{color:var(--navy);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.watch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px}
+summary{min-height:48px;padding:12px 0;cursor:pointer;color:var(--navy);font-weight:600}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9rem;margin-bottom:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+th:first-child{text-align:left;width:52%;padding-right:8px;font-weight:500}
+thead th{color:var(--mute);font-weight:500}
+.tk{display:block;color:var(--mute);font-size:.78rem;font-weight:400}
+.sectors li{display:grid;grid-template-columns:14em minmax(0,1fr) 4.5em;gap:16px;align-items:center;min-height:34px}
+.track{position:relative;height:16px}
+.track::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:#8a887f}
+.bar{position:absolute;top:0;bottom:0}
+.bar.pos{background:var(--up);border-radius:0 4px 4px 0}.bar.neg{background:var(--down);border-radius:4px 0 0 4px}
+.sv{text-align:right;font-variant-numeric:tabular-nums}
+.pol p{max-width:60em;margin-bottom:8px}
+details ul{list-style:disc;padding-left:20px;margin-bottom:16px;max-width:56em}
+footer{margin-top:40px}
+@media (max-width:760px){.cols,.watch{grid-template-columns:minmax(0,1fr)}.wrap{padding:24px 16px 56px}
+dl div{grid-template-columns:8.5em minmax(0,1fr)}}
+
+h4{font-size:1.05rem;margin:0;line-height:1.35}
+.region h3{color:var(--navy);margin-bottom:8px}
+.notice{border:2px solid var(--navy);border-radius:4px;padding:10px 14px;margin:16px 0;color:var(--navy);font-weight:600}
+.flag{border:1px solid var(--ink);border-radius:4px;padding:6px 10px;margin:8px 0;font-size:.9rem}
+.news{display:inline-flex;align-items:center;min-height:44px}
+.pol li{max-width:60em;margin-bottom:8px}
+.pol a{overflow-wrap:anywhere}
+.why{color:var(--mute);font-size:.875rem;margin:-12px 0 12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sectors li>span{position:relative}
+.lines li{display:flex;flex-wrap:wrap;gap:0 12px;border-top:1px solid var(--line);padding:8px 0}
+.breadth{margin:8px 0 28px}
+.lasting{margin-top:40px}.lasting h3{margin-bottom:2px}.lasting .why{margin:0 0 8px}
+.lasting li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;border-top:1px solid var(--line);padding:8px 0}
+.sectors li{grid-template-columns:14em minmax(0,1fr) repeat(3,4.5em)}
+.sectors .hd{color:var(--mute);font-size:.8rem;min-height:0}.hd span:nth-child(n+3){text-align:right}
+.reg th:first-child{width:31%}.reg th,.reg td{font-size:.82rem;padding-left:6px;vertical-align:top}.reg th:first-child{padding-left:0}
+@media (max-width:760px){.sectors li{grid-template-columns:minmax(0,1fr) repeat(3,3.7em);gap:2px 8px;padding:8px 0}
+.sectors .track{grid-column:1/-1;grid-row:2;height:12px}.sectors .hd .track{display:none}}
+</style></head>
+<body><div class="wrap">
+<header><h1>Market Monitor</h1><p class="dates">Week: 24 Dec to 31 Dec 2026, close to close</p><p class="lede">The S&amp;P 500 fell 2.2% in a holiday-shortened week and Europe's STOXX 600 rose 0.9%. 1 of 11 US sectors rose and the VIX fear gauge rose to 17.7. 3 of the 10 biggest US rises were in Systems Software.</p></header>
+<main><section aria-labelledby="m"><h2 id="m">The market this week</h2><ul class="tiles"><li><p class="lab">S&amp;P 500</p><p class="num down">-2.2%</p><p class="sub">to 31 Dec</p></li><li><p class="lab">Nasdaq Composite</p><p class="num down">-2.8%</p><p class="sub">to 31 Dec</p></li><li><p class="lab">Europe (STOXX 600)</p><p class="num up">+0.9%</p><p class="sub">to 31 Dec</p></li><li><p class="lab">FTSE MIB</p><p class="num up">+1.0%</p><p class="sub">to 30 Dec</p></li><li><p class="lab">VIX (expected swings)</p><p class="num">17.7</p><p class="sub">+2.9 points, to 31 Dec</p><ul class="legend"><li>Below 15: calm</li><li><strong>15 to 30: normal (now)</strong></li><li>Above 30: fear</li></ul></li></ul></section><section aria-labelledby="l"><h2 id="l">Signals that line up</h2><p class="why">Rose, unusual, beat its benchmark, in a long uptrend and near its high.</p><p>No stock met all the conditions this week.</p></section><section class="region" aria-labelledby="us"><h2 id="us">United States</h2><p class="pattern">Pattern: 3 of the 10 biggest rises were in Systems Software (Fortinet, Gen Digital, CrowdStrike).</p><p><strong>1</strong> of 503 S&amp;P 500 listings moved in an unusual way.</p><p class="note">A research shortlist, not advice.</p><p class="breadth">Breadth, how widely the move is shared: 14% of companies rose this week; 50% are above their 200-day average, against 61% four weeks earlier.</p><div class="cols"><div class="col"><h3>5 best of the week</h3><ol><li class="row" data-symbol="FCX">
+<div class="top"><div><h4>Freeport-McMoRan</h4><p class="meta">FCX · Materials</p></div>
+<p class="big up">+10.0%<span class="per">this week</span></p></div>
+<p class="tag hot">Unusual for this stock (2.1x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="up">+11.6%</span></dd></div>
+<div><dt>Volume</dt><dd>1.2x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 30% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/FCX/news/" rel="noopener noreferrer" aria-label="Recent news on Freeport-McMoRan">Recent news</a></li><li class="row" data-symbol="OKTA">
+<div class="top"><div><h4>Okta, Inc.</h4><p class="meta">OKTA · Information Technology</p></div>
+<p class="big up">+8.0%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (1.1x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="up">+10.8%</span></dd></div>
+<div><dt>Volume</dt><dd>0.8x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Above 200-day average, 6% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/OKTA/news/" rel="noopener noreferrer" aria-label="Recent news on Okta, Inc.">Recent news</a></li><li class="row" data-symbol="FTNT">
+<div class="top"><div><h4>Fortinet</h4><p class="meta">FTNT · Information Technology</p></div>
+<p class="big up">+5.7%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (1.0x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="up">+8.4%</span></dd></div>
+<div><dt>Volume</dt><dd>0.8x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Above 200-day average, 2% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/FTNT/news/" rel="noopener noreferrer" aria-label="Recent news on Fortinet">Recent news</a></li><li class="row" data-symbol="GEN">
+<div class="top"><div><h4>Gen Digital</h4><p class="meta">GEN · Information Technology</p></div>
+<p class="big up">+5.4%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (1.0x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="up">+8.1%</span></dd></div>
+<div><dt>Volume</dt><dd>0.7x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Above 200-day average, 2% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/GEN/news/" rel="noopener noreferrer" aria-label="Recent news on Gen Digital">Recent news</a></li><li class="row" data-symbol="CRWD">
+<div class="top"><div><h4>CrowdStrike</h4><p class="meta">CRWD · Information Technology</p></div>
+<p class="big up">+3.8%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.8x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="up">+6.6%</span></dd></div>
+<div><dt>Volume</dt><dd>0.7x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Above 200-day average, 6% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/CRWD/news/" rel="noopener noreferrer" aria-label="Recent news on CrowdStrike">Recent news</a></li></ol></div><div class="col"><h3>5 worst of the week</h3><ol><li class="row" data-symbol="MU">
+<div class="top"><div><h4>Micron Technology</h4><p class="meta">MU · Information Technology</p></div>
+<p class="big down">-10.5%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.8x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="down">-7.8%</span></dd></div>
+<div><dt>Volume</dt><dd>0.8x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 46% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/MU/news/" rel="noopener noreferrer" aria-label="Recent news on Micron Technology">Recent news</a></li><li class="row" data-symbol="RDDT">
+<div class="top"><div><h4>Reddit</h4><p class="meta">RDDT · Communication Services</p></div>
+<p class="big down">-9.0%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.5x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="down">-5.5%</span></dd></div>
+<div><dt>Volume</dt><dd>0.9x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 60% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/RDDT/news/" rel="noopener noreferrer" aria-label="Recent news on Reddit">Recent news</a></li><li class="row" data-symbol="HOOD">
+<div class="top"><div><h4>Robinhood Markets</h4><p class="meta">HOOD · Financials</p></div>
+<p class="big down">-8.7%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.6x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="down">-6.6%</span></dd></div>
+<div><dt>Volume</dt><dd>0.6x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 45% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/HOOD/news/" rel="noopener noreferrer" aria-label="Recent news on Robinhood Markets">Recent news</a></li><li class="row" data-symbol="SKYD">
+<div class="top"><div><h4>Skydance</h4><p class="meta">SKYD · Communication Services</p></div>
+<p class="big down">-8.4%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.5x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="down">-4.4%</span></dd></div>
+<div><dt>Volume</dt><dd>0.9x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 43% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/SKYD/news/" rel="noopener noreferrer" aria-label="Recent news on Skydance">Recent news</a></li><li class="row" data-symbol="RKT">
+<div class="top"><div><h4>Rocket Companies</h4><p class="meta">RKT · Financials</p></div>
+<p class="big down">-8.1%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.7x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="down">-5.9%</span></dd></div>
+<div><dt>Volume</dt><dd>0.5x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Above 200-day average, 41% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/RKT/news/" rel="noopener noreferrer" aria-label="Recent news on Rocket Companies">Recent news</a></li></ol></div></div><div class="lasting"><h3>Lasting strength</h3><p class="why">Biggest rise from 52 to 4 weeks ago, still above the 200-day average. The last month is left out on purpose.</p><ul><li data-lasting="MRNA"><span><strong>Moderna</strong> <span class="meta">MRNA</span></span><span><span class="up">+720.9%</span> from a year to a month ago, <span class="up">+1.7%</span> this week</span></li><li data-lasting="OKTA"><span><strong>Okta, Inc.</strong> <span class="meta">OKTA</span></span><span><span class="up">+173.1%</span> from a year to a month ago, <span class="up">+8.0%</span> this week</span></li><li data-lasting="PANW"><span><strong>Palo Alto Networks</strong> <span class="meta">PANW</span></span><span><span class="up">+160.1%</span> from a year to a month ago, <span class="up">+2.6%</span> this week</span></li><li data-lasting="CRWD"><span><strong>CrowdStrike</strong> <span class="meta">CRWD</span></span><span><span class="up">+135.7%</span> from a year to a month ago, <span class="up">+3.8%</span> this week</span></li><li data-lasting="SN"><span><strong>SharkNinja</strong> <span class="meta">SN</span></span><span><span class="up">+130.8%</span> from a year to a month ago, <span class="down">-2.5%</span> this week</span></li></ul></div></section><section class="region" aria-labelledby="europe"><h2 id="europe">Europe</h2><p class="pattern">No clear pattern: no industry has 3 or more names among the 10 biggest falls or rises.</p><p><strong>5</strong> of 291 companies moved in an unusual way.</p><p class="note">A research shortlist, not advice. Companies from seven national indices (list of 26 Dec). Moves are in local currency.</p><p class="breadth">Breadth, how widely the move is shared: 49% of companies rose this week; 66% are above their 200-day average, against 64% four weeks earlier.</p><div class="cols"><div class="col"><h3>3 best of the week</h3><ol><li class="row" data-symbol="GLEN.L">
+<div class="top"><div><h4>Glencore plc</h4><p class="meta">GLEN.L · United Kingdom · Other Industrial Metals &amp; Mining</p></div>
+<p class="big up">+7.2%<span class="per">this week</span></p></div>
+<p class="tag hot">Unusual for this stock (2.2x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="up">+6.6%</span></dd></div>
+<div><dt>Volume</dt><dd>0.5x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 27% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/GLEN.L/news/" rel="noopener noreferrer" aria-label="Recent news on Glencore plc">Recent news</a></li><li class="row" data-symbol="ANTO.L">
+<div class="top"><div><h4>Antofagasta plc</h4><p class="meta">ANTO.L · United Kingdom · Copper</p></div>
+<p class="big up">+6.2%<span class="per">this week</span></p></div>
+<p class="tag hot">Unusual for this stock (1.6x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="up">+5.6%</span></dd></div>
+<div><dt>Volume</dt><dd>0.7x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 31% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/ANTO.L/news/" rel="noopener noreferrer" aria-label="Recent news on Antofagasta plc">Recent news</a></li><li class="row" data-symbol="REP.MC">
+<div class="top"><div><h4>Repsol, S.A.</h4><p class="meta">REP.MC · Spain · Oil &amp; Gas Integrated</p></div>
+<p class="big up">+5.4%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.9x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="up">+3.3%</span></dd></div>
+<div><dt>Volume</dt><dd>0.4x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Above 200-day average, 7% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/REP.MC/news/" rel="noopener noreferrer" aria-label="Recent news on Repsol, S.A.">Recent news</a></li></ol></div><div class="col"><h3>3 worst of the week</h3><ol><li class="row" data-symbol="KER.PA">
+<div class="top"><div><h4>Kering SA</h4><p class="meta">KER.PA · France · Luxury Goods</p></div>
+<p class="big down">-3.8%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.8x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="down">-4.3%</span></dd></div>
+<div><dt>Volume</dt><dd>1.0x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 55% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/KER.PA/news/" rel="noopener noreferrer" aria-label="Recent news on Kering SA">Recent news</a></li><li class="row" data-symbol="MKS.L">
+<div class="top"><div><h4>Marks and Spencer Group plc</h4><p class="meta">MKS.L · United Kingdom · Department Stores</p></div>
+<p class="big down">-3.1%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (1.2x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="down">-3.6%</span></dd></div>
+<div><dt>Volume</dt><dd>0.4x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Above 200-day average, 12% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/MKS.L/news/" rel="noopener noreferrer" aria-label="Recent news on Marks and Spencer Group plc">Recent news</a></li><li class="row" data-symbol="STLAP.PA">
+<div class="top"><div><h4>Stellantis N.V.</h4><p class="meta">STLAP.PA · France · Auto Manufacturers</p></div>
+<p class="big down">-3.0%<span class="per">this week</span></p></div>
+<p class="tag">Normal swing for this stock (0.5x its usual week)</p>
+<dl><div><dt>Versus sector</dt><dd><span class="down">-3.3%</span></dd></div>
+<div><dt>Volume</dt><dd>0.8x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 71% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/STLAP.PA/news/" rel="noopener noreferrer" aria-label="Recent news on Stellantis N.V.">Recent news</a></li></ol></div></div><div class="also"><h3>Also unusual, smaller moves</h3><ul><li data-also="AAL.L"><span><strong>Anglo American plc</strong> <span class="meta">AAL.L · United Kingdom · Other Industrial Metals &amp; Mining</span></span><span><span class="up">+5.0%</span> on the week, <span class="up">+4.4%</span> vs sector</span></li><li data-also="URW.PA"><span><strong>Unibail-Rodamco-Westfield SE</strong> <span class="meta">URW.PA · France · REIT - Retail</span></span><span><span class="down">-1.4%</span> on the week, <span class="down">-2.1%</span> vs sector</span></li><li data-also="LMP.L"><span><strong>LondonMetric Property Plc</strong> <span class="meta">LMP.L · United Kingdom · REIT - Industrial</span></span><span><span class="down">-1.1%</span> on the week, <span class="down">-1.8%</span> vs sector</span></li></ul></div><div class="lasting"><h3>Lasting strength</h3><p class="why">Biggest rise from 52 to 4 weeks ago, still above the 200-day average. The last month is left out on purpose.</p><ul><li data-lasting="SPM.MI"><span><strong>Saipem SpA</strong> <span class="meta">SPM.MI</span></span><span><span class="up">+99.3%</span> from a year to a month ago, <span class="up">+3.6%</span> this week</span></li><li data-lasting="REP.MC"><span><strong>Repsol, S.A.</strong> <span class="meta">REP.MC</span></span><span><span class="up">+75.3%</span> from a year to a month ago, <span class="up">+5.4%</span> this week</span></li><li data-lasting="DSFIR.AS"><span><strong>DSM-Firmenich AG</strong> <span class="meta">DSFIR.AS</span></span><span><span class="up">+64.8%</span> from a year to a month ago, <span class="up">+0.8%</span> this week</span></li></ul></div></section><section aria-labelledby="w"><h2 id="w">Your watchlist</h2><ul class="watch"><li class="row" data-symbol="USAR">
+<div class="top"><div><h4>USA Rare Earth</h4><p class="meta">USAR · not in the S&amp;P 500</p></div>
+<p class="big up">+5.8%<span class="per">this week</span></p></div>
+<p class="tag hot">Unusual for this stock (on volume, 5.6x its usual)</p>
+<dl><div><dt>Versus S&amp;P 500</dt><dd><span class="up">+8.0%</span></dd></div>
+<div><dt>Volume</dt><dd>5.6x its usual (holiday week)</dd></div>
+<div><dt>Long-term trend</dt><dd>Below 200-day average, 80% under 52-week high</dd></div></dl>
+<a class="news" href="https://finance.yahoo.com/quote/USAR/news/" rel="noopener noreferrer" aria-label="Recent news on USA Rare Earth">Recent news</a></li></ul><details><summary>The other 18 names on your watchlist</summary><table><thead><tr><th scope="col">Company</th><th scope="col">Week</th><th scope="col">Gap</th></tr></thead><tbody><tr><th scope="row">Palo Alto Networks<span class="tk">PANW</span></th><td><span class="up">+2.6%</span></td><td><span class="up">+5.4%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">China Northern Rare Earth (Group) High-Tech<span class="tk">600111.SS</span></th><td><span class="up">+1.3%</span></td><td><span class="down">-0.2%</span><span class="tk">vs Shanghai</span></td></tr><tr><th scope="row">China Rare Earth Resources And Technology<span class="tk">000831.SZ</span></th><td><span class="up">+0.2%</span></td><td><span class="down">-1.3%</span><span class="tk">vs Shanghai</span></td></tr><tr><th scope="row">Berkshire Hathaway<span class="tk">BRK-B</span></th><td><span class="down">-0.1%</span></td><td><span class="up">+2.0%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Amazon<span class="tk">AMZN</span></th><td><span class="down">-1.5%</span></td><td><span class="up">+0.3%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Lilly (Eli)<span class="tk">LLY</span></th><td><span class="down">-1.7%</span></td><td><span class="down">-0.7%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">IBM<span class="tk">IBM</span></th><td><span class="down">-1.9%</span></td><td><span class="up">+0.9%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Intel<span class="tk">INTC</span></th><td><span class="down">-2.7%</span></td><td><span class="flat">+0.0%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Broadcom<span class="tk">AVGO</span></th><td><span class="down">-2.9%</span></td><td><span class="down">-0.2%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Texas Instruments<span class="tk">TXN</span></th><td><span class="down">-3.4%</span></td><td><span class="down">-0.7%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Tempus AI<span class="tk">TEM</span></th><td><span class="down">-3.6%</span></td><td><span class="down">-1.4%</span><span class="tk">vs S&amp;P 500</span></td></tr><tr><th scope="row">Axon Enterprise<span class="tk">AXON</span></th><td><span class="down">-4.0%</span></td><td><span class="down">-1.4%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Alphabet Inc. (Class A)<span class="tk">GOOGL</span></th><td><span class="down">-4.0%</span></td><td><span class="down">-0.5%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Sandisk<span class="tk">SNDK</span></th><td><span class="down">-4.2%</span></td><td><span class="down">-1.5%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Nvidia<span class="tk">NVDA</span></th><td><span class="down">-4.9%</span></td><td><span class="down">-2.2%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Uber<span class="tk">UBER</span></th><td><span class="down">-5.4%</span></td><td><span class="down">-2.8%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Vistra Corp.<span class="tk">VST</span></th><td><span class="down">-6.8%</span></td><td><span class="down">-4.3%</span><span class="tk">vs sector</span></td></tr><tr><th scope="row">Micron Technology<span class="tk">MU</span></th><td><span class="down">-10.5%</span></td><td><span class="down">-7.8%</span><span class="tk">vs sector</span></td></tr></tbody></table></details></section><section aria-labelledby="s"><h2 id="s">US sectors against the S&amp;P 500</h2><p class="note">Each sector fund's change minus the S&amp;P 500's over the same time: has a lead lasted? The bar shows this week; right of the line did better.</p><ul class="sectors"><li class="hd" aria-hidden="true"><span>Sector</span><span class="track"></span><span>1 week</span><span>4 weeks</span><span>13 weeks</span></li><li title="Energy: +1.1% on the week"><span>Energy</span><span class="track" aria-hidden="true"><span class="bar pos" style="left:50%;width:50.00%"></span></span><span class="sv up"><span class="sr">1 week: </span>+3.3%</span><span class="sv up"><span class="sr">4 weeks: </span>+0.7%</span><span class="sv up"><span class="sr">13 weeks: </span>+6.2%</span></li><li title="Health Care: -1.0% on the week"><span>Health Care</span><span class="track" aria-hidden="true"><span class="bar pos" style="left:50%;width:18.43%"></span></span><span class="sv up"><span class="sr">1 week: </span>+1.2%</span><span class="sv down"><span class="sr">4 weeks: </span>-2.3%</span><span class="sv up"><span class="sr">13 weeks: </span>+14.2%</span></li><li title="Consumer Staples: -1.3% on the week"><span>Consumer Staples</span><span class="track" aria-hidden="true"><span class="bar pos" style="left:50%;width:14.35%"></span></span><span class="sv up"><span class="sr">1 week: </span>+0.9%</span><span class="sv down"><span class="sr">4 weeks: </span>-3.8%</span><span class="sv up"><span class="sr">13 weeks: </span>+15.9%</span></li><li title="Materials: -1.6% on the week"><span>Materials</span><span class="track" aria-hidden="true"><span class="bar pos" style="left:50%;width:8.86%"></span></span><span class="sv up"><span class="sr">1 week: </span>+0.6%</span><span class="sv down"><span class="sr">4 weeks: </span>-5.9%</span><span class="sv up"><span class="sr">13 weeks: </span>+6.6%</span></li><li title="Consumer Discretionary: -1.8% on the week"><span>Consumer Discretionary</span><span class="track" aria-hidden="true"><span class="bar pos" style="left:50%;width:5.76%"></span></span><span class="sv up"><span class="sr">1 week: </span>+0.4%</span><span class="sv down"><span class="sr">4 weeks: </span>-2.0%</span><span class="sv up"><span class="sr">13 weeks: </span>+12.1%</span></li><li title="Financials: -2.1% on the week"><span>Financials</span><span class="track" aria-hidden="true"><span class="bar pos" style="left:50%;width:1.07%"></span></span><span class="sv up"><span class="sr">1 week: </span>+0.1%</span><span class="sv down"><span class="sr">4 weeks: </span>-2.0%</span><span class="sv up"><span class="sr">13 weeks: </span>+8.7%</span></li><li title="Utilities: -2.4% on the week"><span>Utilities</span><span class="track" aria-hidden="true"><span class="bar neg" style="right:50%;width:3.67%"></span></span><span class="sv down"><span class="sr">1 week: </span>-0.2%</span><span class="sv down"><span class="sr">4 weeks: </span>-2.9%</span><span class="sv up"><span class="sr">13 weeks: </span>+13.5%</span></li><li title="Industrials: -2.5% on the week"><span>Industrials</span><span class="track" aria-hidden="true"><span class="bar neg" style="right:50%;width:4.71%"></span></span><span class="sv down"><span class="sr">1 week: </span>-0.3%</span><span class="sv down"><span class="sr">4 weeks: </span>-2.4%</span><span class="sv up"><span class="sr">13 weeks: </span>+3.3%</span></li><li title="Information Technology: -2.7% on the week"><span>Information Technology</span><span class="track" aria-hidden="true"><span class="bar neg" style="right:50%;width:7.92%"></span></span><span class="sv down"><span class="sr">1 week: </span>-0.5%</span><span class="sv up"><span class="sr">4 weeks: </span>+1.9%</span><span class="sv down"><span class="sr">13 weeks: </span>-12.7%</span></li><li title="Real Estate: -3.3% on the week"><span>Real Estate</span><span class="track" aria-hidden="true"><span class="bar neg" style="right:50%;width:15.98%"></span></span><span class="sv down"><span class="sr">1 week: </span>-1.0%</span><span class="sv down"><span class="sr">4 weeks: </span>-0.2%</span><span class="sv up"><span class="sr">13 weeks: </span>+13.8%</span></li><li title="Communication Services: -3.5% on the week"><span>Communication Services</span><span class="track" aria-hidden="true"><span class="bar neg" style="right:50%;width:19.46%"></span></span><span class="sv down"><span class="sr">1 week: </span>-1.3%</span><span class="sv up"><span class="sr">4 weeks: </span>+6.1%</span><span class="sv up"><span class="sr">13 weeks: </span>+9.2%</span></li></ul></section><section class="pol" aria-labelledby="p"><h2 id="p">Politicians</h2><ul><li><strong>Pelosi:</strong> no new disclosures since the last update.</li><li><strong>Trump:</strong> no new transaction reports since the last update.</li></ul></section><section aria-labelledby="r"><h2 id="r">Past signals</h2><p class="why">What happened after earlier signals: price change minus the index.</p><table class="reg"><thead><tr><th scope="col">Signal</th><th scope="col">After 4 weeks</th><th scope="col">After 13 weeks</th><th scope="col">After 26 weeks</th></tr></thead><tbody><tr><th scope="row">Lines up<span class="tk">2 logged</span></th><td>too early<span class="tk">(0 of 20)</span></td><td>too early<span class="tk">(0 of 20)</span></td><td>too early<span class="tk">(0 of 20)</span></td></tr><tr><th scope="row">Best<span class="tk">16 logged</span></th><td>too early<span class="tk">(0 of 20)</span></td><td>too early<span class="tk">(0 of 20)</span></td><td>too early<span class="tk">(0 of 20)</span></td></tr><tr><th scope="row">Worst<span class="tk">16 logged</span></th><td>too early<span class="tk">(0 of 20)</span></td><td>too early<span class="tk">(0 of 20)</span></td><td>too early<span class="tk">(0 of 20)</span></td></tr><tr><th scope="row">Lasting strength<span class="tk">11 logged</span></th><td>too early<span class="tk">(0 of 20)</span></td><td>too early<span class="tk">(0 of 20)</span></td><td>too early<span class="tk">(0 of 20)</span></td></tr></tbody></table><p class="note">Past results do not predict the next ones. Dividends and trading costs are not included. First possible result: week to 22 Jan 2027.</p></section><footer><details><summary>How this page is made</summary>
+<ul>
+<li>Week: last close of the previous week to last close of the latest completed week, on each market's own calendar. Prices are adjusted for splits; dividends are not included, but a row says so when one of 1% or more came off the price that week. Comparisons with a sector do count dividends on both sides, because sector funds all pay on the same day.</li>
+<li>Universe: 503 S&amp;P 500 listings and 291 European companies from the FTSE 100, DAX, CAC 40, FTSE MIB, IBEX 35, AEX and SMI (list of 26 Dec), plus your watchlist.</li>
+<li>Best and worst are a plain ranking by weekly price change, one line per company.</li>
+<li>A move is called unusual for a stock if its gap to its benchmark is at least 1.5x its usual weekly gap (measured over up to 52 earlier weeks), or its average daily volume is at least 2x that of the previous 20 weeks. The thresholds are our own choice.</li>
+<li>Benchmarks: US stocks against their sector fund; European stocks against the matching STOXX Europe 600 sector fund, or the STOXX 600. Those funds are priced in euros, so for British and Swiss shares the gap also includes currency moves. Watchlist names outside the S&amp;P 500 are compared with the S&amp;P 500, the Chinese ones with the Shanghai Composite.</li>
+<li>The pattern line counts industries with 3 or more names among the 10 biggest falls or rises (GICS sub-industry in the US, Yahoo's industry in Europe).</li>
+<li>Signals that line up: names from both regions and the watchlist that in the same week rose, were unusual, beat their benchmark, closed above the 200-day average and within 5% of the 52-week high. The five with the biggest gap for their own history.</li>
+<li>Breadth: the two 200-day shares use the same companies. Lasting strength leaves out the latest month because very recent winners often give some back.</li>
+<li>Past signals: lines up, best, worst and lasting strength are logged each week, the same stock and type at most once in 4 weeks. After 4, 13 and 26 weeks the result is the price change from the signal week's close minus the S&amp;P 500's or STOXX 600's (Shanghai for the Chinese watchlist names), taken from one split-adjusted download, then kept unchanged. Averages appear from 20 results. Nothing is filled in for weeks before the register began.</li>
+<li>No causes are given. Use the news link and check before drawing conclusions. A large weekly move does not predict the next one.</li>
+<li>Data: Yahoo Finance daily prices, company lists from the datasets project on GitHub and Wikipedia, US House Clerk and Office of Government Ethics filings.</li>
+</ul></details></footer></main></div></body></html>
